@@ -1,0 +1,37 @@
+stage3 server ws://127.0.0.1:8092/room/stage3
+{"event":"input","tick":6,"slot":0,"seq":2,"op":"charge","result":"accepted"}
+{"event":"input","tick":48,"slot":0,"seq":17,"op":"release","result":"accepted"}
+{"event":"birth","birthId":1,"inputSeq":17,"poseTick":48,"revision":1,"owner":0,"generation":1,"chargeSeq":2,"shotKey":"0a595a51ba34f8288de5311aa1769f03:0:1","origin":[-1.0937167406082153,1.4929711818695068,2.5452849864959717],"velocity":[0.7720116835646873,7.97916344152178,-3.914198840816923],"gravity":9.81,"feet":[-1.0,0.0,3.0],"releasePlayerY":0.0,"points":3}
+{"event":"turn","epoch":"0a595a51ba34f8288de5311aa1769f03","owner":1,"tick":216}
+{"event":"input","tick":273,"slot":1,"seq":93,"op":"charge","result":"accepted"}
+{"event":"input","tick":273,"slot":1,"seq":94,"op":"cancel","result":"accepted"}
+{"event":"input","tick":273,"slot":1,"seq":95,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":273,"slot":1,"seq":96,"op":"charge","result":"accepted"}
+{"event":"input","tick":303,"slot":1,"seq":107,"op":"jump","result":"accepted"}
+{"event":"input","tick":315,"slot":1,"seq":112,"op":"release","result":"accepted"}
+{"event":"birth","birthId":2,"inputSeq":112,"poseTick":315,"revision":1,"owner":1,"generation":2,"chargeSeq":96,"shotKey":"0a595a51ba34f8288de5311aa1769f03:1:1","origin":[0.8327768445014954,2.189962387084961,0.33502352237701416],"velocity":[-0.58330405306845,7.481312580653599,-2.3359592074700606],"gravity":9.81,"feet":[1.0,0.0,0.7499999999999961],"releasePlayerY":0.8037999999999998,"points":2}
+{"event":"input","tick":315,"slot":1,"seq":112,"op":"release","result":"duplicate"}
+{"event":"room_teardown","reason":"socket ended","tick":420,"seen":[414,414]}
+{"event":"input","tick":9,"slot":0,"seq":7,"op":"charge","result":"accepted"}
+{"event":"input","tick":36,"slot":0,"seq":17,"op":"jump","result":"accepted"}
+{"event":"input","tick":54,"slot":0,"seq":24,"op":"release","result":"accepted"}
+{"event":"birth","birthId":1,"inputSeq":24,"poseTick":54,"revision":1,"owner":0,"generation":1,"chargeSeq":7,"shotKey":"63b6f2ed4daf72f1d2d424ec41dff817:0:1","origin":[-1.103119969367981,2.4700913429260254,2.563567876815796],"velocity":[0.8018349413899978,7.281220469338552,-4.044041669358755],"gravity":9.81,"feet":[-1.0,0.0,3.0],"releasePlayerY":1.05855,"points":3}
+{"event":"turn","epoch":"63b6f2ed4daf72f1d2d424ec41dff817","owner":1,"tick":222}
+{"event":"input","tick":285,"slot":1,"seq":100,"op":"charge","result":"accepted"}
+{"event":"input","tick":285,"slot":1,"seq":101,"op":"cancel","result":"accepted"}
+{"event":"input","tick":285,"slot":1,"seq":102,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":285,"slot":1,"seq":103,"op":"charge","result":"accepted"}
+{"event":"input","tick":321,"slot":1,"seq":116,"op":"jump","result":"accepted"}
+{"event":"input","tick":330,"slot":1,"seq":120,"op":"release","result":"accepted"}
+{"event":"birth","birthId":2,"inputSeq":120,"poseTick":330,"revision":1,"owner":1,"generation":2,"chargeSeq":103,"shotKey":"63b6f2ed4daf72f1d2d424ec41dff817:1:1","origin":[0.8275138139724731,2.0248544216156006,0.20331838726997375],"velocity":[-0.6089469506964523,7.599246841703142,-2.3572427808471796],"gravity":9.81,"feet":[1.0,0.0,0.6249999999999959],"releasePlayerY":0.6396375,"points":2}
+{"event":"input","tick":330,"slot":1,"seq":120,"op":"release","result":"duplicate"}
+{"event":"input","tick":330,"slot":1,"seq":121,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":330,"slot":1,"seq":122,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":330,"slot":1,"seq":123,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":330,"slot":1,"seq":124,"op":"release","result":"policy_rejected"}
+{"event":"input","tick":330,"slot":1,"seq":125,"op":"release","result":"policy_rejected"}
+{"event":"turn","epoch":"63b6f2ed4daf72f1d2d424ec41dff817","owner":0,"tick":498}
+{"event":"input","tick":510,"slot":0,"seq":185,"op":"charge","result":"accepted"}
+{"event":"input","tick":510,"slot":0,"seq":186,"op":"release","result":"accepted"}
+{"event":"birth","birthId":3,"inputSeq":186,"poseTick":510,"revision":1,"owner":0,"generation":2,"chargeSeq":185,"shotKey":"63b6f2ed4daf72f1d2d424ec41dff817:0:2","origin":[-1.3210883140563965,0.855605959892273,3.0903589725494385],"velocity":[0.5802318982833085,8.434424314362662,-2.6749313503641243],"gravity":9.81,"feet":[-1.0,0.0,3.0],"releasePlayerY":0.0,"points":3}
+{"event":"turn","epoch":"63b6f2ed4daf72f1d2d424ec41dff817","owner":1,"tick":681}

@@ -1,0 +1,99 @@
+00:00 +0: loading game/offline-practice/test/actor_motion_test.dart
+00:00 +0: game/offline-practice/test/actor_motion_test.dart: actual displacement selects locomotion, blocked movement idles
+00:00 +1: game/offline-practice/test/charge_pose_gate_test.dart: only exact submitted frame may be frozen; sample time is preserved
+00:00 +2: game/offline-practice/test/actor_motion_test.dart: air, action lock and reset hold pose rather than fake clips
+00:00 +3: game/offline-practice/test/charge_pose_gate_test.dart: Idle/Jog tap before evaluated frame releases exact origin once
+00:00 +4: game/offline-practice/test/actor_motion_test.dart: animation accepts simulation time rather than raw long frame
+00:00 +5: game/offline-practice/test/actor_motion_test.dart: animation accepts simulation time rather than raw long frame
+00:00 +6: game/offline-practice/test/charge_pose_gate_test.dart: cancel and new charge cannot reuse previous evaluated generation
+00:00 +7: game/offline-practice/test/charge_pose_gate_test.dart: base pose, changed frame or latch generation reject recovery
+00:00 +8: game/offline-practice/test/charge_pose_gate_test.dart: unprepared flying phase retains exact Idle/Jog sample, not Idle zero
+00:00 +9: game/offline-practice/test/charge_pose_gate_test.dart: explicit reset, ground change, ready and cancellation clear hold
+00:00 +10: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +11: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +12: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +13: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +14: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +15: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +16: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +17: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +18: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +19: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +20: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +21: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +22: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:00 +23: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +24: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +25: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +26: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +27: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +28: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +29: game/offline-practice/test/dash_button_test.dart: Hold beyond cooldown does not repeat or accept pointer2
+00:01 +30: game/offline-practice/test/dash_button_test.dart: Joystick and Dash owners remain independent
+00:01 +31: game/offline-practice/test/dash_button_test.dart: Reset/background invalidates old held edges
+00:01 +32: game/offline-practice/test/held_ball_latch_test.dart: Dash invalidates origin without changing input owner epoch
+00:01 +33: game/offline-practice/test/held_ball_latch_test.dart: late round and input epoch cannot release a previous render sample
+00:01 +34: game/offline-practice/test/joystick_coordination_test.dart: Two pointers keep release value 3
+00:02 +35: game/offline-practice/test/joystick_coordination_test.dart: Two pointers keep release value 3
+00:02 +36: game/offline-practice/test/joystick_coordination_test.dart: Two pointers keep release value 3
+00:02 +37: game/offline-practice/test/joystick_coordination_test.dart: Two pointers keep release value 3
+00:02 +38: game/offline-practice/test/joystick_coordination_test.dart: Two pointers keep release value 3
+00:02 +39: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +40: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +41: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +42: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +43: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +44: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +45: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +46: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +47: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +48: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +49: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +50: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +51: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:02 +52: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:03 +53: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:03 +54: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:03 +55: game/offline-practice/test/joystick_test.dart: Widget ignores a second pointer on stick; cancel centers knob
+00:03 +56: game/offline-practice/test/jump_button_test.dart: Holding through landing does not autojump or accept pointer2
+00:03 +57: game/offline-practice/test/jump_button_test.dart: Holding through landing does not autojump or accept pointer2
+00:03 +58: game/offline-practice/test/jump_button_test.dart: Holding through landing does not autojump or accept pointer2
+00:03 +59: game/offline-practice/test/jump_button_test.dart: Reset/disable clears owner without generating an edge
+00:03 +60: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +61: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +62: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +63: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +64: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +65: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +66: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +67: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +68: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +69: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +70: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +71: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +72: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +73: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +74: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +75: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +76: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +77: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +78: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +79: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:04 +80: game/offline-practice/test/offline_app_test.dart: Menu routes, disabled features, fresh entry and both exits
+00:05 +81: game/offline-practice/test/offline_app_test.dart: Settings unavailable audio, back and responsive layout
+00:05 +82: game/offline-practice/test/offline_app_test.dart: Settings unavailable audio, back and responsive layout
+00:05 +83: game/offline-practice/test/offline_app_test.dart: Settings unavailable audio, back and responsive layout
+00:05 +84: game/offline-practice/test/offline_app_test.dart: Settings unavailable audio, back and responsive layout
+00:05 +85: game/offline-practice/test/stage3_authority_test.dart: air release uses current authoritative hand/feet T
+00:05 +86: game/offline-practice/test/stage3_authority_test.dart: burst keeps release boundary before newest ordinary; repeated birth ignored
+00:06 +87: game/offline-practice/test/stage3_authority_test.dart: first flying snapshot is baseline without historical birth/FX
+00:06 +88: game/offline-practice/test/stage3_authority_test.dart: late malformed joint67 is atomic before receive/display state mutation
+00:06 +89: game/offline-practice/test/stage3_authority_test.dart: missing birth cursor rejects new frame instead of silently dropping T
+00:06 +90: game/offline-practice/test/stage3_authority_test.dart: eight undisplayed births stay in order and ninth fails atomically
+00:06 +91: game/offline-practice/test/stage3_authority_test.dart: absolute score, display watermark and room context are independent
+00:06 +92: game/offline-practice/test/stage3_authority_test.dart: jog uses the committed tick and turn reset clears frozen arms
+00:08 +93: game/offline-practice/test/stage3_authority_test.dart: authority snapshot is deeply immutable
+00:08 +94: game/offline-practice/test/stage3_authority_test.dart: server rejects a changed asset before listening
+00:08 +95: game/offline-practice/test/stage3_authority_test.dart: same-tick waiting heartbeat refreshes freshness without replay
+Shell: {"event":"room_teardown","reason":"socket ended","tick":0,"seen":[0]}
+00:10 +96: All tests passed!

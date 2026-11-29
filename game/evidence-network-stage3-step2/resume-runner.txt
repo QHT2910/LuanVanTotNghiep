@@ -1,0 +1,18 @@
+Diagnostic APK SHA256 5d31656b5874a45d4bbe1da78cb80b3513ae5ae6f4e58fc7446a0d34ede2a588
+server PID 16920
+native PID 21424
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.example.offline_practice/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.example.offline_practice/.MainActivity
+TotalTime: 3704
+WaitTime: 3708
+Complete
+Scene app PID 9767
+peer PID 2500
+Restore: Performing Streamed Install
+Success
+APK pull-back completed.
+Restored installed SHA256 7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b

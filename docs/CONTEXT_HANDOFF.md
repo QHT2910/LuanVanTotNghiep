@@ -1,3 +1,28 @@
+## Network Stage 3 Bước 2 — 29/11/2026
+
+Lead hiện hành hoàn tất nghiệm thu Bước 2 trên base f79b0b9, root
+`D:\totnghiep\LuanVanTotNghiep`. QA đọc độc lập đã kết thúc, không sửa
+file hoặc chạy AVD. Không khởi động lại Lead cũ. PASS một Pixel_9a Scene
+với native peer/server riêng. Tỉ số 3:2, ba birth T54/T330/T510, 91 cặp
+frame khớp ball/score, FX 1 và 2 mỗi lần trên mỗi client. 96 test qua,
+native smoke qua. ACK display birth và giới hạn snapshot thường in-flight,
+watchdog 120 tick. APK installed/build khôi phục đúng SHA 7da23a38…, app
+và các tiến trình thuộc lượt chạy đã dừng, 8092 hết listen. Xem
+`docs/NETWORK_STAGE3_STEP2_REVIEW.md` để lấy lệnh và evidence. Bước 3
+chưa mở. Bản sửa tay luận văn và evidence cũ giữ nguyên trong workspace.
+
+## Network Stage3 step2 checkpoint / NOT ACCEPTED — 22/11/2026
+
+Read docs/NETWORK_STAGE3_STEP2_CHECKPOINT.md FIRST forresume. Lastlive92/62updated1795327763268 reserve5: only3pointsbeforedstop95, cleanupdone andcheckpoint now; longresumeonlyafterhostverifiedreset. Step2NEWcodeuncommitted;8coretests+analyzePASS, native2client/serverprocesssmoke3:2/birthFX1,2PASS; actualSceneAVDhumanrenderachieved afterasset-beforestaticinit, actualquickbirthT9rev1handerror0. Partial247sameepoch/tickpairs0ballscoremismatch,maxhand0; NOTfullorigin/trajectory/air2/3FX/negativeAVDacceptance. Seenwatchdog600stilltearsdown tick1365seen915/762; thresholdbumpdiagnosticonlyNOTfix. InvestigatePowerShellredirectblockingIOhypothesis; useNodefsstdio heldchild orcompiledkernel PIDdirect; addassetSHAguard/birthACKbackpressure/effecttests/rawbirthmetadata. Don'tclaimcomplete, noQA/Cindystep2reviewyet.
+
+Allownedserver/peer stopped usingverifiedport/PID/path; appforce-stopped; installedAPKrestore+pullverified7da23a38…; buildAPKrestored. ExistingAVDleftopen single/configunchanged. RawfullUTF8 scene-quick-log/events/partialsummary andpeer/servertrace in game/evidence-network-stage3-step2; exploratoryUTF16logsnormalizeBOMawarebeforepublication. Main/offlineStage2/libsimulation/thesisunchanged. Actualpeerquick-sourceaddedafterlastanalyze needsnextgate. NoStep2commit/push; oldmanualthesis/brief/intermediatesremainexcluded. ExistingdeveloperterminalREADONLYplan only; QA notdispatched step2. No newworkers/modelproviderchange.
+
+## Network Stage3 step2 active — 22/11/2026
+
+User authorized ONLYstep2 onf79b0b9: authoritativepose/hand/feetreceiveT/releaseonce, snapshotbirthT beforeT+n, firstflyingbaselineNOFX, 1AVD+separateDartpeer/serverloopback. No2AVD/physical/1v1/thesis. LastLIVE72/59updated1795326755404 reserve5 stop>=95. ExistingOrcadeveloper terminalREADONLYcontract received, QA notyetnewdispatch. Lead implemented NEW stage3/{pose_authority,room_v2,birth_timeline,client_v2}.dart, stage3_server.dart, toolsstage3server/peer, diagnosticstage3_network_scene target (defaultmainStage2/offline unchanged). RoomsubclassesStage1Room; interceptreleaseasvalidatedkeepthenPractice.release(displayedOrigin:cachedhandT), immutablefull67TRSframes, samefeetguard/generation/fastfreeze. Birthtimeline bounded8 preservesT beforelatestordinary, strictdecodewholepacketTRS67; displayFXabsolute/initialbaseline. 8newcoretests actualPASS andanalyzePASS; transport/Scene codeanalyzePASSafterunusedimportfix. NoStep2runtimePASSyet.
+
+Buildsession7310 stage3_network_scene target inprogress/loggame/evidence-network-stage3-step2/build-scene.txt. BaselineinstalledAPKpulled .scratch/stage3-step2-preserve/installed-before.apk SHA7da23a38…; stillinstalledbaseline atcheckpoint. MUSTrestoreafteranydiagnosticinstall+pullhashverify; buildoutputbeforeAPKavailable.scratch/stage3-preserve/app-debug-before.apk. 1existingAVDemulator5554 alive noGPU/RAMchanges. Serverport8092loopbackNOTSTARTEDyet, nativepeerNOTSTARTED. Sceneawaitstatic timeout30s; priorstep1shaderreadinessstalled so mustrecordactualfailureifso, neverclaimhumanrenderfromnumericalcollector. Next build→preserve/install/runactual→server+peer separateprocess→scenario/testscore2/3air/shortcancel/dup/burst/rawlogs+QA/Cindy. Missinghardening: serverassetSHAcryptoguard, birthack/backpressure explicit beyondclientqueue8/serverseen120, moreeffect/score/networktests; doNOTclaimproduction. Nofinishcommitstep2yet. Oldmanualthesis/brief/intermediatesexcludedfuturefinish.
+
 ## Network Stage3 step1 QA closure PASS — 22/11/2026
 
 ExistingOrcaQA terminalencodingPASS0?/FFFD/NUL,32tablerows/42manifesthashes correct; golden1944fc37/comparison79c00548 unchanged. qa-encoding-closure.md saved; numerical/sourcePASS reused. Proof32cases/1e-4m maxhand0/local5.96e-8 only, noStep2. Cindy result sent beforefinish, reviewpending. FinalLeadreviewdone, baselineAPKrestored7da, appstopped, no sourcegameplay/thesisedits. Readyfinish onlynewdiagnostics/evidence/docs/checkpoint excludesoldmanualthesis/brief/intermediates and damagedVMlogs (localpreserved;goldenJSON/readablepublic). No new task/AVD/build authorizedneeded.
@@ -645,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-11-22T05:36:36.153Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `4b19355d53beeb74a37c918012b25f6165f8f88a`.
-- Local tracking origin/main: `4b19355d53beeb74a37c918012b25f6165f8f88a` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 17 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-11-29T14:27:08.565Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `f79b0b95f4dfb8b166c344a36fe406715dca8627`.
+- Local tracking origin/main: `f79b0b95f4dfb8b166c344a36fe406715dca8627` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 32 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
