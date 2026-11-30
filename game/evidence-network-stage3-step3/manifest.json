@@ -113,8 +113,8 @@
     },
     {
       "path": "game/evidence-network-stage3-step3/run16/host-cleanup.json",
-      "sha256": "f077c479a77e3a2896d3d69304996fa1ca73eab13ff5daaf576abfdcaa6aef8d",
-      "bytes": 467
+      "sha256": "807af57f75c7ef4a81bff006efd40ae79997d2750e552746123b32944f9998a6",
+      "bytes": 456
     },
     {
       "path": "game/evidence-network-stage3-step3/run16/receipt.json",
