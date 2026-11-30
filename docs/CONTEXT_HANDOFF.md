@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-11-29T14:27:08.565Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `f79b0b95f4dfb8b166c344a36fe406715dca8627`.
-- Local tracking origin/main: `f79b0b95f4dfb8b166c344a36fe406715dca8627` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 32 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-11-30T03:12:04.634Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `4a654daf599c325bac098693365d77c242844299`.
+- Local tracking origin/main: `4a654daf599c325bac098693365d77c242844299` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 94 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -700,3 +700,18 @@ Nếu nhận yêu cầu tiếp, đọc đúng phạm vi và Git hiện tại r�
 Cập nhật chốt mốc: OrcaQArefactor terminalPASS khôngP1/P2, qa/refactor-layout-2026-11-10.md; source/test/body/API khôngđổihànhvi. Chuẩnbịchốtorganizationriêng(loạithesis/research), rồichốtcontentthesisriêng. Đọcgitlog/status trước replay. DeveloperchỉđọcđangchuẩnbịDashproposal, CHƯAápDash; Figma chưaComputerUse/file/PNG. KhôngruntimeAPKrefactor.
 
 QA M3b terminalđạt (OrcaWorkerSol6.1/rootOLDchỉđọc); qa/milestone-3b-final.md. ChưaFigmaComputerUse/file/PNG, khôngcoiUIxong. ChốtGitM3btheoAGENTS, mãcommittraGitlogthayvìreplaylệnhcũ. KhôngthêmBlock/mạng.
+## Network Stage 3 Bước 3 — 30/11/2026
+
+Base 4a654da. Hai Scene Android cùng APK và server loopback. Giữ luận văn, baseline offline/Stage2, luật ném và ngưỡng tay–origin 1e-4 m. Vòng trận 11 điểm/3 phút, Internet và máy thật ngoài phạm vi.
+
+Orca trong chat gốc. Lead OpenAI GPT-6.2 Sol thực thi build và AVD. Developer OpenAI GPT-6.1 Sol o7v9oxz0vq8wm7n5527dnta1 đã bàn giao thiết kế hai AVD. Research jd9vksiiuzyzc4vob7urzu6h dùng ACP agy Argon High, đã trả ma trận được dùng và là Research chính.
+
+QA ACP Hydrogen High sidzyr2l6dzbqbn91mw04e4h hoàn tất nhưng không có đầu ra hoặc mã lỗi auth từ host. Giữ lịch sử. QA OpenAI gốc bkm37d3uiwhgp757im7y9hov đã chạy rollback spot-check một birth Bước 2, tay–origin 0 m. Cindy đã nhận kết quả. Dùng QA gốc cho audit Bước 3. Đội 8/8, Thesis AGY chưa tạo.
+
+Lead thêm khung chẩn đoán STAGE3_TWO_SCENE_PROOF, runner/checker và epoch trong log server. Lượt 11 và 14 đều ghi 3:2, ba birth, quick/cancel và B báo disconnected khi dừng A. Lượt 11 có 59 frame chung, lượt 14 có 41. Checker FAIL vì thiếu mẫu bay chung trong 24 tick đầu của cú 1. Lượt 11 còn thiếu mẫu chung của cú 3. Gate giữ nguyên. Xem docs/NETWORK_STAGE3_STEP3_REVIEW.md và game/evidence-network-stage3-step3/run11, run14.
+
+Lượt 12/13 ở 360 × 808 mất AVD A trước kết nối. Recovery sau cold boot xác minh APK A về SHA 7da23a38…, không còn override hoặc ánh xạ thử. Runner trở lại 540 × 1212. Lượt 15 thử cap 24 fps, timeout warmup của A, cả hai baseline đã phục hồi. Đã trả cap về mặc định và chuẩn bị lượt 16 đợi qua 60 tick ready trước khi charge lần đầu. Không đổi nhịp server hoặc checker. Chưa chốt Bước 3, chưa commit hoặc push.
+
+Sau runner kiểm APK A qua bản pull, B không cài, wm size, adb reverse, build output và TCP 8092. Chỉ dừng AVD Lead mở. Yêu cầu QA độc lập đối chiếu evidence và báo Cindy theo kết quả. Giữ reserve 5%, dùng quota live. Không đưa draft luận văn, APK hoặc log cũ vào Git.
+
+Lượt 16 đạt checker và QA độc lập với nguyên tiêu chí. Cùng epoch, hai Scene 3:2, 59 frame cùng tick/revision, có mẫu bay sớm chung cả 3 cú, tay–origin tối đa 0 m, sai số quỹ đạo tối đa 1,62e-7 m. Quick 0 tick, cancel chặn release, B disconnected, teardown tick 663. Analyze/build đạt, Flutter 96/96. Khôi phục APK 7da23a38… cho A và build, B trả về chưa cài; size/reverse/port 8092 sạch, hai AVD do Lead mở đã tắt. Evidence tại game/evidence-network-stage3-step3/run16. QA Orca OpenAI tự ghép log và xác minh 30/30 mục manifest. Hồ sơ Git chốt theo kết quả lệnh finish-session.

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:vector_math/vector_math.dart' as v;
 import '../src/presentation/human_actor.dart';
 import '../src/network/stage3/client_v2.dart';
 import 'hand_cpu.dart' show HandCpu;
+import 'stage3_two_scene_proof.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +30,11 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   Stage3Client? client;
   String status = 'preparing';
   int fx = 0;
+  TwoSceneProof twoScene = TwoSceneProof();
+  static const twoSceneEnabled = bool.fromEnvironment('STAGE3_TWO_SCENE_PROOF');
+  int warmupFrames = 0;
+  bool checkingStart = false;
+  Duration lastStartCheck = Duration.zero;
   int? proofChargeTick;
   bool proofJumped = false, proofReleased = false;
   final camera = fs.PerspectiveCamera(
@@ -98,7 +105,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       );
       s.add(ball!);
       if (!alive) return;
-      connect();
+      if (!twoSceneEnabled) connect();
       setState(() {});
     } catch (e) {
       log({'event': 'prepare_error', 'reason': e.runtimeType.toString()});
@@ -110,6 +117,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     if (!alive || background || scene == null || actors.length != 2) return;
     client?.close('reconnect');
     fx = 0;
+    twoScene = TwoSceneProof();
     proofChargeTick = null;
     proofJumped = proofReleased = false;
     late final Stage3Client c;
@@ -121,7 +129,11 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       (e) {
         if (alive && identical(client, c)) {
           log(e);
-          if (const bool.fromEnvironment('STAGE3_AIR_PROOF')) airProof(c);
+          if (twoSceneEnabled) {
+            twoScene.receive(c);
+          } else if (const bool.fromEnvironment('STAGE3_AIR_PROOF')) {
+            airProof(c);
+          }
         }
       },
     );
@@ -156,6 +168,15 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   // Sole runtime Scene writer. No HumanActor.setPose, Practice.advance, or client ballistic extrapolation.
   void tick(Duration elapsed, double delta) {
     if (!alive || background || scene == null) return;
+    if (twoSceneEnabled && client == null) {
+      if (warmupFrames < 8) {
+        if (++warmupFrames == 8) log({'event': 'two_scene_warm'});
+      } else if (!checkingStart &&
+          elapsed - lastStartCheck >= const Duration(milliseconds: 250)) {
+        lastStartCheck = elapsed;
+        checkStart();
+      }
+    }
     if (client?.closed == true) {
       scene!.update(0);
       return;
@@ -204,6 +225,9 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         'revision': f.revision,
         'birthId': commit.birthId,
         'ball': f.data['ball'],
+        'actualBall': ball!.position.storage.toList(),
+        'shotKey': f.core.shotKey,
+        'ready': f.core.ready,
         'scores': f.core.scores,
         'effectIds': [for (final e in commit.effects) e.id],
         'handErrorMetres': maxHandError,
@@ -216,12 +240,35 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
             for (final actor in actors) actor.node.position.storage.toList(),
           ],
       });
-      setState(
-        () => status =
-            'tick ${f.tick}:${f.revision} | ${f.core.scores.join(':')} | FX $fx',
-      );
+      if (twoSceneEnabled) {
+        final nextStatus =
+            'slot ${client!.slot} | ${f.core.scores.join(':')} | FX $fx';
+        if (status != nextStatus) setState(() => status = nextStatus);
+      } else {
+        setState(
+          () => status =
+              'tick ${f.tick}:${f.revision} | ${f.core.scores.join(':')} | FX $fx',
+        );
+      }
     } else {
       scene!.update(0);
+    }
+  }
+
+  Future<void> checkStart() async {
+    checkingStart = true;
+    final signal = File(
+      '/data/user/0/com.example.offline_practice/stage3-start',
+    );
+    try {
+      if (await signal.exists() && alive && !background && client == null) {
+        await signal.delete();
+        if (alive && !background && client == null) connect();
+      }
+    } on FileSystemException {
+      log({'event': 'prepare_error', 'reason': 'two-scene start signal'});
+    } finally {
+      checkingStart = false;
     }
   }
 

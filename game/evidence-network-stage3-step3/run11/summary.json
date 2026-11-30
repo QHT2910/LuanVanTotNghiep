@@ -1,0 +1,24 @@
+{
+  "pass": false,
+  "epoch": "41b96023d10d92404738c9783bc0cdfb",
+  "paired": 59,
+  "earlyFlightPairs": [
+    {
+      "birthId": 1,
+      "ticks": []
+    },
+    {
+      "birthId": 2,
+      "ticks": [
+        333,
+        339,
+        345
+      ]
+    },
+    {
+      "birthId": 3,
+      "ticks": []
+    }
+  ],
+  "error": "Birth 1 has no paired Scene frame in its first 24 flight ticks"
+}

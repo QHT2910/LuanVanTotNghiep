@@ -1,0 +1,170 @@
+{
+  "pass": true,
+  "epoch": "addda1326e1f5873513fd5df7dd895ec",
+  "paired": 59,
+  "earlyFlightPairs": [
+    {
+      "birthId": 1,
+      "ticks": [
+        120,
+        126
+      ]
+    },
+    {
+      "birthId": 2,
+      "ticks": [
+        396,
+        411
+      ]
+    },
+    {
+      "birthId": 3,
+      "ticks": [
+        582
+      ]
+    }
+  ],
+  "births": [
+    {
+      "birthId": 1,
+      "inputSeq": 192,
+      "poseTick": 108,
+      "revision": 1,
+      "owner": 0,
+      "generation": 1,
+      "chargeSeq": 136,
+      "shotKey": "addda1326e1f5873513fd5df7dd895ec:0:1",
+      "origin": [
+        -1.103119969367981,
+        2.4700913429260254,
+        2.563567876815796
+      ],
+      "velocity": [
+        0.8018349413899978,
+        7.281220469338552,
+        -4.044041669358755
+      ],
+      "gravity": 9.81,
+      "feet": [
+        -1,
+        0,
+        3
+      ],
+      "releasePlayerY": 1.05855,
+      "points": 3,
+      "chargeTicks": 45,
+      "scene": [
+        {
+          "slot": 0,
+          "handError": 0,
+          "feetError": 1.9073476131836742e-10,
+          "ballError": 0,
+          "flightSamples": 2,
+          "flightError": 4.2672264411277845e-8
+        },
+        {
+          "slot": 1,
+          "handError": 0,
+          "feetError": 1.9073476131836742e-10,
+          "ballError": 0,
+          "flightSamples": 3,
+          "flightError": 9.552169277666976e-8
+        }
+      ]
+    },
+    {
+      "birthId": 2,
+      "inputSeq": 488,
+      "poseTick": 387,
+      "revision": 1,
+      "owner": 1,
+      "generation": 2,
+      "chargeSeq": 429,
+      "shotKey": "addda1326e1f5873513fd5df7dd895ec:1:1",
+      "origin": [
+        0.827794075012207,
+        2.496338367462158,
+        0.3374210298061371
+      ],
+      "velocity": [
+        -0.6371365920640188,
+        7.2624725946698865,
+        -2.568746413390448
+      ],
+      "gravity": 9.81,
+      "feet": [
+        1,
+        0,
+        0.7499999999999961
+      ],
+      "releasePlayerY": 1.05855,
+      "points": 2,
+      "chargeTicks": 48,
+      "scene": [
+        {
+          "slot": 0,
+          "handError": 0,
+          "feetError": 1.9073476135794933e-10,
+          "ballError": 0,
+          "flightSamples": 3,
+          "flightError": 1.5322058895526389e-7
+        },
+        {
+          "slot": 1,
+          "handError": 0,
+          "feetError": 1.9073476135794933e-10,
+          "ballError": 0,
+          "flightSamples": 3,
+          "flightError": 1.5322058895526389e-7
+        }
+      ]
+    },
+    {
+      "birthId": 3,
+      "inputSeq": 746,
+      "poseTick": 561,
+      "revision": 1,
+      "owner": 0,
+      "generation": 2,
+      "chargeSeq": 745,
+      "shotKey": "addda1326e1f5873513fd5df7dd895ec:0:2",
+      "origin": [
+        -1.3239524364471436,
+        0.8593953847885132,
+        3.097494602203369
+      ],
+      "velocity": [
+        0.5819323137799044,
+        8.431717582293919,
+        -2.6801031853098185
+      ],
+      "gravity": 9.81,
+      "feet": [
+        -1,
+        0,
+        3
+      ],
+      "releasePlayerY": 0,
+      "points": 3,
+      "chargeTicks": 0,
+      "scene": [
+        {
+          "slot": 0,
+          "handError": 0,
+          "feetError": 0,
+          "ballError": 0,
+          "flightSamples": 3,
+          "flightError": 9.831666702941245e-8
+        },
+        {
+          "slot": 1,
+          "handError": 0,
+          "feetError": 0,
+          "ballError": 0,
+          "flightSamples": 2,
+          "flightError": 1.616870541860711e-7
+        }
+      ]
+    }
+  ]
+}

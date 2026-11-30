@@ -185,10 +185,11 @@ class Stage3Server {
             if (result != 'duplicate' && displayed > _displayedBirth[slot]!) {
               _displayedBirth[slot] = displayed;
             }
-            if (request['op'] != 'keep' && request['op'] != 'move') {
+            if (request['op'] != 'keep') {
               stdout.writeln(
                 jsonEncode({
                   'event': 'input',
+                  'epoch': room.epoch,
                   'tick': room.tick,
                   'slot': slot,
                   'seq': request['seq'],
@@ -237,6 +238,7 @@ class Stage3Server {
     stdout.writeln(
       jsonEncode({
         'event': 'room_teardown',
+        'epoch': room.epoch,
         'reason': reason,
         'tick': room.tick,
         'seen': [for (final p in room.peers.values) p.seen],

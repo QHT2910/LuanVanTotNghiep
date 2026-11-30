@@ -1,0 +1,160 @@
+{
+  "base": "4a654daf599c325bac098693365d77c242844299",
+  "checkerPassingRun": "run16",
+  "apkSha256": "f9b7e90369439b74bc92a0c9a7858d7f45b3d467d9e3f6291f6e2eb0dc496dcb",
+  "serverExeSha256": "37c8407a07afbd5ca348aa2d197320c27626ee9a5ef908b5c65693616b0fc101",
+  "assetSha256": "87d9b9a6d5a3e2bd89621972c38196aadb52638b91bff21eda685f5e488741ba",
+  "apkBuildTarget": "android-x64 debug",
+  "records": [
+    {
+      "path": "game/offline-practice/lib/diagnostics/stage3_network_scene.dart",
+      "sha256": "3824acaa0f8009879265bd242e35db5131b0776e2a80c9c35bb98acf5705eb14",
+      "bytes": 11734
+    },
+    {
+      "path": "game/offline-practice/lib/diagnostics/stage3_two_scene_proof.dart",
+      "sha256": "74372e8b03b26c0ff0193248c4f14dd3c4a485888c7d2c024b12c89bb148e691",
+      "bytes": 1534
+    },
+    {
+      "path": "game/offline-practice/lib/src/network/stage3_server.dart",
+      "sha256": "96541ba93d2e22409957897ac15def0a4058322c3e23c7d164f2de01bc363732",
+      "bytes": 8204
+    },
+    {
+      "path": "game/offline-practice/tool/stage3_two_scene_runtime.cjs",
+      "sha256": "9771da2974c92a7f40b35e80f78e167e9b0b64f528fc08dbe2a2320244d13a56",
+      "bytes": 8231
+    },
+    {
+      "path": "game/offline-practice/tool/stage3_two_scene_evidence.cjs",
+      "sha256": "5510cf3286e1b38e94c7b5630896d082961d6d4568222090633ae15f01ae1d9c",
+      "bytes": 6514
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/receipt.json",
+      "sha256": "91bde157ec072b84cf957c6cd65f599a22d0d7147c0abab8ee2ca13523d04f51",
+      "bytes": 1388
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/scene-0-final.png",
+      "sha256": "8b463c1a8d878b9981477a4b4db97d5478483021ebb82bef9c6d2ac82126cfd3",
+      "bytes": 89542
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/scene-0.jsonl",
+      "sha256": "317b2c54e50c843d77ee120d2cea86bdc7c81a8a59138ff664749b595fe724f0",
+      "bytes": 42595
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/scene-1-disconnected.png",
+      "sha256": "e3766a29075ba6179b3056ecbb51515cca8a073270312876725ef1564cd35559",
+      "bytes": 86636
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/scene-1-final.png",
+      "sha256": "277b06abddb42b6b543e2616a82b13243e25d942d3df053041178827a4af7c63",
+      "bytes": 87290
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/scene-1.jsonl",
+      "sha256": "75f759d1eb357d0a7223d303a4ebc3233ffdc9cbc34cb630125c48f00d9b52c8",
+      "bytes": 47950
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/server.txt",
+      "sha256": "78f6237fc790437219ab5c55d7367811138f4ff3e65bfab6c4cc233c4073a604",
+      "bytes": 12448
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run11/summary.json",
+      "sha256": "43a459494f7501b6f087f04024fe25f801655b7f86d8a93e216eaca206656dbd",
+      "bytes": 386
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/receipt.json",
+      "sha256": "eb614a560731d67e14f75f4d5f0d74e45c2e4dea9fa28233e7d8bd3246e774b4",
+      "bytes": 1388
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/scene-0-final.png",
+      "sha256": "f4fa5a90bb0bf3d2da63a5f865c16008191d8cd3cf444a54eb13a3401a59e216",
+      "bytes": 89136
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/scene-0.jsonl",
+      "sha256": "53b0c7a3a9c822c886b99df899c11acd6ed0d22306a838841e46cf2c76eed51c",
+      "bytes": 44869
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/scene-1-disconnected.png",
+      "sha256": "552780c035c1766011e1ef0368353926ad789cb96d5b11635f5330ee4b4fc168",
+      "bytes": 86017
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/scene-1-final.png",
+      "sha256": "8df5b88d514d786fa578ff438616187b551f7dea5b45f24e52fc7698515657a8",
+      "bytes": 86419
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/scene-1.jsonl",
+      "sha256": "128c0dbe7fe97496a4937c2d974e2fb44ba5b1631789a3a86e2fb439c791ff43",
+      "bytes": 47659
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/server.txt",
+      "sha256": "79c0467794ce982e6c22409d79270cf0b431c4bcc521cf83a3212cac1b18b383",
+      "bytes": 12450
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run14/summary.json",
+      "sha256": "c47bb028987b17024a151acc670b4797e0dcc5ec8a288f8a735878a9c5d56b1b",
+      "bytes": 418
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/host-cleanup.json",
+      "sha256": "f077c479a77e3a2896d3d69304996fa1ca73eab13ff5daaf576abfdcaa6aef8d",
+      "bytes": 467
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/receipt.json",
+      "sha256": "512199c6db999b6c1c015b042aaff2fade1e383421afb4a8375e4b2faa3a7b9f",
+      "bytes": 1389
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/scene-0-final.png",
+      "sha256": "6a741e5142b8863fb93c4f2a809a2d99da45102fb685500b920855b73a8e2346",
+      "bytes": 89065
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/scene-0.jsonl",
+      "sha256": "8ead254c2f352dd4b80bc8c7376e957b377c4ffe3872762a4d44ba91afc023aa",
+      "bytes": 50644
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/scene-1-disconnected.png",
+      "sha256": "1f4ef7e3eb9efc32625a6c81da99df121097c353f25c719b1bccc9b130e18a64",
+      "bytes": 86066
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/scene-1-final.png",
+      "sha256": "2668ee4f52c7cd09beadba890a605e83bfd78b04a334469ee87a5e13c28d5748",
+      "bytes": 86823
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/scene-1.jsonl",
+      "sha256": "d98a4fe1f36ca39d3e0769493bb4ea8a57a3cdc556aac6a7bce2ed7a5d3253ce",
+      "bytes": 50381
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/server.txt",
+      "sha256": "7179ffadae90299824bdcdefb65bff748193f2d064058c55f60ce67b0eda3c33",
+      "bytes": 9972
+    },
+    {
+      "path": "game/evidence-network-stage3-step3/run16/summary.json",
+      "sha256": "2ea59b28640bc08556c13d307224c39d166773815dcf87f3d4853d1880fd85f3",
+      "bytes": 3511
+    }
+  ]
+}
