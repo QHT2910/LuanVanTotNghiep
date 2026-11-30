@@ -10,6 +10,7 @@ import 'package:vector_math/vector_math.dart' as v;
 import '../src/presentation/human_actor.dart';
 import '../src/network/stage3/client_v2.dart';
 import 'hand_cpu.dart' show HandCpu;
+import 'local_match_proof.dart';
 import 'stage3_two_scene_proof.dart';
 
 void main() {
@@ -29,6 +30,15 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   fs.Node? ball;
   Stage3Client? client;
   String status = 'preparing';
+  static const localMatch = bool.fromEnvironment('LOCAL_MATCH');
+  static const matchProofEnabled = bool.fromEnvironment('LOCAL_MATCH_PROOF');
+  LocalMatchProof? matchProof;
+  final roomInput = TextEditingController();
+  Map<String, Object?>? matchState;
+  String? matchHudScore;
+  int? chargePointer;
+  bool get canPlay => !localMatch || matchState?['phase'] == 'running';
+  bool get ownsBall => client?.timeline?.displayed?.core.owner == client?.slot;
   int fx = 0;
   TwoSceneProof twoScene = TwoSceneProof();
   static const twoSceneEnabled = bool.fromEnvironment('STAGE3_TWO_SCENE_PROOF');
@@ -105,7 +115,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       );
       s.add(ball!);
       if (!alive) return;
-      if (!twoSceneEnabled) connect();
+      if (!twoSceneEnabled && !localMatch) connect();
       setState(() {});
     } catch (e) {
       log({'event': 'prepare_error', 'reason': e.runtimeType.toString()});
@@ -113,9 +123,12 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     }
   }
 
-  void connect() {
+  void connect({bool create = false}) {
     if (!alive || background || scene == null || actors.length != 2) return;
     client?.close('reconnect');
+    chargePointer = null;
+    matchState = null;
+    matchHudScore = null;
     fx = 0;
     twoScene = TwoSceneProof();
     proofChargeTick = null;
@@ -129,21 +142,57 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       (e) {
         if (alive && identical(client, c)) {
           log(e);
-          if (twoSceneEnabled) {
+          if (matchProof != null &&
+              matchState?['phase'] == 'running' &&
+              e['event'] == 'received') {
+            matchProof!.receive(c, matchState!);
+          } else if (twoSceneEnabled) {
             twoScene.receive(c);
           } else if (const bool.fromEnvironment('STAGE3_AIR_PROOF')) {
             airProof(c);
           }
         }
       },
+      onMatchState: localMatch
+          ? (state) {
+              if (!alive || !identical(client, c)) return;
+              log({'event': 'match_state', 'slot': c.slot, ...state});
+              if (state['phase'] != 'running') {
+                c.x = c.z = 0;
+                chargePointer = null;
+              }
+              final previous = matchState;
+              final changed =
+                  previous == null ||
+                  previous['phase'] != state['phase'] ||
+                  matchSeconds(previous) != matchSeconds(state) ||
+                  !listEquals(
+                    previous['ready'] as List?,
+                    state['ready'] as List?,
+                  );
+              matchState = state;
+              if (changed) setState(() {});
+              if (state['phase'] != 'running') matchProof?.receive(c, state);
+            }
+          : null,
     );
     client = c;
-    c.connect(
-      const String.fromEnvironment(
-        'NETWORK_URL',
-        defaultValue: 'ws://10.0.2.2:8092/room/stage3',
-      ),
+    const address = String.fromEnvironment(
+      'NETWORK_URL',
+      defaultValue: 'ws://10.0.2.2:8092/room/stage3',
     );
+    c.connect(
+      localMatch
+          ? Uri.parse(address)
+                .replace(
+                  queryParameters: create
+                      ? {'create': '1'}
+                      : {'code': roomInput.text.trim()},
+                )
+                .toString()
+          : address,
+    );
+    if (localMatch) setState(() => status = 'Đang kết nối');
   }
 
   // Drive the same input channel as the controls using confirmed server ticks.
@@ -168,7 +217,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   // Sole runtime Scene writer. No HumanActor.setPose, Practice.advance, or client ballistic extrapolation.
   void tick(Duration elapsed, double delta) {
     if (!alive || background || scene == null) return;
-    if (twoSceneEnabled && client == null) {
+    if ((twoSceneEnabled || matchProofEnabled) && client == null) {
       if (warmupFrames < 8) {
         if (++warmupFrames == 8) log({'event': 'two_scene_warm'});
       } else if (!checkingStart &&
@@ -240,7 +289,10 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
             for (final actor in actors) actor.node.position.storage.toList(),
           ],
       });
-      if (twoSceneEnabled) {
+      if (localMatch) {
+        final score = '${f.core.owner}:${f.core.scores.join(':')}';
+        if (matchHudScore != score) setState(() => matchHudScore = score);
+      } else if (twoSceneEnabled) {
         final nextStatus =
             'slot ${client!.slot} | ${f.core.scores.join(':')} | FX $fx';
         if (status != nextStatus) setState(() => status = nextStatus);
@@ -262,8 +314,19 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     );
     try {
       if (await signal.exists() && alive && !background && client == null) {
+        final command = matchProofEnabled
+            ? (await signal.readAsString()).trim().split(':')
+            : null;
         await signal.delete();
-        if (alive && !background && client == null) connect();
+        if (!alive || background || client != null) return;
+        if (command == null) {
+          connect();
+        } else if (command.length == 2 &&
+            {'target', 'deadline', 'block'}.contains(command[0])) {
+          matchProof = LocalMatchProof(command[0]);
+          roomInput.text = command[1];
+          connect(create: command[1] == 'create');
+        }
       }
     } on FileSystemException {
       log({'event': 'prepare_error', 'reason': 'two-scene start signal'});
@@ -275,7 +338,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   Widget move(String label, double x, double z) => Listener(
     onPointerDown: (_) {
       final c = client;
-      if (c != null) {
+      if (c != null && canPlay) {
         c.x = x;
         c.z = z;
         c.send('move');
@@ -303,6 +366,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     background = state != AppLifecycleState.resumed;
     if (background) {
+      chargePointer = null;
       client?.close('background disconnected');
     }
     if (alive) setState(() {});
@@ -313,6 +377,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     leaving = true;
     WidgetsBinding.instance.removeObserver(this);
     client?.close('disposed');
+    roomInput.dispose();
     scene?.removeAll();
     for (final a in actors) {
       a.dispose();
@@ -332,7 +397,10 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         SafeArea(
           child: Column(
             children: [
-              Text('STAGE3 V2 human authority diagnostic | $status'),
+              if (localMatch)
+                matchHud()
+              else
+                Text('STAGE3 V2 human authority diagnostic | $status'),
               const Spacer(),
               Wrap(
                 children: [
@@ -340,26 +408,53 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                   move('Right', -1, 0),
                   move('Up', 0, -1),
                   move('Down', 0, 1),
+                  if (!localMatch)
+                    TextButton(
+                      onPressed: background ? null : connect,
+                      child: const Text('Connect'),
+                    ),
                   TextButton(
-                    onPressed: background ? null : connect,
-                    child: const Text('Connect'),
-                  ),
-                  TextButton(
-                    onPressed: () => client?.send('jump'),
+                    onPressed: canPlay ? () => client?.send('jump') : null,
                     child: const Text('Jump'),
                   ),
-                  Listener(
-                    onPointerDown: (_) => client?.send('charge'),
-                    onPointerUp: (_) => client?.send('release'),
-                    onPointerCancel: (_) => client?.send('cancel'),
-                    child: const SizedBox(
-                      width: 100,
-                      height: 48,
-                      child: Center(child: Text('Hold/release')),
+                  if (localMatch) ...[
+                    TextButton(
+                      onPressed: canPlay ? () => client?.send('dash') : null,
+                      child: const Text('Dash'),
                     ),
-                  ),
+                    if (!ownsBall)
+                      TextButton(
+                        onPressed: canPlay ? () => client?.send('block') : null,
+                        child: const Text('Block'),
+                      ),
+                  ],
+                  if (!localMatch || ownsBall)
+                    Listener(
+                      behavior: HitTestBehavior.opaque,
+                      onPointerDown: (e) {
+                        if (canPlay &&
+                            chargePointer == null &&
+                            client?.send('charge') == true)
+                          chargePointer = e.pointer;
+                      },
+                      onPointerUp: (e) {
+                        if (chargePointer != e.pointer) return;
+                        chargePointer = null;
+                        if (canPlay) client?.send('release');
+                      },
+                      onPointerCancel: (e) {
+                        if (chargePointer != e.pointer) return;
+                        chargePointer = null;
+                        client?.send('cancel');
+                      },
+                      child: const SizedBox(
+                        width: 100,
+                        height: 48,
+                        child: Center(child: Text('Hold/release')),
+                      ),
+                    ),
                   TextButton(
-                    onPressed: () => client?.send('cancel'),
+                    onPressed: canPlay ? () => client?.send('cancel') : null,
                     child: const Text('Cancel'),
                   ),
                 ],
@@ -370,4 +465,61 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       ],
     ),
   );
+
+  int matchSeconds(Map<String, Object?> state) =>
+      ((state['remainingMs'] as int) + 999) ~/ 1000;
+
+  Widget matchHud() {
+    final state = matchState;
+    final slot = client?.slot ?? -1;
+    if (state == null || (client?.closed ?? true)) {
+      return Column(
+        children: [
+          Text(status),
+          TextField(
+            controller: roomInput,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: 'Mã phòng'),
+          ),
+          Wrap(
+            children: [
+              TextButton(
+                onPressed: scene == null ? null : () => connect(create: true),
+                child: const Text('Tạo phòng'),
+              ),
+              TextButton(
+                onPressed: scene == null ? null : () => connect(),
+                child: const Text('Vào phòng'),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
+    final seconds = matchSeconds(state);
+    final time =
+        '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    final scores =
+        state['finalScores'] as List? ??
+        client?.timeline?.displayed?.core.scores ??
+        [0, 0];
+    final result = state['winner'] == null
+        ? 'Hòa'
+        : state['winner'] == slot
+        ? 'Thắng'
+        : 'Thua';
+    final ready = state['ready'];
+    return Column(
+      children: [
+        Text('Phòng ${state['code']} | $time'),
+        Text('Bạn ${scores[slot]} – ${scores[1 - slot]} Đối thủ'),
+        if (state['phase'] == 'lobby' && ready is List && ready.length == 2)
+          TextButton(
+            onPressed: () => client?.send('ready', ready: ready[slot] != true),
+            child: Text(ready[slot] == true ? 'Hủy sẵn sàng' : 'Sẵn sàng'),
+          ),
+        if (state['phase'] == 'finished') Text('$result · ${state['reason']}'),
+      ],
+    );
+  }
 }

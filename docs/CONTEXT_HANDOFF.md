@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-11-30T03:12:45.830Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `bc3ecc049be5dedab7a6adbde4e0ab6dfd5aaec8`.
-- Local tracking origin/main: `bc3ecc049be5dedab7a6adbde4e0ab6dfd5aaec8` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 88 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-11-30T10:55:53.833Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `feb14ba3c173ae83bedf218bd22a43620644d975`.
+- Local tracking origin/main: `feb14ba3c173ae83bedf218bd22a43620644d975` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 101 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -715,3 +715,15 @@ Lượt 12/13 ở 360 × 808 mất AVD A trước kết nối. Recovery sau cold
 Sau runner kiểm APK A qua bản pull, B không cài, wm size, adb reverse, build output và TCP 8092. Chỉ dừng AVD Lead mở. Yêu cầu QA độc lập đối chiếu evidence và báo Cindy theo kết quả. Giữ reserve 5%, dùng quota live. Không đưa draft luận văn, APK hoặc log cũ vào Git.
 
 Lượt 16 đạt checker và QA độc lập với nguyên tiêu chí. Cùng epoch, hai Scene 3:2, 59 frame cùng tick/revision, có mẫu bay sớm chung cả 3 cú, tay–origin tối đa 0 m, sai số quỹ đạo tối đa 1,62e-7 m. Quick 0 tick, cancel chặn release, B disconnected, teardown tick 663. Analyze/build đạt, Flutter 96/96. Khôi phục APK 7da23a38… cho A và build, B trả về chưa cài; size/reverse/port 8092 sạch, hai AVD do Lead mở đã tắt. Evidence tại game/evidence-network-stage3-step3/run16. QA Orca OpenAI tự ghép log và xác minh 30/30 mục manifest. Hồ sơ Git chốt theo kết quả lệnh finish-session.
+
+## Trận 1v1 cục bộ — 30/11/2026
+
+Quang giao vòng phòng → ready → chơi → kết quả trên hai AVD, nền feb14ba. Research Orca AGY Argon High được giao rà luật và oracle. Developer Orca GPT-6.1 Sol bị chặn ghi do writable root cũ; không có cách đổi root qua công cụ Orca hiện có. Worker bàn giao mốc code chỉ đọc và Lead tích hợp trong D:/totnghiep/LuanVanTotNghiep. QA gốc GPT-6.2 Sol sẽ rà raw sau các lượt. Cindy đã nhận biên nhận và các chính sách thử cần duyệt riêng. Giữ luận văn và các routes.
+
+Mode LOCAL_MATCH có clock Stopwatch 180 giây, quyền sở hữu bóng, Block thử, mã phòng và HUD. Analyze/build Android x64 debug đạt. Flutter 102/102 gồm bốn cú 3 điểm thật trong mô phỏng để kết thúc ở 12, khóa deadline và Block tại pose pinned. APK build trả SHA baseline 7da23a38… sau mỗi lần build. APK thử và server.exe trong .scratch/local-match. Hai AVD do Lead mở. Lượt deadline1 đã đạt trên hai AVD, hòa 0–0 sau đúng 180 giây, 74 frame cùng tick/revision, cả hai lệnh nhảy sau kết quả bị từ chối. A có overlay ANR của System UI trong ảnh. Lượt target1 dừng 0–0, target2 dừng 6–8, target3 bị stale snapshot B và xử thua. Lượt target4 dùng tích hợp giảm rebuild HUD và kịch bản charge thích ứng, chạy sau cold boot. Đọc .scratch/local-match/target4-run.txt và thư mục raw. Runner tự khôi phục APK/size/reverse. Lead xác minh cổng 8093 và dừng đúng hai AVD sau cùng. Chưa có verdict, QA hoặc Git mới. Xem docs/LOCAL_MATCH_REVIEW.md. Luật đang thử: hòa khi bằng điểm, bóng bay đóng băng tại deadline, mất kết nối đang chơi xử thua, Block dừng bóng trước crossing và chuyển quyền sau reset tự động. Chưa chốt luật sản phẩm.
+
+Lượt target4 và deadline4 đã qua checker trên APK b8e72a09…. Target 12–4 sau 114,937802 giây, 61 frame chung và FX 1–6 mỗi Scene đúng một lần. Deadline 0–0 sau 180 giây, 97 frame chung. Cả hai lock nhảy trên server. Lead đã xem bốn ảnh, hai ảnh A có cảnh báo Pixel Launcher nhưng HUD đọc được. Evidence copy vào game/evidence-local-match. Block4 đang chạy cùng APK trong .scratch/local-match, tiếp theo đối chiếu raw, cleanup/port/APK, lập manifest và giao QA gốc. Research AGY terminal không có output, Cindy đã nhận thông tin. Chưa commit.
+
+Block4 ghi từ chối ngoài tầm. Block5 đã đạt checker với driver chỉnh lại vị trí B, Block T231 sau release T219, hai Scene cùng 0–0, chuyển quyền T294 và B nhận thắng do A dừng T303. APK Block riêng 68c2b29f…, cùng server, cả hai AVD cài đúng hash của lượt. Cleanup đã xác minh A và build trở về APK 7da23a38…, B không cài, kích thước/reverse phục hồi, cổng 8093 trống và hai AVD thử đã tắt. Evidence trong game/evidence-local-match, 37 mục manifest. Chuyển QA gốc độc lập rồi chốt Git và báo Cindy. Chưa sửa luận văn hoặc đổi route.
+
+QA Orca OpenAI terminal PASS scope local trên target4/deadline4/block5, tự xác minh 61/97/14 frame và 37/37 hash. Validation gói HUD riêng chưa bao phủ đầy đủ ready/blocks/time và bất biến phase như BirthTimeline. Xem báo cáo cho phạm vi kết luận và chính sách còn cần chốt. Chốt Git theo biên nhận finish-session.

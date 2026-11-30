@@ -499,6 +499,21 @@ class Practice {
     _emit(value ? 'paused' : 'resumed');
   }
 
+  /// Stops a live shot at its current position after an authoritative block.
+  bool stopFlyingForBlock() {
+    final shot = _shot;
+    if (_paused ||
+        _phase != PracticePhase.flying ||
+        shot == null ||
+        shot._crossed) {
+      return false;
+    }
+    shot._crossed = true;
+    _phase = PracticePhase.waiting;
+    _wait = 0;
+    return true;
+  }
+
   void newRound([String reason = 'manual']) {
     final wasDashing = dashing;
     cancelDash('round_reset');

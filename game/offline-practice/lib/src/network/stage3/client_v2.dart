@@ -6,9 +6,10 @@ import 'birth_timeline.dart';
 import 'pose_authority.dart';
 
 class Stage3Client {
-  Stage3Client(this.onStatus, this.onPacket);
+  Stage3Client(this.onStatus, this.onPacket, {this.onMatchState});
   final void Function(String) onStatus;
   final void Function(Map<String, Object?>) onPacket;
+  final void Function(Map<String, Object?>)? onMatchState;
   WebSocket? socket;
   StreamSubscription<dynamic>? sub;
   Timer? heartbeat;
@@ -53,7 +54,8 @@ class Stage3Client {
           close('stale snapshot');
           return;
         }
-        if (timeline?.received?.core.ready == false &&
+        if (onMatchState == null &&
+            timeline?.received?.core.ready == false &&
             now - connectedAt > 30000) {
           close('waiting peer timeout');
           return;
@@ -103,6 +105,28 @@ class Stage3Client {
       }
       final t = timeline;
       if (t == null) throw const FormatException('snapshot before welcome');
+      if (p['type'] == 'local_match_state' && onMatchState != null) {
+        if (p['epoch'] != epoch ||
+            p['code'] is! String ||
+            !RegExp(r'^\d{6}$').hasMatch(p['code'] as String) ||
+            !{'lobby', 'running', 'finished'}.contains(p['phase']) ||
+            p['remainingMs'] is! int ||
+            (p['remainingMs'] as int) < 0 ||
+            (p['remainingMs'] as int) > 180000 ||
+            (p['winner'] != null && p['winner'] != 0 && p['winner'] != 1)) {
+          throw const FormatException('match state');
+        }
+        final scores = p['finalScores'];
+        if (p['phase'] == 'finished' &&
+            (scores is! List ||
+                scores.length != 2 ||
+                scores.any((s) => s is! int || s < 0))) {
+          throw const FormatException('match scores');
+        }
+        lastSnapshot = clock.elapsedMilliseconds;
+        onMatchState!(Map.unmodifiable(p));
+        return;
+      }
       final accepted = t.accept(p, sentSeq: seq);
       if (p['epoch'] == epoch && p['recipientSession'] == session)
         lastSnapshot = clock.elapsedMilliseconds;
@@ -130,7 +154,7 @@ class Stage3Client {
     }
   }
 
-  bool send(String op) {
+  bool send(String op, {bool? ready}) {
     final s = socket, e = epoch, token = session;
     if (closed || s == null || e == null || token == null) return false;
     if (lastSnapshot > 0 &&
@@ -147,6 +171,7 @@ class Stage3Client {
           'seen': timeline?.received?.tick ?? 0,
           'displayedBirth': timeline?.displayed?.cursor ?? 0,
           'op': op,
+          if (op == 'ready' && ready != null) 'value': ready,
           if (op == 'move') 'x': x,
           if (op == 'move') 'z': z,
         }),

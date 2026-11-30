@@ -1,0 +1,47 @@
+{
+  "apkHash": "5fd3a509b0ce864c2e90c8e3eb50f0f846f951022c12b8df954b40c163fa29da",
+  "devices": [
+    {
+      "serial": "emulator-5554",
+      "slot": 0,
+      "installed": true,
+      "sdk": "37",
+      "abi": "x86_64",
+      "baselineSize": "reset",
+      "baseline": "baseline-emulator-5554.apk",
+      "baselineHash": "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+      "displayChanged": true,
+      "reverse": true,
+      "diagnosticHash": "5fd3a509b0ce864c2e90c8e3eb50f0f846f951022c12b8df954b40c163fa29da",
+      "pid": "7205",
+      "displayRestored": true,
+      "reverseRemoved": true,
+      "restoredHash": "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b"
+    },
+    {
+      "serial": "emulator-5556",
+      "slot": 1,
+      "installed": true,
+      "sdk": "37",
+      "abi": "x86_64",
+      "baselineSize": "reset",
+      "displayChanged": true,
+      "reverse": true,
+      "diagnosticHash": "5fd3a509b0ce864c2e90c8e3eb50f0f846f951022c12b8df954b40c163fa29da",
+      "pid": "6703",
+      "displayRestored": true,
+      "reverseRemoved": true
+    }
+  ],
+  "cleanup": [
+    {
+      "serial": "emulator-5554",
+      "restored": true
+    },
+    {
+      "serial": "emulator-5556",
+      "restored": true
+    }
+  ],
+  "serverPid": 8012
+}

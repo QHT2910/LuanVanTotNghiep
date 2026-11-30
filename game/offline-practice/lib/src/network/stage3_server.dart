@@ -6,17 +6,29 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
+import 'local_match/match_clock.dart';
+import 'local_match/match_room.dart';
 import 'stage3/room_v2.dart';
 import 'stage3/pose_authority.dart';
 
 /// Loopback diagnostic transport; no authentication, TLS, persistence or deployment.
 class Stage3Server {
-  Stage3Server(this.asset) {
+  Stage3Server(this.asset, {this.localMatch = false}) {
     if (sha256.convert(asset).toString() != stage3AssetHash) {
       throw ArgumentError('Stage 3 asset hash mismatch');
     }
-    room = Stage3Room(_token(), asset);
+    room = _newRoom();
   }
+  final bool localMatch;
+  String? roomCode;
+  LocalMatchRoom? get match => localMatch ? room as LocalMatchRoom : null;
+  Stage3Room _newRoom() => localMatch
+      ? LocalMatchRoom(
+          _token(),
+          asset,
+          MatchClock(() => clock.elapsedMicroseconds),
+        )
+      : Stage3Room(_token(), asset);
   final Uint8List asset;
   final _random = Random.secure();
   final clock = Stopwatch()..start();
@@ -25,6 +37,7 @@ class Stage3Server {
   final counts = <int, int>{};
   final _sentTick = <int, int>{}, _displayedBirth = <int, int>{};
   HttpServer? _http;
+  String? _loggedPhase;
   Timer? _timer, _limiter;
   bool closed = false;
   int previousTimerUs = 0, maxTimerGapUs = 0;
@@ -32,7 +45,9 @@ class Stage3Server {
     16,
     (_) => _random.nextInt(256).toRadixString(16).padLeft(2, '0'),
   ).join();
-  Uri get uri => Uri.parse('ws://127.0.0.1:${_http!.port}/room/stage3');
+  Uri get uri => Uri.parse(
+    'ws://127.0.0.1:${_http!.port}${localMatch ? '/match/local' : '/room/stage3'}',
+  );
 
   Future<void> start({int port = 0}) async {
     if (_http != null || closed) throw StateError('Already started/closed');
@@ -42,6 +57,7 @@ class Stage3Server {
       final gap = now - previousTimerUs;
       previousTimerUs = now;
       if (gap > maxTimerGapUs) maxTimerGapUs = gap;
+      final playing = match?.poll() ?? room.ready;
       if (room.ready) {
         final owner = room.owner;
         for (var i = 0; i < 3; i++) {
@@ -57,7 +73,8 @@ class Stage3Server {
             }),
           );
         }
-        if (sockets.keys.any((k) => room.tick - room.peers[k]!.seen > 120)) {
+        if (playing &&
+            sockets.keys.any((k) => room.tick - room.peers[k]!.seen > 120)) {
           _teardown('seen lag >120 ticks');
           return;
         }
@@ -74,6 +91,7 @@ class Stage3Server {
           continue;
         }
         try {
+          _sendMatchState(e.value);
           e.value.add(
             jsonEncode({
               'v': 2,
@@ -106,7 +124,7 @@ class Stage3Server {
         await req.response.close();
         continue;
       }
-      if (req.uri.path != '/room/stage3' ||
+      if (req.uri.path != uri.path ||
           !WebSocketTransformer.isUpgradeRequest(req)) {
         req.response.statusCode = 400;
         await req.response.close();
@@ -116,6 +134,20 @@ class Stage3Server {
         req.response.statusCode = 409;
         await req.response.close();
         continue;
+      }
+      if (localMatch) {
+        final create = req.uri.queryParameters['create'] == '1';
+        final code = req.uri.queryParameters['code'];
+        if (create ? roomCode != null : roomCode == null || roomCode != code) {
+          req.response.statusCode = create ? 409 : 404;
+          await req.response.close();
+          continue;
+        }
+        if (match!.clock.phase != MatchPhase.lobby) {
+          req.response.statusCode = 409;
+          await req.response.close();
+          continue;
+        }
       }
       WebSocket s;
       try {
@@ -128,6 +160,9 @@ class Stage3Server {
         continue;
       }
       final slot = sockets.containsKey(0) ? 1 : 0;
+      if (localMatch) {
+        roomCode ??= _random.nextInt(1000000).toString().padLeft(6, '0');
+      }
       final session = _token(), epoch = room.epoch;
       sockets[slot] = s;
       room.join(slot, session);
@@ -145,6 +180,7 @@ class Stage3Server {
         }),
       );
       for (final e in sockets.entries) {
+        _sendMatchState(e.value);
         e.value.add(
           jsonEncode({
             'v': 2,
@@ -225,12 +261,58 @@ class Stage3Server {
           }
         },
         onError: (Object _) {
-          if (room.epoch == epoch) _teardown();
+          if (room.epoch == epoch) _leaveSocket(slot, s);
         },
         onDone: () {
-          if (room.epoch == epoch) _teardown();
+          if (room.epoch == epoch) _leaveSocket(slot, s);
         },
       );
+    }
+  }
+
+  void _sendMatchState(WebSocket socket) {
+    final m = match;
+    if (m == null) return;
+    final state = m.clock.snapshot(m.clock.sample());
+    final phase = state['phase'] as String;
+    if (_loggedPhase != phase) {
+      _loggedPhase = phase;
+      stdout.writeln(
+        jsonEncode({
+          'event': 'match_phase',
+          'epoch': m.epoch,
+          'tick': m.tick,
+          ...state,
+        }),
+      );
+    }
+    socket.add(
+      jsonEncode({
+        'type': 'local_match_state',
+        'epoch': room.epoch,
+        'code': roomCode,
+        'blocks': m.blockCount,
+        ...state,
+      }),
+    );
+  }
+
+  void _leaveSocket(int slot, WebSocket socket) {
+    if (sockets[slot] != socket) return;
+    final m = match;
+    if (m == null) {
+      _teardown();
+      return;
+    }
+    m.leave(slot);
+    sockets.remove(slot);
+    counts.remove(slot);
+    _sentTick.remove(slot);
+    _displayedBirth.remove(slot);
+    if (sockets.isEmpty) {
+      _teardown();
+    } else {
+      _sendMatchState(sockets.values.single);
     }
   }
 
@@ -250,7 +332,9 @@ class Stage3Server {
     _sentTick.clear();
     _displayedBirth.clear();
     room.close();
-    room = Stage3Room(_token(), asset);
+    roomCode = null;
+    _loggedPhase = null;
+    room = _newRoom();
     for (final s in old) {
       unawaited(s.close(1001, 'room ended'));
     }

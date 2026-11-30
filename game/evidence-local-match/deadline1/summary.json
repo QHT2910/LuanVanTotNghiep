@@ -1,0 +1,16 @@
+{
+  "epoch": "31b0527daae56f092368125a6d933649",
+  "reason": "deadline",
+  "finalScores": [
+    0,
+    0
+  ],
+  "winner": null,
+  "durationUs": 180000000,
+  "paired": 74,
+  "effectIds": [],
+  "maxHandError": 0,
+  "finishTick": 2631,
+  "blocks": 0,
+  "apkSha256": "0d3fd4fa1ec56abb305a484262a3e16e6adbdaf9f8458443ce10138561290145"
+}

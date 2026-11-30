@@ -1,0 +1,15 @@
+local match server ws://127.0.0.1:8093/match/local
+{"event":"match_phase","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":0,"phase":"lobby","ready":[false,false],"remainingMs":180000,"startedUs":null,"deadlineUs":null,"finishedUs":null,"winner":null,"reason":null,"finalScores":null}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":0,"slot":0,"seq":1,"op":"ready","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":0,"slot":1,"seq":1,"op":"ready","result":"accepted"}
+{"event":"match_phase","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":3,"phase":"running","ready":[true,true],"remainingMs":179791,"startedUs":54685436,"deadlineUs":234685436,"finishedUs":null,"winner":null,"reason":null,"finalScores":null}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":75,"slot":0,"seq":120,"op":"move","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":75,"slot":0,"seq":121,"op":"dash","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":75,"slot":0,"seq":122,"op":"move","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":87,"slot":0,"seq":146,"op":"charge","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":111,"slot":0,"seq":168,"op":"jump","result":"accepted"}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":123,"slot":0,"seq":183,"op":"release","result":"accepted"}
+{"event":"birth","birthId":1,"inputSeq":183,"poseTick":123,"revision":1,"owner":0,"generation":1,"chargeSeq":146,"shotKey":"0c2ded51d88dc9e7a62ba468bdc1e450:0:1","origin":[-0.8323240280151367,2.137539863586426,5.010653018951416],"velocity":[0.564989791659529,7.518757240295409,-5.437710588539958],"gravity":9.81,"feet":[-1.0,0.0,4.6000000000000005],"releasePlayerY":0.8037999999999998,"points":3}
+{"event":"match_phase","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":183,"phase":"finished","ready":[true,true],"remainingMs":168733,"startedUs":54685436,"deadlineUs":234685436,"finishedUs":65953145,"winner":0,"reason":"disconnect","finalScores":[0,0]}
+{"event":"input","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","tick":183,"slot":0,"seq":260,"op":"jump","result":"policy_rejected"}
+{"event":"room_teardown","epoch":"0c2ded51d88dc9e7a62ba468bdc1e450","reason":"socket ended","tick":183,"seen":[]}

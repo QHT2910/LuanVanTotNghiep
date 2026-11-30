@@ -1,0 +1,194 @@
+{
+  "base": "feb14ba",
+  "matchApkSha256": "b8e72a0994a8838b447080fd802de4797bbcb1c58821d7eeea3861b92480de0a",
+  "blockApkSha256": "68c2b29f450cf21442190f8a788abfcbd897c9527f1c87ef2179b25cd4e3ad25",
+  "serverExeSha256": "ec47b4f3669b95d63ba57ab0c8aea40ec3e6d94412054db19d6f9be7bd1ae591",
+  "assetSha256": "87d9b9a6d5a3e2bd89621972c38196aadb52638b91bff21eda685f5e488741ba",
+  "records": [
+    {
+      "path": "game/evidence-local-match/target4/receipt.json",
+      "bytes": 1284,
+      "sha256": "99872237a5ba0202cb2b7b9e59f4d7c39c5d5ad1dae739c55cca26d976628ba6"
+    },
+    {
+      "path": "game/evidence-local-match/target4/scene-0-final.png",
+      "bytes": 95152,
+      "sha256": "5efddf65babd933c5169ca27d3a3b1811e4937a52f80734e743e7817fb4ca500"
+    },
+    {
+      "path": "game/evidence-local-match/target4/scene-0.jsonl",
+      "bytes": 165363,
+      "sha256": "feae6046503247a2ec648d65f1470aaa75d649637941e483ff46476c4b1e2a51"
+    },
+    {
+      "path": "game/evidence-local-match/target4/scene-1-final.png",
+      "bytes": 87500,
+      "sha256": "3740c8e7117aa587f80201b6ff39a691bf1592d7e0b3e9a3af431ae3beb852ba"
+    },
+    {
+      "path": "game/evidence-local-match/target4/scene-1.jsonl",
+      "bytes": 164183,
+      "sha256": "d837e3b238958276fcf083505fad864931e383f596ba4fa01e2daadc7104eaaa"
+    },
+    {
+      "path": "game/evidence-local-match/target4/server.txt",
+      "bytes": 18146,
+      "sha256": "6ccd3a739a31855be3654232af27de5fb72b2759d6dca24a3de09f2e3301265a"
+    },
+    {
+      "path": "game/evidence-local-match/target4/summary.json",
+      "bytes": 372,
+      "sha256": "bda87dfbeb6ea3e487aa446dbebc01ea768a44428dec46626cd91dd87e2bd1a3"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/receipt.json",
+      "bytes": 1284,
+      "sha256": "fa1bf2980ffcb3654e517181ae05ecee08efd78af5eac199030bd6f19ab1ffa0"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/scene-0-final.png",
+      "bytes": 82184,
+      "sha256": "0aacf06ac3bf92e06083639f9940ce53944d35367e96b48be4f49a4ba6f55be6"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/scene-0.jsonl",
+      "bytes": 220926,
+      "sha256": "2582de1c5fd1a4aa70b791ea6dc062f9c81cb4f2cbed194866c5713d911f649a"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/scene-1-final.png",
+      "bytes": 84253,
+      "sha256": "2967465e484caac760b43786706ae03755bfe524ebba8a4460c3c4bbb95ade44"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/scene-1.jsonl",
+      "bytes": 213766,
+      "sha256": "83617d97995333ab5b7760918d223c7a23a76100770732fd5c78202dab746bde"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/server.txt",
+      "bytes": 1404,
+      "sha256": "d5dc7b3081088769edd2d0395873a204fcef430763495ed2d99b49105cff9576"
+    },
+    {
+      "path": "game/evidence-local-match/deadline4/summary.json",
+      "bytes": 332,
+      "sha256": "475afeda04167a7a7e23d23e6210a7009d16bac9df63a86eeecf451cae1344cf"
+    },
+    {
+      "path": "game/evidence-local-match/block5/receipt.json",
+      "bytes": 1283,
+      "sha256": "7f9febf9f66cb6bbcedec4a14df82fc2790a24c7705b931ab374bae6e178cc12"
+    },
+    {
+      "path": "game/evidence-local-match/block5/scene-0-block.png",
+      "bytes": 77784,
+      "sha256": "938e21fee27cbaec6c81325d9e4042b0d9b2505131bb562dd4d2e652e02910d0"
+    },
+    {
+      "path": "game/evidence-local-match/block5/scene-0.jsonl",
+      "bytes": 30846,
+      "sha256": "623bddf3ac660f534ea572f33b55be3b09e5aae541eeef54f39b0f4bd7129888"
+    },
+    {
+      "path": "game/evidence-local-match/block5/scene-1-block.png",
+      "bytes": 80702,
+      "sha256": "39336b2a30eeaae42e6155fc3e4cdb00d1f57e2a3811b9de935caa4111cd872c"
+    },
+    {
+      "path": "game/evidence-local-match/block5/scene-1.jsonl",
+      "bytes": 33753,
+      "sha256": "ce9f3094d6c4a3f13328528b54935cae01b81bc1b469a17f61d0429b7ea354a4"
+    },
+    {
+      "path": "game/evidence-local-match/block5/server.txt",
+      "bytes": 18782,
+      "sha256": "854bd59963cc7cdb0d1282d0a51014a93cd0673e1c62b582d170f075684366d7"
+    },
+    {
+      "path": "game/evidence-local-match/block5/summary.json",
+      "bytes": 210,
+      "sha256": "417d5cb175f8920e6a16c45a91acb24094142383bbf10e70fd433db7f8bd39a6"
+    },
+    {
+      "path": "game/evidence-local-match/target3/receipt.json",
+      "bytes": 1283,
+      "sha256": "c389cd39d751b302e1b3cc25aadd2b45d55af96d9ce757369c83a22f4405cdc0"
+    },
+    {
+      "path": "game/evidence-local-match/target3/scene-0.jsonl",
+      "bytes": 208616,
+      "sha256": "9047ddbef183173cccfce13d8e1698c3d055efe68698ecce365173cacf47e817"
+    },
+    {
+      "path": "game/evidence-local-match/target3/scene-1.jsonl",
+      "bytes": 8880,
+      "sha256": "1dad120cd25eacb05c2dae361b2fcb0a0ac8b420c0269e2a8c308e928e4499d7"
+    },
+    {
+      "path": "game/evidence-local-match/target3/server.txt",
+      "bytes": 2407,
+      "sha256": "2bc57966985333c372ddf7091efcdac7e761cb8d980f6fc607190d4922edaae0"
+    },
+    {
+      "path": "game/evidence-local-match/block4/receipt.json",
+      "bytes": 1284,
+      "sha256": "a340cbab6dd0cadf6e6c70275b7d21935f708e375de7333efc1463a4f882d2dd"
+    },
+    {
+      "path": "game/evidence-local-match/block4/scene-0.jsonl",
+      "bytes": 48412,
+      "sha256": "57861d2a17e6d9013cd849c5af22eaf3f14529ad65ec30130f0a1409fb27c307"
+    },
+    {
+      "path": "game/evidence-local-match/block4/scene-1.jsonl",
+      "bytes": 57949,
+      "sha256": "1874e37611326a38572aecab095465fe2fc3a5b98504163a4d49e68d8b29e520"
+    },
+    {
+      "path": "game/evidence-local-match/block4/server.txt",
+      "bytes": 13514,
+      "sha256": "a8d1727f77c040c597d52567b6bb4c86ea6ca6c1f5de53e63efad3d627d35b2f"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/receipt.json",
+      "bytes": 1284,
+      "sha256": "e2586154b693e72887f5d3555bebd259134fe36f70d06e1b5f7842bf7e81c778"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/scene-0-final.png",
+      "bytes": 84425,
+      "sha256": "8da323b94988e37e7cb792367b00266d8f206b8cf4732674368030826bc20875"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/scene-0.jsonl",
+      "bytes": 222928,
+      "sha256": "a82e75edad4080645a23a6fc2f2c717b34dccbd11b69dc2fa8308e3b0c50d35c"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/scene-1-final.png",
+      "bytes": 85783,
+      "sha256": "31f2c4e4c215c8b53a992ca322611330a76bf5bda74f522fa3f560c747cebe22"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/scene-1.jsonl",
+      "bytes": 236024,
+      "sha256": "9f98165a197b941914d3f28f8bf97404a3b6b97a54eee8a96ed28cf558a747f0"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/server.txt",
+      "bytes": 1404,
+      "sha256": "302dc5b77b98e44ac453ad824f1e7f2b7b63d420f6afc833ad794100b62a3c63"
+    },
+    {
+      "path": "game/evidence-local-match/deadline1/summary.json",
+      "bytes": 332,
+      "sha256": "365a16c04e4ae1618d0ac253548ac190cf2ab44f93fa2df191c15a6878852e43"
+    },
+    {
+      "path": "game/evidence-local-match/host-cleanup.json",
+      "bytes": 370,
+      "sha256": "89d76151d941f1c00cc582cd23b9888308ba60c3998b85d6f2bc031f6ba05062"
+    }
+  ]
+}

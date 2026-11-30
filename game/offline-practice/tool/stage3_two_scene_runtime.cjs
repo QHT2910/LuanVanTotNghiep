@@ -6,8 +6,10 @@ const { execFileSync, spawn } = require('node:child_process');
 const { once } = require('node:events');
 const { setTimeout: delay } = require('node:timers/promises');
 
-const [adb, a, b, apk, serverExe, out] = process.argv.slice(2);
+const [adb, a, b, apk, serverExe, out, scenario] = process.argv.slice(2);
 assert(adb && a && b && a !== b && apk && serverExe && out);
+assert(scenario === undefined || ['target', 'deadline', 'block'].includes(scenario));
+const port = scenario ? 'tcp:8093' : 'tcp:8092';
 const root = path.resolve(__dirname, '..');
 const app = 'com.example.offline_practice';
 const devices = [a, b].map((serial, slot) => ({ serial, slot, installed: false }));
@@ -59,7 +61,7 @@ async function main() {
   try {
     for (const d of devices) {
       assert.equal(run(d, 'shell', 'getprop', 'sys.boot_completed').toString().trim(), '1');
-      assert(!run(d, 'reverse', '--list').toString().includes('tcp:8092'));
+      assert(!run(d, 'reverse', '--list').toString().includes(port));
       const installed = remote(d);
       d.sdk = run(d, 'shell', 'getprop', 'ro.build.version.sdk').toString().trim();
       d.abi = run(d, 'shell', 'getprop', 'ro.product.cpu.abi').toString().trim();
@@ -81,11 +83,12 @@ async function main() {
       server.once('error', reject);
     });
     receipt.serverPid = server.pid;
-    await until('server listening', () => fs.readFileSync(file('server.txt'), 'utf8').includes('stage3 server'));
+    await until('server listening', () => fs.readFileSync(file('server.txt'), 'utf8')
+      .includes(scenario ? 'local match server' : 'stage3 server'));
     for (const d of devices) {
       run(d, 'shell', 'wm', 'size', '540x1212');
       d.displayChanged = true;
-      run(d, 'reverse', 'tcp:8092', 'tcp:8092');
+      run(d, 'reverse', port, port);
       d.reverse = true;
       d.installed = true;
       run(d, 'install', '-r', apk);
@@ -108,10 +111,41 @@ async function main() {
           entries.some((e) => e.event === 'two_scene_warm');
       }, 90000);
     }
+    let code = 'create';
     for (const d of devices) {
-      run(d, 'shell', 'run-as', app, 'touch', 'stage3-start');
+      if (scenario) {
+        run(d, 'shell', `run-as ${app} sh -c 'printf %s ${scenario}:${code} > stage3-start'`);
+      } else {
+        run(d, 'shell', 'run-as', app, 'touch', 'stage3-start');
+      }
       await until(`slot ${d.slot}`, () => events(d)
         .some((e) => e.event === 'received' && e.slot === d.slot), 10000);
+      if (scenario && d.slot === 0) {
+        code = events(d).find((e) => e.event === 'match_state')?.code;
+        assert(typeof code === 'string' && /^\d{6}$/.test(code));
+      }
+    }
+    if (scenario === 'block') {
+      await until('both Scenes received an authoritative Block', () =>
+        devices.map(events).every(entries => entries.some(e =>
+          e.event === 'match_state' && e.blocks === 1)));
+      for (const d of devices) screenshot(d, 'block');
+      return;
+    }
+    if (scenario) {
+      await until('both Scenes have a final result', () => devices.map(events).every((entries) => {
+        assert(!entries.some((e) => e.event === 'protocol_error' || e.event === 'prepare_error'));
+        assert(!entries.some(e => e.event === 'status' && e.status !== 'connected'),
+          'A Scene disconnected before the required result');
+        assert(!entries.some(e => e.event === 'match_state' &&
+          e.phase === 'finished' && e.reason !== scenario),
+        'Match finished by a different rule');
+        return entries.some((e) => e.event === 'match_state' &&
+          e.phase === 'finished' && e.reason === scenario);
+      }), 225000);
+      await delay(1000);
+      for (const d of devices) screenshot(d, 'final');
+      return;
     }
     await until('both Scenes apply three births, early flight and 3:2', () => devices.map(events).every((entries) => {
       assert(!entries.some((e) => e.event === 'protocol_error' || e.event === 'prepare_error' ||
@@ -143,8 +177,8 @@ async function main() {
       }
       if (d.reverse) {
         try {
-          run(d, 'reverse', '--remove', 'tcp:8092');
-          assert(!run(d, 'reverse', '--list').toString().includes('tcp:8092'));
+          run(d, 'reverse', '--remove', port);
+          assert(!run(d, 'reverse', '--list').toString().includes(port));
           d.reverseRemoved = true;
         }
         catch (error) { failures.push(error.message); }

@@ -49,6 +49,36 @@ class Stage1Room {
   }
 
   String input(int slot, Object? raw) {
+    final result = acceptInput(slot, raw);
+    if (result != 'accepted') return result;
+    final request = raw as Map;
+    final p = peers[slot]!;
+    if (!ready) return p.result = 'waiting';
+    final g = games[slot];
+    var applied = true;
+    switch (request['op']) {
+      case 'move':
+        g.setMove(
+          (request['x'] as num).toDouble(),
+          (request['z'] as num).toDouble(),
+        );
+        p.moveAge = 0;
+      case 'charge':
+        applied = slot == owner && g.startCharge();
+      case 'release':
+        applied = slot == owner && g.release();
+      case 'cancel':
+        g.cancelCharge('remote_cancel');
+      case 'jump':
+        applied = g.jump();
+      case 'dash':
+        applied = g.dash();
+    }
+    return p.result = applied ? 'accepted' : 'policy_rejected';
+  }
+
+  /// Validate and acknowledge transport input without applying gameplay.
+  String acceptInput(int slot, Object? raw) {
     final p = peers[slot];
     if (closed || p == null || raw is! Map) return 'invalid';
     const keys = {'v', 'epoch', 'session', 'seq', 'op', 'x', 'z', 'seen'};
@@ -92,27 +122,7 @@ class Stage1Room {
     p.ack = q;
     if (seen > p.seen) p.seen = seen;
     p.quiet = 0;
-    if (!ready) return p.result = 'waiting';
-    final g = games[slot];
-    var applied = true;
-    switch (op) {
-      case 'move':
-        g.setMove((raw['x'] as num).toDouble(), (raw['z'] as num).toDouble());
-        p.moveAge = 0;
-      case 'charge':
-        applied = slot == owner && g.startCharge();
-      case 'release':
-        applied = slot == owner && g.release();
-      case 'cancel':
-        g.cancelCharge('remote_cancel');
-      case 'jump':
-        applied = g.jump();
-      case 'dash':
-        applied = g.dash();
-      case 'keep':
-        break;
-    }
-    return p.result = applied ? 'accepted' : 'policy_rejected';
+    return 'accepted';
   }
 
   void advance(double dt) {
