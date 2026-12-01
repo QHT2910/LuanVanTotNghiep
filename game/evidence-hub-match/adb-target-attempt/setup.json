@@ -1,0 +1,22 @@
+{
+    "apkSha256":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+    "serverExeSha256":  "87f437891bdd073684752727aa56aae75fbca52816aa663d6a3582bddac65ab1",
+    "serverPid":  8952,
+    "inputPlan":  "Automated ADB Android UI only; app proof driver disabled",
+    "devices":  [
+                    {
+                        "serial":  "emulator-5554",
+                        "slot":  0,
+                        "pid":  "4970",
+                        "diagnosticHash":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+                        "originalPackage":  "absent"
+                    },
+                    {
+                        "serial":  "emulator-5556",
+                        "slot":  1,
+                        "pid":  "4650",
+                        "diagnosticHash":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+                        "originalPackage":  "absent"
+                    }
+                ]
+}

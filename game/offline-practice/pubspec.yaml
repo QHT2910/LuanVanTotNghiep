@@ -16,6 +16,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/figma-v010/
     - assets/human-ual-standard/HumanDiagnostic.glb
     - assets/human-ual-standard/HumanBasketball.glb
     - assets/human-ual-standard/HumanBasketballLayered.glb

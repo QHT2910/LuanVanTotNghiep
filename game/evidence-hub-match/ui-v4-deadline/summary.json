@@ -1,0 +1,21 @@
+{
+  "epoch": "910c36223e435e5c012d44fabb7237db",
+  "apkHash": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73",
+  "mode": "deadline",
+  "finishTick": 7194,
+  "elapsedUs": 180000000,
+  "finalScores": [
+    0,
+    0
+  ],
+  "winner": null,
+  "sharedFrames": 92,
+  "maxHandMetres": 0,
+  "effectsPerScene": [],
+  "births": 0,
+  "inputCounts": {
+    "ready": {
+      "accepted": 2
+    }
+  }
+}

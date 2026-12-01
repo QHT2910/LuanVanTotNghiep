@@ -6,7 +6,7 @@ import 'pose_authority.dart';
 
 /// v2 receive-tick authority; alternating-owner diagnostic remains separate from final 1v1 rules.
 class Stage3Room extends Stage1Room {
-  Stage3Room(super.epoch, Uint8List asset)
+  Stage3Room(super.epoch, Uint8List asset, {super.canRecordScore})
     : poses = [PoseAuthority(asset), PoseAuthority(asset)] {
     for (var i = 0; i < 2; i++) {
       poses[i].advance(games[i], tick: 0, dt: 0, dx: 0, dz: 0, reset: true);

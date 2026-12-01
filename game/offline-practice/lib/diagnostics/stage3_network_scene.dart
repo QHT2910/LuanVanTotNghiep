@@ -8,6 +8,7 @@ import 'package:flutter_scene/scene.dart' as fs;
 import 'package:vector_math/vector_math.dart' as v;
 
 import '../src/presentation/human_actor.dart';
+import '../src/presentation/figma_hub.dart';
 import '../src/network/stage3/client_v2.dart';
 import 'hand_cpu.dart' show HandCpu;
 import 'local_match_proof.dart';
@@ -19,7 +20,8 @@ void main() {
 }
 
 class NetworkHuman extends StatefulWidget {
-  const NetworkHuman({super.key});
+  const NetworkHuman({super.key, this.hubCreate});
+  final bool? hubCreate;
   @override
   State<NetworkHuman> createState() => _NetworkHuman();
 }
@@ -37,7 +39,13 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   Map<String, Object?>? matchState;
   String? matchHudScore;
   int? chargePointer;
-  bool get canPlay => !localMatch || matchState?['phase'] == 'running';
+  bool get canPlay =>
+      !background &&
+      (!localMatch ||
+          (client?.closed == false && matchState?['phase'] == 'running'));
+  bool get fromHub => widget.hubCreate != null;
+  bool hubCreating = true, hubConnecting = false;
+  String? roomError;
   bool get ownsBall => client?.timeline?.displayed?.core.owner == client?.slot;
   int fx = 0;
   TwoSceneProof twoScene = TwoSceneProof();
@@ -57,6 +65,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    hubCreating = widget.hubCreate ?? true;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       prepare();
@@ -125,8 +134,16 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
 
   void connect({bool create = false}) {
     if (!alive || background || scene == null || actors.length != 2) return;
+    if (fromHub &&
+        !create &&
+        !RegExp(r'^\d{6}$').hasMatch(roomInput.text.trim())) {
+      setState(() => roomError = 'Nhập mã phòng gồm 6 chữ số');
+      return;
+    }
     client?.close('reconnect');
     chargePointer = null;
+    joystickPointer = null;
+    joystickOffset = Offset.zero;
     matchState = null;
     matchHudScore = null;
     fx = 0;
@@ -137,7 +154,18 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     c = Stage3Client(
       (s) {
         log({'event': 'status', 'status': s});
-        if (alive && identical(client, c)) setState(() => status = s);
+        if (alive && identical(client, c))
+          setState(() {
+            status = s;
+            hubConnecting = false;
+            if (fromHub && s != 'connected' && matchState == null) {
+              roomError = s == 'room not found'
+                  ? 'Không tìm thấy phòng. Kiểm tra lại mã.'
+                  : s == 'room unavailable'
+                  ? 'Phòng đã đầy hoặc không thể tham gia.'
+                  : 'Kết nối bị gián đoạn. Hãy thử lại.';
+            }
+          });
       },
       (e) {
         if (alive && identical(client, c)) {
@@ -160,6 +188,8 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
               if (state['phase'] != 'running') {
                 c.x = c.z = 0;
                 chargePointer = null;
+                joystickPointer = null;
+                joystickOffset = Offset.zero;
               }
               final previous = matchState;
               final changed =
@@ -179,7 +209,9 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     client = c;
     const address = String.fromEnvironment(
       'NETWORK_URL',
-      defaultValue: 'ws://10.0.2.2:8092/room/stage3',
+      defaultValue: localMatch
+          ? 'ws://10.0.2.2:8093/match/local'
+          : 'ws://10.0.2.2:8092/room/stage3',
     );
     c.connect(
       localMatch
@@ -192,7 +224,12 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                 .toString()
           : address,
     );
-    if (localMatch) setState(() => status = 'Đang kết nối');
+    if (localMatch)
+      setState(() {
+        status = 'Đang kết nối';
+        hubConnecting = true;
+        roomError = null;
+      });
   }
 
   // Drive the same input channel as the controls using confirmed server ticks.
@@ -233,6 +270,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     final commit = client?.timeline?.next();
     if (commit != null) {
       final f = commit.frame, poses = f.data['poses']! as List<Object?>;
+      if (fromHub) chargeLevel.value = f.core.players[client!.slot].charge;
       double maxHandError = 0;
       for (var slot = 0; slot < 2; slot++) {
         final pose = poses[slot]! as Map<String, Object?>,
@@ -367,6 +405,8 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     background = state != AppLifecycleState.resumed;
     if (background) {
       chargePointer = null;
+      joystickPointer = null;
+      joystickOffset = Offset.zero;
       client?.close('background disconnected');
     }
     if (alive) setState(() {});
@@ -378,6 +418,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     client?.close('disposed');
     roomInput.dispose();
+    chargeLevel.dispose();
     scene?.removeAll();
     for (final a in actors) {
       a.dispose();
@@ -387,55 +428,416 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Stack(
-      children: [
-        if (scene != null && actors.length == 2)
-          Positioned.fill(
-            child: fs.SceneView(scene!, camera: camera, onTick: tick),
-          ),
-        SafeArea(
-          child: Column(
-            children: [
-              if (localMatch)
-                matchHud()
-              else
-                Text('STAGE3 V2 human authority diagnostic | $status'),
-              const Spacer(),
-              Wrap(
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          if (scene != null && actors.length == 2)
+            Positioned.fill(
+              child: fs.SceneView(scene!, camera: camera, onTick: tick),
+            ),
+          if (fromHub &&
+              (matchState?['phase'] != 'running' || client?.closed == true))
+            Positioned.fill(child: hubPanel(context))
+          else
+            SafeArea(
+              child: Column(
                 children: [
-                  move('Left', 1, 0),
-                  move('Right', -1, 0),
-                  move('Up', 0, -1),
-                  move('Down', 0, 1),
-                  if (!localMatch)
-                    TextButton(
-                      onPressed: background ? null : connect,
-                      child: const Text('Connect'),
+                  if (fromHub)
+                    hubMatchBar(context)
+                  else if (localMatch)
+                    matchHud()
+                  else
+                    Text('STAGE3 V2 human authority diagnostic | $status'),
+                  const Spacer(),
+                  if (fromHub)
+                    hubControls()
+                  else
+                    Wrap(
+                      children: [
+                        move('Left', 1, 0),
+                        move('Right', -1, 0),
+                        move('Up', 0, -1),
+                        move('Down', 0, 1),
+                        if (!localMatch)
+                          TextButton(
+                            onPressed: background ? null : connect,
+                            child: const Text('Connect'),
+                          ),
+                        TextButton(
+                          onPressed: canPlay
+                              ? () => client?.send('jump')
+                              : null,
+                          child: const Text('Jump'),
+                        ),
+                        if (localMatch) ...[
+                          TextButton(
+                            onPressed: canPlay
+                                ? () => client?.send('dash')
+                                : null,
+                            child: const Text('Dash'),
+                          ),
+                          if (!ownsBall)
+                            TextButton(
+                              onPressed: canPlay
+                                  ? () => client?.send('block')
+                                  : null,
+                              child: const Text('Block'),
+                            ),
+                        ],
+                        if (!localMatch || ownsBall)
+                          Listener(
+                            behavior: HitTestBehavior.opaque,
+                            onPointerDown: (e) {
+                              if (canPlay &&
+                                  chargePointer == null &&
+                                  client?.send('charge') == true)
+                                chargePointer = e.pointer;
+                            },
+                            onPointerUp: (e) {
+                              if (chargePointer != e.pointer) return;
+                              chargePointer = null;
+                              if (canPlay) client?.send('release');
+                            },
+                            onPointerCancel: (e) {
+                              if (chargePointer != e.pointer) return;
+                              chargePointer = null;
+                              client?.send('cancel');
+                            },
+                            child: const SizedBox(
+                              width: 100,
+                              height: 48,
+                              child: Center(child: Text('Hold/release')),
+                            ),
+                          ),
+                        TextButton(
+                          onPressed: canPlay
+                              ? () => client?.send('cancel')
+                              : null,
+                          child: const Text('Cancel'),
+                        ),
+                      ],
                     ),
-                  TextButton(
-                    onPressed: canPlay ? () => client?.send('jump') : null,
-                    child: const Text('Jump'),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  List<int> get hubScores =>
+      (matchState?['finalScores'] as List?)?.cast<int>() ??
+      client?.timeline?.displayed?.core.scores ??
+      const [0, 0];
+
+  Widget hubButton(
+    String label,
+    VoidCallback? action, {
+    bool primary = false,
+  }) => FilledButton(
+    style: FilledButton.styleFrom(
+      backgroundColor: primary ? figmaOrange : figmaBlue,
+      foregroundColor: primary ? Colors.white : figmaNavy,
+      minimumSize: const Size(50, 31),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+    ),
+    onPressed: action,
+    child: Text(label, textAlign: TextAlign.center),
+  );
+
+  void leaveHubRoom(BuildContext context) {
+    chargePointer = null;
+    client?.x = 0;
+    client?.z = 0;
+    client?.close('left room');
+    Navigator.of(context).pop();
+  }
+
+  Widget hubPanel(BuildContext context) {
+    final state = matchState;
+    final slot = client?.slot ?? 0;
+    final scores = hubScores;
+    if (state?['phase'] == 'finished') {
+      final title = state!['winner'] == null
+          ? 'HÒA'
+          : state['winner'] == slot
+          ? 'BẠN THẮNG'
+          : 'BẠN THUA';
+      final reason = switch (state['reason']) {
+        'target' => 'Đạt ngưỡng điểm',
+        'deadline' => 'Hết giờ',
+        _ => 'Đối thủ đã rời trận',
+      };
+      return FigmaMatchPanel(
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              hubScore('BẠN', scores[slot]),
+              hubScore('ĐỐI THỦ', scores[1 - slot]),
+            ],
+          ),
+          Text(reason),
+          hubButton('VỀ MENU', () => leaveHubRoom(context), primary: true),
+        ],
+      );
+    }
+    if (state?['phase'] == 'lobby' && client?.closed == false) {
+      final ready = (state!['ready'] as List).cast<bool>();
+      return FigmaMatchPanel(
+        children: [
+          Text(
+            'MÃ PHÒNG: ${state['code']}',
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              hubScore('BẠN', ready[slot] ? 'SẴN SÀNG' : 'CHƯA SẴN SÀNG'),
+              hubScore(
+                'ĐỐI THỦ',
+                ready[1 - slot] ? 'SẴN SÀNG' : 'CHƯA SẴN SÀNG',
+              ),
+            ],
+          ),
+          const Text('Đang chờ hai người sẵn sàng'),
+          Wrap(
+            spacing: 10,
+            children: [
+              hubButton(
+                ready[slot] ? 'HỦY SẴN SÀNG' : 'SẴN SÀNG',
+                () => client?.send('ready', ready: !ready[slot]),
+                primary: true,
+              ),
+              hubButton('RỜI PHÒNG', () => leaveHubRoom(context)),
+            ],
+          ),
+        ],
+      );
+    }
+    return FigmaMatchPanel(
+      children: [
+        Wrap(
+          spacing: 8,
+          children: [
+            hubButton(
+              'TẠO PHÒNG',
+              hubConnecting
+                  ? null
+                  : () => setState(() {
+                      hubCreating = true;
+                      roomError = null;
+                    }),
+            ),
+            hubButton(
+              'VÀO PHÒNG',
+              hubConnecting
+                  ? null
+                  : () => setState(() {
+                      hubCreating = false;
+                      roomError = null;
+                    }),
+            ),
+          ],
+        ),
+        if (hubCreating)
+          const Padding(
+            padding: EdgeInsets.all(8),
+            child: Text('Tạo phòng và chia sẻ mã cho bạn bè'),
+          )
+        else
+          TextField(
+            controller: roomInput,
+            keyboardType: TextInputType.number,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(6),
+            ],
+            decoration: const InputDecoration(
+              labelText: 'Mã phòng',
+              filled: true,
+              fillColor: Colors.white,
+              isDense: true,
+              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            ),
+          ),
+        if (roomError != null)
+          Text(roomError!, style: const TextStyle(color: Color(0xffffaa91))),
+        hubButton(
+          hubConnecting
+              ? 'ĐANG KẾT NỐI'
+              : hubCreating
+              ? 'TẠO PHÒNG'
+              : 'VÀO PHÒNG',
+          scene == null || hubConnecting
+              ? null
+              : () => connect(create: hubCreating),
+          primary: true,
+        ),
+        hubButton('QUAY LẠI', () => leaveHubRoom(context)),
+      ],
+    );
+  }
+
+  Widget hubScore(String label, Object value) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+    margin: const EdgeInsets.symmetric(vertical: 4),
+    decoration: BoxDecoration(
+      color: figmaBlue,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Column(
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            color: figmaNavy,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text('$value', style: const TextStyle(color: figmaNavy, fontSize: 12)),
+      ],
+    ),
+  );
+
+  Widget hubMatchBar(BuildContext context) {
+    final slot = client!.slot, seconds = matchSeconds(matchState!);
+    final time =
+        '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        hubButton('RỜI TRẬN', () => leaveHubRoom(context)),
+        Flexible(
+          child: Text(
+            'BẠN ${hubScores[slot]}   $time   ${hubScores[1 - slot]} ĐỐI THỦ',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              backgroundColor: figmaNavy,
+              fontSize: 13,
+            ),
+          ),
+        ),
+        const Text(
+          'Kết nối',
+          style: TextStyle(color: Colors.white, backgroundColor: figmaNavy),
+        ),
+      ],
+    );
+  }
+
+  int? joystickPointer;
+  Offset joystickOffset = Offset.zero;
+  final chargeLevel = ValueNotifier<double>(0);
+
+  Widget hubControls() {
+    const size = 74.0;
+    const center = Offset(size / 2, size / 2);
+    void moveTo(PointerEvent event) {
+      if (joystickPointer != event.pointer || !canPlay) return;
+      final displacement = (event.localPosition - center) / 34;
+      final axis = displacement.distance > 1
+          ? displacement / displacement.distance
+          : displacement;
+      final c = client!;
+      c.x = -axis.dx;
+      c.z = axis.dy;
+      // Heartbeat samples these axes every 50 ms. Pointer packets can arrive
+      // faster than the room's transport rate limit.
+      setState(() => joystickOffset = axis * 29);
+    }
+
+    void stop(PointerEvent event) {
+      if (joystickPointer != event.pointer) return;
+      joystickPointer = null;
+      client?.x = 0;
+      client?.z = 0;
+      if (canPlay) client?.send('move');
+      setState(() => joystickOffset = Offset.zero);
+    }
+
+    void cancelShot() {
+      chargePointer = null;
+      if (canPlay) client?.send('cancel');
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Semantics(
+            label: 'Di chuyển',
+            child: Listener(
+              behavior: HitTestBehavior.opaque,
+              onPointerDown: (e) {
+                if (joystickPointer != null || !canPlay) return;
+                joystickPointer = e.pointer;
+                moveTo(e);
+                client?.send('move');
+              },
+              onPointerMove: moveTo,
+              onPointerUp: stop,
+              onPointerCancel: stop,
+              child: Container(
+                width: size,
+                height: size,
+                decoration: const BoxDecoration(
+                  color: figmaNavy,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Transform.translate(
+                  offset: joystickOffset,
+                  child: const CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 21,
                   ),
-                  if (localMatch) ...[
-                    TextButton(
-                      onPressed: canPlay ? () => client?.send('dash') : null,
-                      child: const Text('Dash'),
-                    ),
-                    if (!ownsBall)
-                      TextButton(
-                        onPressed: canPlay ? () => client?.send('block') : null,
-                        child: const Text('Block'),
+                ),
+              ),
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              hubButton('NHẢY', canPlay ? () => client?.send('jump') : null),
+              hubButton('DASH', canPlay ? () => client?.send('dash') : null),
+              if (ownsBall)
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: 68,
+                      child: ValueListenableBuilder<double>(
+                        valueListenable: chargeLevel,
+                        builder: (_, value, _) => LinearProgressIndicator(
+                          value: value,
+                          minHeight: 3,
+                          color: figmaOrange,
+                          backgroundColor: figmaNavy,
+                          semanticsLabel: 'Mức canh ném',
+                        ),
                       ),
-                  ],
-                  if (!localMatch || ownsBall)
+                    ),
                     Listener(
                       behavior: HitTestBehavior.opaque,
                       onPointerDown: (e) {
                         if (canPlay &&
                             chargePointer == null &&
-                            client?.send('charge') == true)
+                            client?.send('charge') == true) {
                           chargePointer = e.pointer;
+                        }
                       },
                       onPointerUp: (e) {
                         if (chargePointer != e.pointer) return;
@@ -443,28 +845,28 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                         if (canPlay) client?.send('release');
                       },
                       onPointerCancel: (e) {
-                        if (chargePointer != e.pointer) return;
-                        chargePointer = null;
-                        client?.send('cancel');
+                        if (chargePointer == e.pointer) cancelShot();
                       },
-                      child: const SizedBox(
-                        width: 100,
-                        height: 48,
-                        child: Center(child: Text('Hold/release')),
+                      child: const Chip(
+                        label: Text('NÉM'),
+                        backgroundColor: figmaOrange,
                       ),
                     ),
-                  TextButton(
-                    onPressed: canPlay ? () => client?.send('cancel') : null,
-                    child: const Text('Cancel'),
-                  ),
-                ],
-              ),
+                  ],
+                )
+              else
+                hubButton(
+                  'BLOCK',
+                  canPlay ? () => client?.send('block') : null,
+                  primary: true,
+                ),
+              hubButton('HỦY NÉM', canPlay && ownsBall ? cancelShot : null),
             ],
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 
   int matchSeconds(Map<String, Object?> state) =>
       ((state['remainingMs'] as int) + 999) ~/ 1000;

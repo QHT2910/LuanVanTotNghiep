@@ -2,6 +2,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:offline_practice/src/network/local_match/match_clock.dart';
 
 void main() {
+  test('crossing at the exact deadline cannot record a score', () {
+    var now = 0;
+    final clock = MatchClock(() => now);
+    clock.setReady(0, true, twoPresent: true);
+    clock.setReady(1, true, twoPresent: true);
+    now = clock.deadlineUs! - 1;
+    final admitted = clock.sample();
+    expect(clock.allowsPlay(admitted, [9, 3]), isTrue);
+    expect(clock.recordScoreBeforeDeadline(), isTrue);
+    now++;
+    expect(clock.recordScoreBeforeDeadline(), isFalse);
+    clock.afterStep(admitted, [9, 3]);
+    expect(clock.allowsPlay(clock.sample(), [9, 3]), isFalse);
+    expect(clock.snapshot(now)['reason'], 'deadline');
+    expect(clock.snapshot(now)['finalScores'], [9, 3]);
+  });
   test('two ready players start one 180 second deadline', () {
     var now = 1000;
     final clock = MatchClock(() => now);

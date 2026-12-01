@@ -1,0 +1,47 @@
+{
+  "epoch": "fecbe8f5e6f417446adf87fd2184f05d",
+  "apkHash": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73",
+  "mode": "target",
+  "finishTick": 5383,
+  "elapsedUs": 126973292,
+  "finalScores": [
+    9,
+    12
+  ],
+  "winner": 1,
+  "sharedFrames": 95,
+  "maxHandMetres": 0,
+  "effectsPerScene": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "births": 12,
+  "inputCounts": {
+    "ready": {
+      "accepted": 2
+    },
+    "jump": {
+      "accepted": 1
+    },
+    "block": {
+      "policy_rejected": 1
+    },
+    "move": {
+      "accepted": 11
+    },
+    "dash": {
+      "accepted": 1
+    },
+    "charge": {
+      "accepted": 12
+    },
+    "release": {
+      "accepted": 12
+    }
+  }
+}

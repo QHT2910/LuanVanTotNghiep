@@ -1,0 +1,55 @@
+# Hub 1v1 từ Figma v010
+
+Nền `3d57712`. APK thử khởi động từ `lib/main.dart` với `LOCAL_MATCH=true` và `LOCAL_MATCH_PROOF=false`. Các nhánh offline và `NETWORK_STAGE2` vẫn có điểm vào riêng. Server Dart dùng loopback 8093 qua adb reverse trên hai AVD. Các lượt mới dùng lệnh bấm và nhập Android qua widget thật. Lượt driver Stage 3 trước đây chỉ là bằng chứng hồi quy.
+
+## Nguồn và đối chiếu
+
+Nguồn editable là `design/figma/source/User-revised-2026-11-12-v010.fig`, SHA-256 `9087c214cd6c0ce53102f4f109aecbbbd0b7b43cef6b4bf5cfa3e0a9f276f1aa`. Tệp gốc giữ ở workspace local. Hai ảnh đóng gói trong APK là bản sao byte của export UI01 và UI02A, theo manifest export v010. Hub giữ nguyên artwork UI01, vùng bấm và nhãn trợ năng dùng Flutter. UI02/03/05 đặt widget dữ liệu thật trên phần nền UI02A. UI04 dùng Scene 3D hiện có và lớp nút Flutter. Không lấy điểm, mã phòng, nhân vật minh họa hoặc đồng hồ mẫu của Figma làm dữ liệu chạy.
+
+Luồng tạo/vào phòng dùng mã sáu chữ số do server cấp. Ready phản ánh hai slot. Server hiện bắt đầu ngay khi đủ hai Ready, nên không có đếm ngược 3–2–1 phía client. Kết quả xác nhận từ server dẫn về Menu. Vòng này chưa hỗ trợ chơi lại cùng phòng.
+
+## Luật và ca biên
+
+Kết thúc ở ngưỡng 11 hoặc deadline 180 giây đơn điệu. Kiểm thời gian tại lúc ghi điểm và từ chối ghi ở sát deadline hoặc sau đó. Lệnh gameplay đến từ deadline hoặc sau kết quả bị khóa. Hòa nếu điểm bằng nhau, rời trận xử thua bên rời, rời sảnh xóa ready. Block xử lý trên cùng mẫu bóng authority. Nếu bóng đã qua rổ, hoặc contact ở mặt phẳng rổ khi đang đi xuống, Block không thể lấy ưu tiên. Không thu hồi điểm đã chốt.
+
+Gói HUD được kiểm trọn trước khi cập nhật dữ liệu UI. Kiểm khóa trường, epoch/mã, hai cờ ready, số Block, mốc thời gian, tính nhất quán của kết quả và chuyển phase. Kết quả đã chốt không đổi. Log HUD và frame Scene giữ riêng vì có thể tới và vẽ ở hai thời điểm khác nhau.
+
+## Phép đo
+
+```powershell
+flutter build apk --debug --no-pub --target-platform android-x64 -t lib/main.dart --dart-define=LOCAL_MATCH=true --dart-define=LOCAL_MATCH_PROOF=false --dart-define=NETWORK_URL=ws://127.0.0.1:8093/match/local
+dart compile exe tool/local_match_server.dart -o <scratch>/server.exe
+node tool/stage3_two_scene_runtime.cjs <adb> emulator-5554 emulator-5556 <apk> <server> <run> hub-deadline
+node tool/stage3_two_scene_runtime.cjs <adb> emulator-5554 emulator-5556 <apk> <server> <run> hub-target
+```
+
+Bằng chứng ADB ghi nhãn, tọa độ và thời gian từng thao tác, log authority để đối chiếu và ảnh thực của các màn. ADB chưa xác nhận người thao tác trực tiếp. Giữ riêng ca authority thao tác muộn, bóng bay tại deadline, Block theo thứ tự xử lý, hủy giữ ném và lỗi gói HUD. Báo kết quả và giới hạn theo từng ca sau khi chạy.
+
+## Lượt người thao tác trực tiếp
+
+Quang nhận hai cửa sổ AVD và thao tác trực tiếp. Lượt đầu vào cùng phòng và Ready ở cả hai máy nhưng mất phòng sau burst joystick. Log ghi 100 lệnh move của một slot trong 36 tick cuối. Executable trước sửa ghi socket ended, nên không tách được nguyên nhân đóng chỉ từ mã reason. Bản sửa cập nhật trục trong sự kiện pointer, gửi một mẫu mỗi heartbeat 50 ms và gửi tức thời khi nhận hoặc thả tay. Bổ sung thanh canh ném từ snapshot và lý do đóng riêng cho rate limit.
+
+Lượt `manual-deadline` dùng APK SHA-256 `769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56`. Cả hai Ready cùng epoch và nhận hòa 0–0 tại tick 6983. Đồng hồ server ghi 112.414.803 → 292.414.803 µs, chênh 180 giây. 134 frame cùng tick/revision khớp bóng và điểm. Tay sai số tối đa 0 m. Luồng trực tiếp ghi lệnh move, jump, Dash, charge/release và cancel được chấp nhận. Các Block trong lượt này bị từ chối bởi guard. Kết quả không suy từ hoạt ảnh.
+
+Quang bàn giao lại hai AVD sau kết quả. Lead cuộn panel rồi bấm Về Menu qua ADB, lưu ảnh Hub hiện lại. Đường nút này đã chạy với input tự động. Ở cấu hình thử 1212×540, panel kết quả cần cuộn mới thấy nút Về Menu. [Log và ảnh](../game/evidence-hub-match/manual-deadline/summary.json)
+
+## Lượt thử trước bản hoàn thiện
+
+Sau khi Quang nhường hai AVD, `attached-target1` dùng ADB bấm các widget trên APK v3. A ghi 3 điểm, sau đó runner hết thời gian chờ cú ném tiếp theo. Ảnh cho thấy phần điều khiển tràn mép dưới. Bản v4 chỉnh bố cục và runner chờ nút Ném xuất hiện bên có quyền giữ bóng. Lần thử v4 đầu bị hộp thoại toàn màn hình của Android chặn. Hai lượt dưới đây chạy sau khi xử lý hộp thoại. [Lượt ADB v3 chưa đạt](../game/evidence-hub-match/adb-target-attempt)
+
+## Kết quả APK v4 trên hai AVD
+
+Windows 11, Flutter 3.47.8, Dart 3.13.7, Flutter Scene 0.24.3. Hai Android AVD API 37 x86_64 hiển thị game ở 1212×540. Server Dart chạy trên máy chủ cục bộ, cổng 8093. APK debug từ `lib/main.dart` bật `LOCAL_MATCH` và tắt `LOCAL_MATCH_PROOF`. Hai thiết bị cài cùng SHA-256 `94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73` trong cả hai lượt. Server SHA-256 `87f437891bdd073684752727aa56aae75fbca52816aa663d6a3582bddac65ab1`.
+
+| Lượt | Kết quả máy chủ | Đối chiếu hai Scene |
+| --- | --- | --- |
+| Đạt điểm | Slot 1 thắng 12–9 sau 126,973292 giây, tick 5383, lý do `target` | 95 cặp cùng epoch, tick và revision. 12 birth hiển thị đúng ranh giới release. Mỗi Scene áp FX 1–7 đúng một lần. |
+| Hết giờ | Hòa 0–0 sau 180,000000 giây, tick 7194, lý do `deadline` | 92 cặp cùng epoch, tick và revision, không phát FX ghi điểm. Mốc kết thúc hiệu lực trùng deadline của server. |
+
+Hai lượt v4 dùng ADB bấm widget từ Hub, tạo hoặc nhập mã, Ready, vào trận, xem kết quả và trở lại Hub. Cả hai cặp HUD kết quả khớp kết luận máy chủ. Mỗi cặp Scene đã ghép có vị trí bóng và tỷ số khớp theo log. Tại 12 birth, giá trị bóng sau khi áp Scene trùng origin server. Sai số tay lớn nhất ghi trong log là 0 m, với ngưỡng 0,0001 m. Các số này mô tả transform của Scene sau khi áp frame. Trận điểm nhận di chuyển, nhảy, Dash và ném. Nút Block đã gửi một lệnh và server từ chối theo điều kiện phòng thủ. Block thành công được xác nhận ở bài kiểm thử authority với defender đang nhảy trong tầm; chưa quan sát Block thành công qua UI của APK v4. Lượt Quang điều khiển trực tiếp dùng APK v3. [Trận điểm](../game/evidence-hub-match/ui-v4-target/summary.json) · [Trận hết giờ](../game/evidence-hub-match/ui-v4-deadline/summary.json)
+
+Các ca authority xác nhận rời lobby xóa cả hai cờ Ready, hủy charge chặn release cũ, rời trận đang chơi xử thua và hết giờ giữ bóng đang bay ở tọa độ đã chốt. UI kết quả thay các nút gameplay; fixture riêng gửi gameplay muộn và server từ chối. Block có tiếp xúc trước khi bóng qua rổ có thể dừng cú ném. Khi bóng đã qua rổ hoặc tiếp xúc tại mặt phẳng đi xuống chưa xác lập được là sớm hơn, guard giữ kết quả ghi điểm. Fixture đối chiếu hai thứ tự xử lý quanh lần bóng qua rổ; chưa đo contact liên tục trong một tick trên AVD. Kiểm gói HUD xác nhận dữ liệu sai bị loại trước khi cập nhật, gồm ready, thời gian, blocks và chuyển phase. Kênh HUD và frame Scene có lịch áp riêng; phép thử không đo thời điểm hai kênh xuất hiện trong cùng khung vẽ.
+
+Flutter analyze phần thay đổi và build APK v4 đã đạt. Suite Flutter cuối đạt 108/108. `tool/hub_match_evidence.cjs` kiểm lại hai lượt từ raw. Các receipt xác nhận APK kiểm thử đã gỡ trên hai AVD vốn chưa có ứng dụng, thông số hiển thị và reverse được trả về, hai AVD thử đã tắt, cổng 8093 đã đóng, APK tại đường dẫn build khớp baseline. Ảnh ghi kết quả trên giả lập; kiểm tra không bao gồm thiết bị thật, Internet hoặc kết quả render GPU theo timestamp chính xác. [Manifest](../game/evidence-hub-match/manifest.json) · [Cleanup](../game/evidence-hub-match/host-cleanup.json)
+
+QA độc lập qua Orca xác nhận PASS hai lượt v4 trong phạm vi hai AVD cục bộ và input qua nút UI bằng ADB. QA tự ghép 95/92 cặp, đối chiếu khoảng cách tay đến origin tại 12 lần rời bóng và kiểm 61 mục manifest. Lượt v3 ghi `scene-0.jsonl` cho slot 1 và `scene-1.jsonl` cho slot 0; kết quả v3 được ghép theo slot trong log. Research Orca xác minh nguồn Figma v010. Developer Orca bàn giao phương án tích hợp và các ca biên từ lần đọc repo; Lead tích hợp và chạy thử.

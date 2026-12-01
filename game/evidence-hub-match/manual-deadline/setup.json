@@ -1,0 +1,24 @@
+{
+    "apkSha256":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+    "serverExeSha256":  "87f437891bdd073684752727aa56aae75fbca52816aa663d6a3582bddac65ab1",
+    "serverPid":  9632,
+    "inputPlan":  "Quang direct input requested; no automated UI inputs in this run",
+    "devices":  [
+                    {
+                        "serial":  "emulator-5554",
+                        "slot":  0,
+                        "originalPackage":  "absent",
+                        "diagnosticHash":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+                        "pid":  "4455",
+                        "capturePid":  19116
+                    },
+                    {
+                        "serial":  "emulator-5556",
+                        "slot":  1,
+                        "originalPackage":  "absent",
+                        "diagnosticHash":  "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56",
+                        "pid":  "4436",
+                        "capturePid":  18728
+                    }
+                ]
+}

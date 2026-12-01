@@ -1,0 +1,15 @@
+{"serial":"emulator-5554","slot":0,"time":1796101278128,"action":"tap","label":"Tạo phòng","x":648,"y":291}
+{"serial":"emulator-5556","slot":1,"time":1796101280471,"action":"tap","label":"Vào phòng","x":648,"y":342}
+{"serial":"emulator-5554","slot":0,"time":1796101286053,"action":"tap","label":"TẠO PHÒNG","x":641,"y":429}
+{"serial":"emulator-5556","slot":1,"time":1796101290249,"action":"type room code","code":"553751"}
+{"serial":"emulator-5556","slot":1,"time":1796101298106,"action":"tap","label":"VÀO PHÒNG","x":641,"y":409}
+{"serial":"emulator-5554","slot":0,"time":1796101302333,"action":"tap","label":"SẴN SÀNG","x":528,"y":454}
+{"serial":"emulator-5556","slot":1,"time":1796101304777,"action":"tap","label":"SẴN SÀNG","x":528,"y":446}
+{"serial":"emulator-5554","slot":0,"time":1796101316050,"action":"tap","label":"NHẢY","x":563,"y":386}
+{"serial":"emulator-5556","slot":1,"time":1796101320152,"action":"tap","label":"BLOCK","x":912,"y":386}
+{"serial":"emulator-5556","slot":1,"time":1796101323500,"action":"swipe","label":"Di chuyển","x":309,"y":386,"endX":309,"endY":386,"ms":450}
+{"serial":"emulator-5556","slot":1,"time":1796101327155,"action":"tap","label":"DASH","x":756,"y":386}
+{"serial":"emulator-5554","slot":0,"time":1796101332341,"action":"swipe","label":"NÉM","x":891,"y":390,"endX":891,"endY":390,"ms":1138}
+{"serial":"emulator-5556","slot":1,"time":1796101342359,"action":"swipe","label":"NÉM","x":891,"y":390,"endX":891,"endY":390,"ms":1138}
+{"serial":"emulator-5554","slot":0,"time":1796101348148,"action":"swipe","label":"NÉM","x":891,"y":390,"endX":891,"endY":390,"ms":1105}
+{"serial":"emulator-5556","slot":1,"time":1796101353099,"action":"swipe","label":"NÉM","x":891,"y":390,"endX":891,"endY":390,"ms":1022}

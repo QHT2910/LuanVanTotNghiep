@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:offline_practice/src/network/local_match/match_clock.dart';
 import 'package:offline_practice/src/network/local_match/match_room.dart';
+import 'package:offline_practice/src/simulation/practice.dart';
 
 void main() {
   final asset = File('assets/human-ual-standard/HumanBasketballLayered.glb')
@@ -41,6 +42,63 @@ void main() {
       room.advance(1 / 60);
     }
   }
+
+  test('lobby leave resets both ready flags and cancels the start', () {
+    expect(send(0, 'ready', {'value': true}), 'accepted');
+    room.leave(1);
+    expect(room.clock.snapshot(now)['ready'], [false, false]);
+    expect(room.clock.phase, MatchPhase.lobby);
+    room.join(1, 'b');
+    expect(send(1, 'ready', {'value': true}), 'accepted');
+    expect(room.clock.phase, MatchPhase.lobby);
+    expect(send(0, 'ready', {'value': true}), 'accepted');
+    expect(room.clock.phase, MatchPhase.running);
+  });
+
+  test(
+    'cancelled charge followed by a late pointer release produces no birth',
+    () {
+      start();
+      expect(send(0, 'charge'), 'accepted');
+      step(4);
+      expect(send(0, 'cancel'), 'accepted');
+      expect(send(0, 'release'), 'policy_rejected');
+      expect(room.takeBirths(), isEmpty);
+      expect(send(0, 'charge'), 'accepted');
+      expect(send(0, 'release'), 'accepted');
+      expect(room.takeBirths(), hasLength(1));
+    },
+  );
+
+  test(
+    'Block before crossing may interrupt, after crossing preserves the score',
+    () {
+      Practice charged() {
+        final game = Practice();
+        expect(game.startCharge(), isTrue);
+        for (var i = 0; i < 43; i++) {
+          game.advance(1 / 60);
+        }
+        expect(game.release(), isTrue);
+        return game;
+      }
+
+      final before = charged(), after = charged();
+      for (var i = 0; i < 83; i++) {
+        before.advance(1 / 60);
+        after.advance(1 / 60);
+      }
+      expect(before.score, 0);
+      expect(before.stopFlyingForBlock(), isTrue);
+      for (var i = 0; i < 2; i++) {
+        before.advance(1 / 60);
+        after.advance(1 / 60);
+      }
+      expect(after.score, greaterThan(0));
+      expect(after.stopFlyingForBlock(), isFalse);
+      expect(before.score, 0);
+    },
+  );
 
   test('deadline freezes a live shot and rejects later gameplay', () {
     expect(send(0, 'charge'), 'policy_rejected');

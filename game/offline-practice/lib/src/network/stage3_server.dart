@@ -201,7 +201,9 @@ class Stage3Server {
           if (counts[slot]! > 100 ||
               raw is! String ||
               utf8.encode(raw).length > 4096) {
-            _teardown();
+            _teardown(
+              counts[slot]! > 100 ? 'input rate limit' : 'invalid input size',
+            );
             return;
           }
           try {

@@ -15,6 +15,7 @@ class MatchClock {
   MatchEnd? _reason;
   int? _startedUs, _finishedUs, _winner;
   int _lastSample = -1;
+  int? _scoreSample;
   List<int>? _finalScores;
 
   MatchPhase get phase => _phase;
@@ -48,14 +49,22 @@ class MatchClock {
     return false;
   }
 
-  /// A synchronous simulation step admitted before the deadline may score.
+  /// Record the server clock at the scoring event itself, before mutation.
+  bool recordScoreBeforeDeadline() {
+    if (_phase != MatchPhase.running) return false;
+    final now = sample();
+    if (now >= deadlineUs!) return false;
+    _scoreSample = now;
+    return true;
+  }
+
   void afterStep(int admittedAt, List<int> scores) {
     if (_phase != MatchPhase.running) return;
     if (admittedAt >= deadlineUs!) {
       throw StateError('An expired simulation step was not admitted');
     }
     if (scores.any((score) => score >= targetScore)) {
-      _finish(MatchEnd.target, scores, admittedAt);
+      _finish(MatchEnd.target, scores, _scoreSample ?? admittedAt);
     }
   }
 

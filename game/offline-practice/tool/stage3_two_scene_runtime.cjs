@@ -8,7 +8,8 @@ const { setTimeout: delay } = require('node:timers/promises');
 
 const [adb, a, b, apk, serverExe, out, scenario] = process.argv.slice(2);
 assert(adb && a && b && a !== b && apk && serverExe && out);
-assert(scenario === undefined || ['target', 'deadline', 'block'].includes(scenario));
+assert(scenario === undefined || ['target', 'deadline', 'block', 'hub-deadline', 'hub-target'].includes(scenario));
+const hub = scenario?.startsWith('hub-') ?? false;
 const port = scenario ? 'tcp:8093' : 'tcp:8092';
 const root = path.resolve(__dirname, '..');
 const app = 'com.example.offline_practice';
@@ -104,12 +105,18 @@ async function main() {
       run(d, 'shell', 'am', 'start', '-W', '-n', `${app}/.MainActivity`);
       d.pid = run(d, 'shell', 'pidof', app).toString().trim();
       assert(/^\d+$/.test(d.pid));
+      if (hub) continue;
       await until(`Scene warmed on ${d.serial}`, () => {
         const entries = events(d);
         assert(!entries.some((e) => e.event === 'prepare_error' || e.event === 'protocol_error'));
         return entries.some((e) => e.event === 'static_ready') &&
           entries.some((e) => e.event === 'two_scene_warm');
       }, 90000);
+    }
+    if (hub) {
+      const driveHub = require('./hub_ui_inputs.cjs');
+      await driveHub({ devices, run, events, until, screenshot, out, scenario: scenario.slice(4) });
+      return;
     }
     let code = 'create';
     for (const d of devices) {

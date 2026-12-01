@@ -1,0 +1,44 @@
+{
+  "apkHash": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73",
+  "devices": [
+    {
+      "serial": "emulator-5554",
+      "slot": 0,
+      "installed": true,
+      "sdk": "37",
+      "abi": "x86_64",
+      "baselineSize": "reset",
+      "displayChanged": true,
+      "reverse": true,
+      "diagnosticHash": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73",
+      "pid": "5454",
+      "displayRestored": true,
+      "reverseRemoved": true
+    },
+    {
+      "serial": "emulator-5556",
+      "slot": 1,
+      "installed": true,
+      "sdk": "37",
+      "abi": "x86_64",
+      "baselineSize": "reset",
+      "displayChanged": true,
+      "reverse": true,
+      "diagnosticHash": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73",
+      "pid": "5692",
+      "displayRestored": true,
+      "reverseRemoved": true
+    }
+  ],
+  "cleanup": [
+    {
+      "serial": "emulator-5554",
+      "restored": true
+    },
+    {
+      "serial": "emulator-5556",
+      "restored": true
+    }
+  ],
+  "serverPid": 23424
+}

@@ -80,7 +80,11 @@ class Shot {
 }
 
 class Practice {
-  Practice({this.config = const PracticeConfig(), this.onEvent}) {
+  Practice({
+    this.config = const PracticeConfig(),
+    this.onEvent,
+    this.canRecordScore,
+  }) {
     config.validate();
     _player = V3(config.spawnX, 0, config.spawnZ);
     _ball = _held;
@@ -89,6 +93,7 @@ class Practice {
 
   final PracticeConfig config;
   final void Function(Map<String, Object?> event)? onEvent;
+  final bool Function()? canRecordScore;
   late V3 _player, _ball;
   PracticePhase _phase = PracticePhase.ready;
   Shot? _shot;
@@ -508,6 +513,10 @@ class Practice {
         shot._crossed) {
       return false;
     }
+    // At the descending rim plane or later, a sampled contact cannot be
+    // established as strictly earlier than the crossing.
+    final descending = shot.velocity.y - config.gravity * shot._time < 0;
+    if (descending && _ball.y <= config.rimY + 1e-9) return false;
     shot._crossed = true;
     _phase = PracticePhase.waiting;
     _wait = 0;
@@ -593,7 +602,7 @@ class Practice {
       final dz = crossing.z - config.hoopZ;
       final clearance = config.rimInnerRadius - config.ballRadius;
       final inside = dx * dx + dz * dz <= clearance * clearance + 1e-9;
-      if (inside && !shot._scored) {
+      if (inside && !shot._scored && (canRecordScore?.call() ?? true)) {
         shot._scored = true;
         _score += shot.pointValue;
         _emit('score', {'points': shot.pointValue, 'score': _score});

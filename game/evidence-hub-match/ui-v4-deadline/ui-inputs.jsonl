@@ -1,0 +1,9 @@
+{"serial":"emulator-5554","slot":0,"time":1796121205545,"action":"tap","label":"Tạo phòng","x":650,"y":248}
+{"serial":"emulator-5556","slot":1,"time":1796121207860,"action":"tap","label":"Vào phòng","x":650,"y":316}
+{"serial":"emulator-5554","slot":0,"time":1796121213695,"action":"tap","label":"TẠO PHÒNG","x":641,"y":317}
+{"serial":"emulator-5556","slot":1,"time":1796121218337,"action":"type room code","code":"912503"}
+{"serial":"emulator-5556","slot":1,"time":1796121225785,"action":"tap","label":"VÀO PHÒNG","x":641,"y":328}
+{"serial":"emulator-5554","slot":0,"time":1796121230132,"action":"tap","label":"SẴN SÀNG","x":528,"y":393}
+{"serial":"emulator-5556","slot":1,"time":1796121232510,"action":"tap","label":"SẴN SÀNG","x":528,"y":393}
+{"serial":"emulator-5554","slot":0,"time":1796121416696,"action":"tap","label":"VỀ MENU","x":641,"y":393}
+{"serial":"emulator-5556","slot":1,"time":1796121419104,"action":"tap","label":"VỀ MENU","x":641,"y":393}

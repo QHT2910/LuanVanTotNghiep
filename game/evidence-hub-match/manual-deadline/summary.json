@@ -1,0 +1,65 @@
+{
+  "epoch": "94b4e849b544310814b91a8d7dd976a9",
+  "source": "Quang direct UI input through match result; ADB after result for return-to-Hub only",
+  "sceneLogSlotByFile": {
+    "scene-0.jsonl": 1,
+    "scene-1.jsonl": 0
+  },
+  "result": {
+    "event": "match_phase",
+    "epoch": "94b4e849b544310814b91a8d7dd976a9",
+    "tick": 6983,
+    "phase": "finished",
+    "ready": [
+      true,
+      true
+    ],
+    "remainingMs": 0,
+    "startedUs": 112414803,
+    "deadlineUs": 292414803,
+    "finishedUs": 292414803,
+    "winner": null,
+    "reason": "deadline",
+    "finalScores": [
+      0,
+      0
+    ]
+  },
+  "pairs": 134,
+  "maxHandErrorMetres": 0,
+  "ops": {
+    "ready": {
+      "accepted": 2,
+      "rejected": 0
+    },
+    "move": {
+      "accepted": 227,
+      "rejected": 0
+    },
+    "charge": {
+      "accepted": 11,
+      "rejected": 9
+    },
+    "release": {
+      "accepted": 11,
+      "rejected": 9
+    },
+    "dash": {
+      "accepted": 9,
+      "rejected": 5
+    },
+    "jump": {
+      "accepted": 10,
+      "rejected": 4
+    },
+    "cancel": {
+      "accepted": 12,
+      "rejected": 0
+    },
+    "block": {
+      "accepted": 0,
+      "rejected": 26
+    }
+  },
+  "apkSha256": "769006b0a8e0a438b4e4b1c71ff0f1cf1af7b973c1fb8eb32aee3fdec1468d56"
+}

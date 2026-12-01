@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-11-30T10:55:53.833Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `feb14ba3c173ae83bedf218bd22a43620644d975`.
-- Local tracking origin/main: `feb14ba3c173ae83bedf218bd22a43620644d975` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 101 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-01T10:46:09.582Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `3d577123e00e058d1f98eab6592bd8408dda8644`.
+- Local tracking origin/main: `3d577123e00e058d1f98eab6592bd8408dda8644` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 108 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -727,3 +727,15 @@ Lượt target4 và deadline4 đã qua checker trên APK b8e72a09…. Target 12�
 Block4 ghi từ chối ngoài tầm. Block5 đã đạt checker với driver chỉnh lại vị trí B, Block T231 sau release T219, hai Scene cùng 0–0, chuyển quyền T294 và B nhận thắng do A dừng T303. APK Block riêng 68c2b29f…, cùng server, cả hai AVD cài đúng hash của lượt. Cleanup đã xác minh A và build trở về APK 7da23a38…, B không cài, kích thước/reverse phục hồi, cổng 8093 trống và hai AVD thử đã tắt. Evidence trong game/evidence-local-match, 37 mục manifest. Chuyển QA gốc độc lập rồi chốt Git và báo Cindy. Chưa sửa luận văn hoặc đổi route.
 
 QA Orca OpenAI terminal PASS scope local trên target4/deadline4/block5, tự xác minh 61/97/14 frame và 37/37 hash. Validation gói HUD riêng chưa bao phủ đầy đủ ready/blocks/time và bất biến phase như BirthTimeline. Xem báo cáo cho phạm vi kết luận và chính sách còn cần chốt. Chốt Git theo biên nhận finish-session.
+
+## Hub Figma và thao tác tay — 01/12/2026
+
+Base 3d57712. Figma gốc `design/figma/source/User-revised-2026-11-12-v010.fig` khớp SHA 9087c214…f1aa. Orca Research AGY trả ma trận 11 ảnh native. Developer OpenAI trả đề xuất read-only vì writable root cũ. QA OpenAI trả oracle chuẩn bị, chưa QA terminal kết quả. Không đổi routes hay luận văn.
+
+Lead nối Hub từ main dưới LOCAL_MATCH, giữ offline/diagnostic. Kiểm schema HUD, deadline trước lúc ghi điểm, Block trước rim/cancel/lobby leave. Suite 108/108 trước chỉnh joystick và bố cục cuối. APK v3 đã analyze/build từ main, LOCAL_MATCH_PROOF=false, SHA 769006b0…8d56. Sau khi Quang tạm dừng manual1 do burst move, v3 gửi joystick mỗi heartbeat và có thanh canh ném. Quang thao tác trực tiếp manual2 đúng hai AVD, Ready hai máy, 0–0 sau đúng 180 giây, 134 frame khớp. Có move/jump/Dash/Ném/cancel thành công, Block đã bấm nhưng bị từ chối. Quang nhường lại; Lead bấm Về Menu qua ADB và lưu ảnh Hub. Xem game/evidence-hub-match/manual-deadline và docs/HUB_MATCH_REVIEW.md.
+
+attached-target1 cùng APK v3, đã qua Hub/Ready bằng ADB và ghi 3 điểm. Dừng ở timeout sinh birth khi nút Ném chưa áp kịp quyền bóng; ảnh có bottom overflow. Worktree đã sửa immersive/compact layout và runner đợi nút Ném mới xuất hiện. Chưa analyze/build bản này, chưa có trận đạt 11 qua UI, chưa commit. Host báo primary 95% / weekly 66% stale, reset primary 1796113998. Giữ reserve và chỉ tiếp sau live reset. Server thử PID 8952 file .scratch/hub-match/server-v3.exe, AVD 5554/5556, APK thử v3 cài từ baseline chưa có app trên cả hai. Setup hiện hành .scratch/hub-match/attached-target1/setup.json. Cleanup được thực hiện riêng, xem receipt game/evidence-hub-match/host-cleanup.json nếu có. APK đường dẫn build baseline 7da23a38…53b đã khôi phục. Sau reset build lại, thử hai trận cùng hash bản đã sửa bố cục, kiểm ảnh/chuyển về Hub, QA độc lập và báo Cindy. Đừng dùng 3d57712 driver cũ thay bằng chứng UI.
+
+Sau reset đã qua analyze/build APK v4. Hai lượt ADB qua nút UI cùng APK 94a5116a…bc73 đạt target 12–9 sau 126,973292 giây và hòa 0–0 sau 180 giây. Cả hai phía trở về Hub. Checker Lead đối chiếu 95 và 92 cặp Scene, tay sai số tối đa 0 m. Target có 12 birth, FX 1–7 đúng một lần mỗi Scene, Block bị từ chối trên AVD và có fixture authority thành công. Lượt Quang thao tác trực tiếp trước đó dùng APK v3. Flutter cuối 108/108. Cleanup host đã xác nhận gỡ APK thử và restore display/reverse, tắt hai AVD, cổng 8093 đã đóng và APK build trở về baseline. Hồ sơ tại docs/HUB_MATCH_REVIEW.md và game/evidence-hub-match. Chờ QA độc lập, rồi dùng finish-session với exclude thesis và hồ sơ Stage3 cũ, báo Cindy. Không sửa luận văn.
+
+QA Orca OpenAI terminal PASS phạm vi hai trận v4 qua widget ADB trên hai AVD. QA xác nhận 61 hash, 95/92 cặp, 12 birth, tay–origin 0 m và FX; lưu ý mapping tệp v3 đã ghi tại manual-deadline/summary.json. Điều khiển trực tiếp chỉ đã ghi trên v3; Block thành công chỉ có fixture authority trong mốc Hub, HUD và Scene chưa đo đồng bộ từng khung, máy thật và Internet chưa thử. Chốt Git theo biên nhận finish-session và báo Cindy một lần. Giữ nguyên luận văn.

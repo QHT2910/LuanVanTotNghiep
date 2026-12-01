@@ -1,0 +1,7 @@
+local match server ws://127.0.0.1:8093/match/local
+{"event":"match_phase","epoch":"910c36223e435e5c012d44fabb7237db","tick":0,"phase":"lobby","ready":[false,false],"remainingMs":180000,"startedUs":null,"deadlineUs":null,"finishedUs":null,"winner":null,"reason":null,"finalScores":null}
+{"event":"input","epoch":"910c36223e435e5c012d44fabb7237db","tick":0,"slot":0,"seq":325,"op":"ready","result":"accepted"}
+{"event":"input","epoch":"910c36223e435e5c012d44fabb7237db","tick":0,"slot":1,"seq":132,"op":"ready","result":"accepted"}
+{"event":"match_phase","epoch":"910c36223e435e5c012d44fabb7237db","tick":3,"phase":"running","ready":[true,true],"remainingMs":179889,"startedUs":48675340,"deadlineUs":228675340,"finishedUs":null,"winner":null,"reason":null,"finalScores":null}
+{"event":"match_phase","epoch":"910c36223e435e5c012d44fabb7237db","tick":7194,"phase":"finished","ready":[true,true],"remainingMs":0,"startedUs":48675340,"deadlineUs":228675340,"finishedUs":228675340,"winner":null,"reason":"deadline","finalScores":[0,0]}
+{"event":"room_teardown","epoch":"910c36223e435e5c012d44fabb7237db","reason":"socket ended","tick":7194,"seen":[]}

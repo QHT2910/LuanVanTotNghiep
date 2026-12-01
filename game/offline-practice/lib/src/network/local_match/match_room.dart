@@ -5,7 +5,7 @@ import 'match_clock.dart';
 
 class LocalMatchRoom extends Stage3Room {
   LocalMatchRoom(String epoch, Uint8List asset, this.clock)
-    : super(epoch, asset);
+    : super(epoch, asset, canRecordScore: clock.recordScoreBeforeDeadline);
 
   final MatchClock clock;
   final _blockReadyAt = [0.0, 0.0];
@@ -56,6 +56,7 @@ class LocalMatchRoom extends Stage3Room {
     if (clock.allowsPlay(now, scores)) {
       super.advance(dt);
       clock.afterStep(now, scores);
+      clock.allowsPlay(clock.sample(), scores);
     }
     _freezeIfFinished();
   }

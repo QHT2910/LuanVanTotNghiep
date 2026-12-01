@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../local_match/match_state.dart';
 import 'birth_timeline.dart';
 import 'pose_authority.dart';
 
@@ -14,6 +15,7 @@ class Stage3Client {
   StreamSubscription<dynamic>? sub;
   Timer? heartbeat;
   BirthTimeline? timeline;
+  MatchStateStream? _matchStream;
   String? epoch, session;
   int slot = -1, seq = 0;
   bool closed = false;
@@ -62,8 +64,13 @@ class Stage3Client {
         }
         send(x == 0 && z == 0 ? 'keep' : 'move');
       });
-    } catch (_) {
-      close('connection error');
+    } catch (error) {
+      final message = error is WebSocketException ? error.message : '';
+      close(switch (onMatchState == null ? '' : message.split(': ').last) {
+        '404' => 'room not found',
+        '409' => 'room unavailable',
+        _ => 'connection error',
+      });
     }
   }
 
@@ -100,31 +107,16 @@ class Stage3Client {
         session = s;
         slot = id;
         timeline = BirthTimeline(e, s);
+        if (onMatchState != null) _matchStream = MatchStateStream(e);
         onStatus('connected');
         return;
       }
       final t = timeline;
       if (t == null) throw const FormatException('snapshot before welcome');
-      if (p['type'] == 'local_match_state' && onMatchState != null) {
-        if (p['epoch'] != epoch ||
-            p['code'] is! String ||
-            !RegExp(r'^\d{6}$').hasMatch(p['code'] as String) ||
-            !{'lobby', 'running', 'finished'}.contains(p['phase']) ||
-            p['remainingMs'] is! int ||
-            (p['remainingMs'] as int) < 0 ||
-            (p['remainingMs'] as int) > 180000 ||
-            (p['winner'] != null && p['winner'] != 0 && p['winner'] != 1)) {
-          throw const FormatException('match state');
-        }
-        final scores = p['finalScores'];
-        if (p['phase'] == 'finished' &&
-            (scores is! List ||
-                scores.length != 2 ||
-                scores.any((s) => s is! int || s < 0))) {
-          throw const FormatException('match scores');
-        }
+      if (p['type'] == 'local_match_state' && _matchStream != null) {
+        final state = _matchStream!.accept(p);
         lastSnapshot = clock.elapsedMilliseconds;
-        onMatchState!(Map.unmodifiable(p));
+        onMatchState!(state);
         return;
       }
       final accepted = t.accept(p, sentSeq: seq);
