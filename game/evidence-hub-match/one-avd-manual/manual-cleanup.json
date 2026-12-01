@@ -1,0 +1,10 @@
+{
+    "size":  "Physical size: 1080x2424",
+    "serial":  "emulator-5554",
+    "avdAttached":  false,
+    "port8093Listening":  false,
+    "baselineSha256":  "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+    "restoredSha256":  "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+    "buildSha256":  "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+    "reverse8093":  false
+}

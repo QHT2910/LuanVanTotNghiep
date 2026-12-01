@@ -1,0 +1,189 @@
+{
+  "epoch": "4179a703446db6e7870dce3d0d74dc5c",
+  "apkSha256": "606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee",
+  "source": {
+    "slot0": "Quang manual UI on AVD 5554 after lobby setup",
+    "slot1": "Dart automated peer"
+  },
+  "end": {
+    "event": "match_phase",
+    "epoch": "4179a703446db6e7870dce3d0d74dc5c",
+    "tick": 5860,
+    "phase": "finished",
+    "ready": [
+      true,
+      true
+    ],
+    "remainingMs": 61323,
+    "startedUs": 1324484511,
+    "deadlineUs": 1504484511,
+    "finishedUs": 1443161976,
+    "winner": 0,
+    "reason": "target",
+    "finalScores": [
+      12,
+      0
+    ]
+  },
+  "peerEnd": {
+    "event": "peer_result",
+    "type": "local_match_state",
+    "epoch": "4179a703446db6e7870dce3d0d74dc5c",
+    "code": "517314",
+    "blocks": 1,
+    "phase": "finished",
+    "ready": [
+      true,
+      true
+    ],
+    "remainingMs": 61323,
+    "startedUs": 1324484511,
+    "deadlineUs": 1504484511,
+    "finishedUs": 1443161976,
+    "winner": 0,
+    "reason": "target",
+    "finalScores": [
+      12,
+      0
+    ]
+  },
+  "elapsedUs": 118677465,
+  "pairedFrames": 126,
+  "pairedMismatches": 0,
+  "serverBirthCount": 17,
+  "birthChecks": [
+    {
+      "id": 1,
+      "tick": 1440,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 2,
+      "tick": 1668,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 3,
+      "tick": 1908,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 4,
+      "tick": 2151,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 5,
+      "tick": 2331,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 6,
+      "tick": 2574,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 7,
+      "tick": 2835,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 8,
+      "tick": 3081,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 9,
+      "tick": 3351,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 10,
+      "tick": 3600,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 11,
+      "tick": 4272,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 12,
+      "tick": 4524,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 13,
+      "tick": 4797,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 14,
+      "tick": 5037,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 15,
+      "tick": 5295,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 16,
+      "tick": 5535,
+      "originMatches": true,
+      "handOffset": 0
+    },
+    {
+      "id": 17,
+      "tick": 5775,
+      "originMatches": true,
+      "handOffset": 0
+    }
+  ],
+  "block": [
+    {
+      "event": "input",
+      "epoch": "4179a703446db6e7870dce3d0d74dc5c",
+      "tick": 2163,
+      "slot": 0,
+      "seq": 15498,
+      "op": "block",
+      "result": "accepted"
+    }
+  ],
+  "blocksInHud": 1,
+  "moves": 226,
+  "carryFrames": 33,
+  "maxCarryError": 0,
+  "fxScene": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "fxPeer": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

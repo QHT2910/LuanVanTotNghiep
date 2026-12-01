@@ -67,7 +67,8 @@
     "ui-v4-deadline": "ADB guest UI",
     "manual-v4-issue": "Quang direct UI on APK v4; FAIL response under SwiftShader.",
     "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test.",
-    "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict."
+    "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict.",
+    "one-avd-manual": "Quang direct Android UI after lobby setup, separately running Dart peer. Quang confirmed manual Hub return and responsive controls; Lead observed the Hub."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -499,6 +500,41 @@
       "path": "one-avd-carry/summary.json",
       "bytes": 633,
       "sha256": "e181d89691096bf3b3e6cede663473d4d00b11daf6a95c8829a047184cc18977"
+    },
+    {
+      "path": "one-avd-manual/manual-cleanup.json",
+      "bytes": 433,
+      "sha256": "0a293085b37d3084581d214cdfa5a439b39a03ca0a7b5ac0b45d6fafc9690472"
+    },
+    {
+      "path": "one-avd-manual/manual-peer-epoch.jsonl",
+      "bytes": 87863,
+      "sha256": "e41c2891f871b3edd5399291195dfcbb572350d7c02773259199aaae1e45101b"
+    },
+    {
+      "path": "one-avd-manual/manual-result.png",
+      "bytes": 219851,
+      "sha256": "0891d5966b171ae81ee56f067f023204a547c05051de30d0489ee6fd156c27f4"
+    },
+    {
+      "path": "one-avd-manual/manual-returned.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "one-avd-manual/manual-scene-epoch.jsonl",
+      "bytes": 3980841,
+      "sha256": "56ad24005a9e9aa3b8d38da0e457e99e2dae3a5ab4f4d40baa014afeb5900834"
+    },
+    {
+      "path": "one-avd-manual/manual-server-epoch.jsonl",
+      "bytes": 43896,
+      "sha256": "0e6754bed1bd2c22fefaa5670cddec23718d55d08840d06cc0bf9f93341ef47d"
+    },
+    {
+      "path": "one-avd-manual/manual-summary.json",
+      "bytes": 3295,
+      "sha256": "5ab6f27d4bd9ed5704bbbaf71969ae9c33ba04232b7db67120a70a087dc448a6"
     }
   ]
 }

@@ -73,3 +73,11 @@ Lượt thử dùng một Pixel_9a API 37 x86_64 với GPU máy chủ và peer D
 Lượt ADB trước khi thu gọn nút tiến tới màn kết quả 3–0 sau đủ 180 giây. Bản thu gọn được kiểm ảnh trong trận và đánh dấu riêng. Hai trận ADB trên hai AVD ở bản v4 trước đây giữ nguyên phạm vi PASS. Analyze các tệp thay đổi và 12 bài kiểm liên quan luật, phòng và HUD đạt. Trận đạt điểm và Block thành công qua thao tác tay vẫn cần ghi riêng.
 
 Để thử với một cửa sổ, khởi động `dart run tool/local_match_server.dart`, chuyển cổng 8093 đến máy chủ với `adb reverse tcp:8093 tcp:8093`, rồi mở Hub và tạo phòng. Chạy `dart run tool/hub_single_window_opponent.dart <mã phòng>` ở terminal riêng. Peer vào theo mã, tự sẵn sàng và tự ném ở lượt của nó. Người chơi chỉ thao tác trên cửa sổ Android.
+
+### Lượt Quang chơi với một cửa sổ
+
+Quang thao tác trực tiếp trên AVD 5554 sau khi Lead mở sảnh. Peer Dart điều khiển slot 1. Peer hết thời gian chờ trước lúc bắt đầu và được nối lại vào cùng phòng. Hai Ready được máy chủ chấp nhận trước khi đồng hồ chạy. Quang thắng 12–0 do đạt ngưỡng tại tick 5860, sau 118,677465 giây. Máy chủ, màn kết quả Android và peer cùng ghi kết quả.
+
+Máy chủ nhận 226 lệnh di chuyển của slot 0. Có 33 mẫu Jog giữ bóng với sai số tay–bóng 0 m và 17 lần rời bóng khớp origin trên Scene. 126 cặp frame Scene/peer khớp bóng và tỷ số, mỗi bên nhận đúng sáu hiệu ứng điểm. Quang Block thành công tại tick 2163, sau release T2151 của đối thủ. Sáu frame quan sát tới lúc đổi quyền T2226 giữ tỷ số 2–0 và không có hiệu ứng điểm. [Ảnh kết quả và log](../game/evidence-hub-match/one-avd-manual)
+
+Lượt này xác nhận thao tác tay đạt ngưỡng và Block trên một Android AVD với peer Dart. Quang xác nhận đã tự về Hub và điều khiển ổn. Lead đọc các nhãn Hub qua Android và chụp ảnh sau khi Quang trở về. APK nền đã được khôi phục và kiểm SHA-256 trực tiếp từ AVD, cùng với kích thước hiển thị và reverse. AVD và máy chủ thử đã tắt. Hai Scene Android vẫn thuộc phạm vi các lượt ADB trước đó.
