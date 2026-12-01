@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-12-01T10:46:09.582Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `3d577123e00e058d1f98eab6592bd8408dda8644`.
-- Local tracking origin/main: `3d577123e00e058d1f98eab6592bd8408dda8644` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 108 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-01T13:21:06.796Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `7a4769333afdc4faadca8ca7d4c06261d585ad17`.
+- Local tracking origin/main: `7a4769333afdc4faadca8ca7d4c06261d585ad17` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 92 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -739,3 +739,5 @@ attached-target1 cùng APK v3, đã qua Hub/Ready bằng ADB và ghi 3 điểm. 
 Sau reset đã qua analyze/build APK v4. Hai lượt ADB qua nút UI cùng APK 94a5116a…bc73 đạt target 12–9 sau 126,973292 giây và hòa 0–0 sau 180 giây. Cả hai phía trở về Hub. Checker Lead đối chiếu 95 và 92 cặp Scene, tay sai số tối đa 0 m. Target có 12 birth, FX 1–7 đúng một lần mỗi Scene, Block bị từ chối trên AVD và có fixture authority thành công. Lượt Quang thao tác trực tiếp trước đó dùng APK v3. Flutter cuối 108/108. Cleanup host đã xác nhận gỡ APK thử và restore display/reverse, tắt hai AVD, cổng 8093 đã đóng và APK build trở về baseline. Hồ sơ tại docs/HUB_MATCH_REVIEW.md và game/evidence-hub-match. Chờ QA độc lập, rồi dùng finish-session với exclude thesis và hồ sơ Stage3 cũ, báo Cindy. Không sửa luận văn.
 
 QA Orca OpenAI terminal PASS phạm vi hai trận v4 qua widget ADB trên hai AVD. QA xác nhận 61 hash, 95/92 cặp, 12 birth, tay–origin 0 m và FX; lưu ý mapping tệp v3 đã ghi tại manual-deadline/summary.json. Điều khiển trực tiếp chỉ đã ghi trên v3; Block thành công chỉ có fixture authority trong mốc Hub, HUD và Scene chưa đo đồng bộ từng khung, máy thật và Internet chưa thử. Chốt Git theo biên nhận finish-session và báo Cindy một lần. Giữ nguyên luận văn.
+
+Sau 7a47693, Quang thử tay v4 trên hai AVD SwiftShader và báo lag, menu lệch. Raw chứng minh server nhận 67 move, 2319 tick/180 giây, hòa 0–0 do deadline, không birth. FAIL điều khiển tay cấu hình này. Bản sửa căn đối xứng vùng an toàn của Hub/panel, analyze và build đạt (APK scratch hub-centered.apk, SHA 2e0ee3e0…1c09). Ảnh hai Hub sau sửa khớp và cân giữa. Probe ngắn ADB GPU máy chủ tiến khoảng 29–30 tick/giây, chưa đủ 60 và không có chấm tay. Giữ PASS hai trận ADB v4 trước đó. QA Orca bàn giao checklist và kiểm hai hash cài của lượt tay, không tham gia đo APK sửa. Hai lượt đã restore APK nền, tắt AVD và đóng cổng; evidence game/evidence-hub-match/manual-v4-issue và host-gpu-probe. Cindy đã nhận trạng thái FAIL trước phép sửa, gửi kết quả probe sau khi chốt Git.

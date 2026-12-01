@@ -44,12 +44,19 @@
       "path": "hub-v4.apk",
       "bytes": 114624303,
       "sha256": "94a5116a17f28ebcad42ab557d8db9f85c506646f9afd28d2fcbacadf226bc73"
+    },
+    {
+      "path": "hub-centered.apk",
+      "bytes": 114624303,
+      "sha256": "2e0ee3e0112726f2a4ac496f8d477cd7bd3e813694f3504be51f24e635981c09"
     }
   ],
   "input": {
     "manual-deadline": "Quang controlled the match on two AVD windows; ADB returned both to Hub after handoff.",
     "ui-v4-target": "ADB guest UI",
-    "ui-v4-deadline": "ADB guest UI"
+    "ui-v4-deadline": "ADB guest UI",
+    "manual-v4-issue": "Quang direct UI on APK v4; FAIL response under SwiftShader.",
+    "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -361,6 +368,76 @@
       "path": "ui-v4-target/ui-inputs.jsonl",
       "bytes": 3176,
       "sha256": "d570ea9d69fbb75bf9ba9a0cde28df896940ee2107d1244a4fac3b54a9fcf0f6"
+    },
+    {
+      "path": "manual-v4-issue/cleanup.json",
+      "bytes": 549,
+      "sha256": "2ebf5f0655231fc3714b84768cc99865bf100ee996b195e0814a4cfeb6c9fd5e"
+    },
+    {
+      "path": "manual-v4-issue/emulator-5554-handoff.png",
+      "bytes": 440449,
+      "sha256": "bfa660db82b0b1988466b38d0ece73f4b16ef0879067f802115c956ccde280d7"
+    },
+    {
+      "path": "manual-v4-issue/emulator-5554-scene.jsonl",
+      "bytes": 623665,
+      "sha256": "d36aea61b53a36749e3ca73f97e98c393a5f1f10f28a139111e4157fcd43113a"
+    },
+    {
+      "path": "manual-v4-issue/emulator-5556-handoff.png",
+      "bytes": 440449,
+      "sha256": "bfa660db82b0b1988466b38d0ece73f4b16ef0879067f802115c956ccde280d7"
+    },
+    {
+      "path": "manual-v4-issue/emulator-5556-scene.jsonl",
+      "bytes": 630852,
+      "sha256": "0a68540849681bb4ac3f3aee1e64c2eb365490ff02e7954f74a75799a6d40227"
+    },
+    {
+      "path": "manual-v4-issue/manual-issue.json",
+      "bytes": 240,
+      "sha256": "655cfbb04b068ad9ff6193e65bc03856c043f2d5a001a72806a349b63fb4f483"
+    },
+    {
+      "path": "manual-v4-issue/server.jsonl",
+      "bytes": 9349,
+      "sha256": "8de865573a63e7cd676cc373070e63a265fb63268b33b97611bec21e50c0ce4e"
+    },
+    {
+      "path": "host-gpu-probe/host-cleanup.json",
+      "bytes": 157,
+      "sha256": "48698257c46c76f5112b8f22ce8fe7fd22b4cb0b882a786780b9a3ac8c49e505"
+    },
+    {
+      "path": "host-gpu-probe/receipt.json",
+      "bytes": 1416,
+      "sha256": "f94212c6d71d57895e8680956728df0fa3fcbbe50a878a8d6616c636f630877e"
+    },
+    {
+      "path": "host-gpu-probe/scene-0-hub.png",
+      "bytes": 402109,
+      "sha256": "1ac89fa27657a1217c94a8b579ae64c0a8c91c0d3c93d23afed7e66a6c8f1353"
+    },
+    {
+      "path": "host-gpu-probe/scene-1-hub.png",
+      "bytes": 402109,
+      "sha256": "1ac89fa27657a1217c94a8b579ae64c0a8c91c0d3c93d23afed7e66a6c8f1353"
+    },
+    {
+      "path": "host-gpu-probe/server.txt",
+      "bytes": 1148,
+      "sha256": "3614d70207ea03529392e774132694cceaf74f9d9f82ca7ac4293b80c3b1baf2"
+    },
+    {
+      "path": "host-gpu-probe/short-simulation.json",
+      "bytes": 2155,
+      "sha256": "8b469d6aa275cc8bde02d2ea8247c58737c66b90bcf5d2621d71dada0df1cba8"
+    },
+    {
+      "path": "host-gpu-probe/ui-inputs.jsonl",
+      "bytes": 761,
+      "sha256": "e792cd636f5aa9c49093acebca65021dbfa85f08b3583483203c709a26862d52"
     }
   ]
 }

@@ -1,0 +1,107 @@
+{
+  "elapsedMs": 8501,
+  "initial": [
+    {
+      "event": "scene_applied",
+      "epoch": "5003304289ae22c409f9faa1d34e8fe3",
+      "tick": 105,
+      "revision": 0,
+      "birthId": null,
+      "ball": [
+        -1.3099085092544556,
+        0.8425418138504028,
+        3.0677406787872314
+      ],
+      "actualBall": [
+        -1.3099085092544556,
+        0.8425418138504028,
+        3.0677406787872314
+      ],
+      "shotKey": null,
+      "ready": true,
+      "scores": [
+        0,
+        0
+      ],
+      "effectIds": [],
+      "handErrorMetres": 0
+    },
+    {
+      "event": "scene_applied",
+      "epoch": "5003304289ae22c409f9faa1d34e8fe3",
+      "tick": 102,
+      "revision": 0,
+      "birthId": null,
+      "ball": [
+        -1.3130393028259277,
+        0.844610869884491,
+        3.0700318813323975
+      ],
+      "actualBall": [
+        -1.3130393028259277,
+        0.844610869884491,
+        3.0700318813323975
+      ],
+      "shotKey": null,
+      "ready": true,
+      "scores": [
+        0,
+        0
+      ],
+      "effectIds": [],
+      "handErrorMetres": 0
+    }
+  ],
+  "final": [
+    {
+      "event": "scene_applied",
+      "epoch": "5003304289ae22c409f9faa1d34e8fe3",
+      "tick": 351,
+      "revision": 0,
+      "birthId": null,
+      "ball": [
+        -1.3104264736175537,
+        0.8454393148422241,
+        3.0770316123962402
+      ],
+      "actualBall": [
+        -1.3104264736175537,
+        0.8454393148422241,
+        3.0770316123962402
+      ],
+      "shotKey": null,
+      "ready": true,
+      "scores": [
+        0,
+        0
+      ],
+      "effectIds": [],
+      "handErrorMetres": 0
+    },
+    {
+      "event": "scene_applied",
+      "epoch": "5003304289ae22c409f9faa1d34e8fe3",
+      "tick": 354,
+      "revision": 0,
+      "birthId": null,
+      "ball": [
+        -1.3133565187454224,
+        0.8480353355407715,
+        3.081690788269043
+      ],
+      "actualBall": [
+        -1.3133565187454224,
+        0.8480353355407715,
+        3.081690788269043
+      ],
+      "shotKey": null,
+      "ready": true,
+      "scores": [
+        0,
+        0
+      ],
+      "effectIds": [],
+      "handErrorMetres": 0
+    }
+  ]
+}

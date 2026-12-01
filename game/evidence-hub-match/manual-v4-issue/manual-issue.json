@@ -1,0 +1,13 @@
+{
+  "epoch": "f997ad8697a913f694611dcce0c2082e",
+  "scores": [
+    0,
+    0
+  ],
+  "reason": "deadline",
+  "elapsedUs": 180000000,
+  "simulationTick": 2319,
+  "ticksPerWallSecond": 12.883333333333333,
+  "births": 0,
+  "acceptedMoves": 67
+}
