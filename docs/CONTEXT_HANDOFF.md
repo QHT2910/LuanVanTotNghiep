@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-12-01T16:30:41.543Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `1254438a5b9585f8657de08ce7dd343d7bba679e`.
-- Local tracking origin/main: `1254438a5b9585f8657de08ce7dd343d7bba679e` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 90 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-01T16:31:40.055Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `5a0f05d8e0fa631a2928adfd5653d196b0981f2f`.
+- Local tracking origin/main: `5a0f05d8e0fa631a2928adfd5653d196b0981f2f` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 88 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -745,3 +745,5 @@ Sau 7a47693, Quang thử tay v4 trên hai AVD SwiftShader và báo lag, menu l�
 Sau 08e94b1, đã bổ sung nền full viewport và safe area cho Hub Figma, rổ chung giờ ở đúng tâm scoring server, HUD dồn mép, carry từ Jog + pose tay clip ném, peer Dart một cửa sổ. QA Orca đã xem ảnh cũ thiếu rổ và giao oracle. Phiên một AVD dùng host GPU, APK compact SHA 606555f4…3fee, server carry mới ở 8093. PASS ADB qua widget cho Hub, rổ, joystick, ném 3 điểm, 22 cặp Scene/peer khớp và bảy frame Jog carry tay–bóng 0 m; analyze/build và 12 test tập trung đạt. Raw/ảnh/clip ở game/evidence-hub-match/one-avd-carry. Lượt tay đang chờ Quang bấm Ready tại sảnh mới epoch 4179a703446db6e7870dce3d0d74dc5c, AVD 5554, peer Ready. Hai thông báo đã gửi Cindy. Trạng thái vận hành và PID trong .scratch/hub-match/one-avd, baseline APK đã pull, laptop chỉ một AVD đang chạy; ô runtime cần giữ trong lúc người dùng thử, sau đó restore theo SHA, đóng reverse/cổng/AVD. Chưa có verdict tay, chưa sửa luận văn.
 
 Lượt tay epoch 4179a703…dc5c đã kết thúc target 12–0 sau 118,677465 giây; Block tay T2163 accepted và không ghi điểm, quyền về Quang T2226. 126 frame chung khớp, 17 birth tay–origin 0 m, 33 frame carry tay–bóng 0 m, FX 1–6 mỗi phía. Quang xác nhận tự bấm về Hub và điều khiển ổn; Lead chụp màn kết quả và màn Hub sau xác nhận. APK nền 7da23a38…53b đã restore và pull kiểm SHA, reverse/display khôi phục và server/AVD thử đã tắt. Hồ sơ game/evidence-hub-match/one-avd-manual, QA Orca đã được giao đọc độc lập. Luận văn giữ nguyên.
+
+QA Orca terminal PASS đạt ngưỡng và Block trên một AVD + peer Dart. Bóng snapshot khớp tuyệt đối trên các cặp, bóng đọc lại từ Scene khớp trong ngưỡng 0,0001 m ở frame thường do Float32; tại birth sai số 0 m. Commit evidence 5a0f05d đã push.
