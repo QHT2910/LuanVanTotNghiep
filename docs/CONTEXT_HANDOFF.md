@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-12-01T13:21:06.796Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `7a4769333afdc4faadca8ca7d4c06261d585ad17`.
-- Local tracking origin/main: `7a4769333afdc4faadca8ca7d4c06261d585ad17` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 92 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-01T16:12:07.791Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `08e94b17999f3d96121d1e25d890debe0f571639`.
+- Local tracking origin/main: `08e94b17999f3d96121d1e25d890debe0f571639` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 100 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -741,3 +741,5 @@ Sau reset đã qua analyze/build APK v4. Hai lượt ADB qua nút UI cùng APK 9
 QA Orca OpenAI terminal PASS phạm vi hai trận v4 qua widget ADB trên hai AVD. QA xác nhận 61 hash, 95/92 cặp, 12 birth, tay–origin 0 m và FX; lưu ý mapping tệp v3 đã ghi tại manual-deadline/summary.json. Điều khiển trực tiếp chỉ đã ghi trên v3; Block thành công chỉ có fixture authority trong mốc Hub, HUD và Scene chưa đo đồng bộ từng khung, máy thật và Internet chưa thử. Chốt Git theo biên nhận finish-session và báo Cindy một lần. Giữ nguyên luận văn.
 
 Sau 7a47693, Quang thử tay v4 trên hai AVD SwiftShader và báo lag, menu lệch. Raw chứng minh server nhận 67 move, 2319 tick/180 giây, hòa 0–0 do deadline, không birth. FAIL điều khiển tay cấu hình này. Bản sửa căn đối xứng vùng an toàn của Hub/panel, analyze và build đạt (APK scratch hub-centered.apk, SHA 2e0ee3e0…1c09). Ảnh hai Hub sau sửa khớp và cân giữa. Probe ngắn ADB GPU máy chủ tiến khoảng 29–30 tick/giây, chưa đủ 60 và không có chấm tay. Giữ PASS hai trận ADB v4 trước đó. QA Orca bàn giao checklist và kiểm hai hash cài của lượt tay, không tham gia đo APK sửa. Hai lượt đã restore APK nền, tắt AVD và đóng cổng; evidence game/evidence-hub-match/manual-v4-issue và host-gpu-probe. Cindy đã nhận trạng thái FAIL trước phép sửa, gửi kết quả probe sau khi chốt Git.
+
+Sau 08e94b1, đã bổ sung nền full viewport và safe area cho Hub Figma, rổ chung giờ ở đúng tâm scoring server, HUD dồn mép, carry từ Jog + pose tay clip ném, peer Dart một cửa sổ. QA Orca đã xem ảnh cũ thiếu rổ và giao oracle. Phiên một AVD dùng host GPU, APK compact SHA 606555f4…3fee, server carry mới ở 8093. PASS ADB qua widget cho Hub, rổ, joystick, ném 3 điểm, 22 cặp Scene/peer khớp và bảy frame Jog carry tay–bóng 0 m; analyze/build và 12 test tập trung đạt. Raw/ảnh/clip ở game/evidence-hub-match/one-avd-carry. Lượt tay đang chờ Quang bấm Ready tại sảnh mới epoch 4179a703446db6e7870dce3d0d74dc5c, AVD 5554, peer Ready. Hai thông báo đã gửi Cindy. Trạng thái vận hành và PID trong .scratch/hub-match/one-avd, baseline APK đã pull, laptop chỉ một AVD đang chạy; ô runtime cần giữ trong lúc người dùng thử, sau đó restore theo SHA, đóng reverse/cổng/AVD. Chưa có verdict tay, chưa sửa luận văn.

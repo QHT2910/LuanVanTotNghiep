@@ -68,6 +68,7 @@ class PoseAuthority {
     required double dx,
     required double dz,
     bool reset = false,
+    bool carry = false,
   }) {
     final pose = actorPose(
       accepted: dt,
@@ -120,11 +121,15 @@ class PoseAuthority {
         ? 0
         : actorClipTime(time, dt, duration(selected));
     if (override != null) time = overrideTime;
+    final holding =
+        g.phase == PracticePhase.ready || g.phase == PracticePhase.charging;
+    final carrying = carry && holding && !action.active;
     final input = <String, dynamic>{
       'tick': tick,
       'base': selected,
       'baseTime': time,
       'shooting': action.active,
+      'carrying': carrying,
       'generation': generation,
       'shotTime': action.active ? action.sample(g.charge) : 0.0,
       'accepted': dt,
@@ -149,14 +154,14 @@ class PoseAuthority {
       'yaw': input['yaw'],
       'body': selected,
       'bodyTime': time,
-      'arm': action.active ? shot : selected,
+      'arm': action.active || carrying ? shot : selected,
       'armTime': input['shotTime'],
       'alpha': cpu.alpha,
       'frozen': cpu.frozen != null,
       'local': [for (final t in local) t.json()],
       'hand': hand.storage.toList(),
     });
-    if (g.phase == PracticePhase.ready || g.phase == PracticePhase.charging) {
+    if (holding) {
       if (!g.acceptHeldWorld(V3(hand.x, hand.y, hand.z)))
         throw StateError('Authoritative hand invalid');
     }

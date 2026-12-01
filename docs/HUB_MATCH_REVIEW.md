@@ -61,3 +61,15 @@ Quang vào phòng và trực tiếp thử di chuyển trên hai AVD dùng SwiftS
 Ảnh Hub ở 1212×540 cho thấy phần khuyết màn hình để lề trống bên trái nhưng khung chạm bên phải. Sửa Hub và panel dùng lề an toàn đối xứng, giữ tỷ lệ 724:280 từ Figma. Ảnh APK sửa xác nhận khung cân giữa ở cấu hình này. Analyze phần sửa và build APK debug đạt, SHA-256 `2e0ee3e0112726f2a4ac496f8d477cd7bd3e813694f3504be51f24e635981c09`.
 
 Lượt thử kỹ thuật ngắn bằng ADB trên hai AVD GPU máy chủ chỉ tạo phòng, Ready và lấy mẫu trong trận; kết thúc phép đo bằng đóng client. Trong 8501 ms, hai Scene tiến lần lượt 246 và 252 tick, khoảng 28,9 và 29,6 tick/giây. Số này đo tiến triển frame theo tick, chưa đo FPS hay độ trễ thao tác. Tăng tốc GPU cải thiện nhịp so với lượt SwiftShader nhưng chưa đạt 60 tick/giây. Chưa bàn giao lại cho Quang để chấm thao tác tay. Cả hai lượt đã lưu log, khôi phục APK nền trên từng AVD theo SHA, tắt hai AVD và đóng cổng 8093.
+
+## Hub toàn màn hình, rổ và thử một cửa sổ Android
+
+Hub và các panel lấp đầy viewport bằng nền chuyển sắc. Ảnh nguyên bản v010 và vùng bấm cùng nằm trong khung có tỷ lệ 724:280, với lề an toàn đối xứng. Trong trận, Scene phủ viewport và các nút điều khiển đặt về hai mép để vùng nhân vật và rổ ở giữa nhìn rõ. Sân tập và sân mạng dùng chung hình học bảng, trụ và vành. Tâm vành lấy từ `PracticeConfig` tại (0; 3,05; −3), dùng bán kính trong 0,45 m của vùng tính điểm.
+
+Trong trận cục bộ, chủ bóng dùng pose tay lấy từ khung đầu của clip ném khi giữ bóng, thân giữ clip Idle, Jog hoặc nhảy tương ứng. Bóng theo điểm lòng bàn tay do máy chủ tính từ pose đã chốt. Khi thả ném, máy chủ giữ nguyên quy tắc lấy origin cùng tick rồi mô phỏng quỹ đạo. Đây là hoạt ảnh mang bóng, chưa có động tác đập bóng.
+
+Lượt thử dùng một Pixel_9a API 37 x86_64 với GPU máy chủ và peer Dart riêng trên loopback. APK `606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee`, `LOCAL_MATCH_PROOF=false`. Một cú ném qua nút UI được máy chủ chấp nhận tại tick 1494, Scene và peer ghi [3,0]. Vị trí bóng khi rời tay trùng origin máy chủ, sai số tay 0 m. Bảy frame Jog với pose giữ bóng có sai số tay–bóng 0 m và 22 cặp Scene/peer cùng tick/revision khớp bóng và tỷ số. Clip dùng ADB điều khiển Android và peer tự động; chưa dùng để nghiệm thu thao tác tay. [Ảnh, clip và log](../game/evidence-hub-match/one-avd-carry)
+
+Lượt ADB trước khi thu gọn nút tiến tới màn kết quả 3–0 sau đủ 180 giây. Bản thu gọn được kiểm ảnh trong trận và đánh dấu riêng. Hai trận ADB trên hai AVD ở bản v4 trước đây giữ nguyên phạm vi PASS. Analyze các tệp thay đổi và 12 bài kiểm liên quan luật, phòng và HUD đạt. Trận đạt điểm và Block thành công qua thao tác tay vẫn cần ghi riêng.
+
+Để thử với một cửa sổ, khởi động `dart run tool/local_match_server.dart`, chuyển cổng 8093 đến máy chủ với `adb reverse tcp:8093 tcp:8093`, rồi mở Hub và tạo phòng. Chạy `dart run tool/hub_single_window_opponent.dart <mã phòng>` ở terminal riêng. Peer vào theo mã, tự sẵn sàng và tự ném ở lượt của nó. Người chơi chỉ thao tác trên cửa sổ Android.

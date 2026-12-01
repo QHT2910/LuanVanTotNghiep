@@ -203,7 +203,11 @@ class HandCpu {
         mode = null;
         age = .12;
       }
-      final next = f['shooting'] == true ? 'shot:${f['generation']}' : 'base';
+      final shooting = f['shooting'] == true;
+      final carrying = f['carrying'] == true;
+      final next = shooting
+          ? 'shot:${f['generation']}'
+          : (carrying ? 'carry' : 'base');
       if (next != mode && !reset && submitted != null) {
         from = {
           for (final id in joints.where(
@@ -225,8 +229,10 @@ class HandCpu {
       );
       final arms = proxy(
         'Arms_',
-        f['shooting'] == true ? shot : f['base'] as String,
-        (f[f['shooting'] == true ? 'shotTime' : 'baseTime'] as num).toDouble(),
+        shooting || carrying ? shot : f['base'] as String,
+        carrying
+            ? 0
+            : (f[shooting ? 'shotTime' : 'baseTime'] as num).toDouble(),
       );
       for (final id in joints.where((id) => four.contains(nodes[id]['name']))) {
         out[id].q = alpha < 1 && from.containsKey(id)

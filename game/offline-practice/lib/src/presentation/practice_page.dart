@@ -16,6 +16,7 @@ import 'package:offline_practice/src/input/dash_button.dart';
 import 'practice_navigation.dart';
 import 'practice_hud.dart';
 import 'human_actor.dart';
+import 'court_hoop.dart';
 import 'held_ball_latch.dart';
 import 'charge_pose_gate.dart';
 
@@ -109,7 +110,6 @@ class _PracticePageState extends State<PracticePage>
       final white = material(0.95, 0.95, 0.95);
       final orange = material(1, 0.35, 0.03);
       final blue = material(0.08, 0.35, 0.95);
-      final dark = material(0.15, 0.15, 0.18);
 
       root.add(
         box(
@@ -160,34 +160,7 @@ class _PracticePageState extends State<PracticePage>
         }
       }
 
-      root.add(
-        box(
-          vm.Vector3(0.12, 3.4, 0.12),
-          vm.Vector3(c.hoopX, 1.7, c.hoopZ - 0.8),
-          dark,
-        ),
-      );
-      root.add(
-        box(
-          vm.Vector3(1.8, 1, 0.1),
-          vm.Vector3(c.hoopX, c.rimY + 0.35, c.hoopZ - 0.6),
-          white,
-        ),
-      );
-      root.add(
-        fs.Node(
-          name: 'rim',
-          mesh: fs.Mesh(
-            fs.TorusGeometry(
-              radius: c.rimInnerRadius + c.rimTubeRadius,
-              tubeRadius: c.rimTubeRadius,
-              radialSegments: 32,
-              tubularSegments: 8,
-            ),
-            orange,
-          ),
-        )..position = vm.Vector3(c.hoopX, c.rimY, c.hoopZ),
-      );
+      addCourtHoop(root, c, material);
 
       // Ground projection stays on the court while the player jumps.
       feetNode = fs.Node(
@@ -313,7 +286,9 @@ class _PracticePageState extends State<PracticePage>
             actor.layer.evaluatedShooting,
       );
     }
-    if (game.shot != null && game.shot!.elapsed > 0 && loggedFlightShot != game.shot!.id) {
+    if (game.shot != null &&
+        game.shot!.elapsed > 0 &&
+        loggedFlightShot != game.shot!.id) {
       loggedFlightShot = game.shot!.id;
       traceBoundary('first_flight', loggedFlightShot);
       debugPrint(

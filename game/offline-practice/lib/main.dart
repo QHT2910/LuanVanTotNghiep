@@ -19,7 +19,7 @@ Future<void> main() async {
     const bool.fromEnvironment('NETWORK_STAGE2')
         ? const MaterialApp(home: NetworkStage2Page())
         : const bool.fromEnvironment('LOCAL_MATCH')
-        ? const MaterialApp(home: FigmaHub())
+        ? const MaterialApp(debugShowCheckedModeBanner: false, home: FigmaHub())
         : OfflineApp(practiceBuilder: (_) => const PracticePage()),
   );
 }

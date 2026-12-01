@@ -1,0 +1,29 @@
+{
+  "epoch": "cc6e39a92a535829819d1bb6193d673d",
+  "apk": "606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee",
+  "matchMode": "One Android AVD through ADB UI; separate Dart test peer",
+  "carryCount": 7,
+  "carryHandMax": 0,
+  "sharedFrames": 22,
+  "sharedMismatches": 0,
+  "shotTick": 1494,
+  "chargeTicks": 48,
+  "origin": [
+    -0.5679939985275269,
+    1.54262375831604,
+    2.855224132537842
+  ],
+  "sceneOrigin": [
+    -0.5679939985275269,
+    1.54262375831604,
+    2.855224132537842
+  ],
+  "releaseHandError": 0,
+  "scores": [
+    3,
+    0
+  ],
+  "effects": [
+    1
+  ]
+}

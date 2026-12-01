@@ -49,6 +49,16 @@
       "path": "hub-centered.apk",
       "bytes": 114624303,
       "sha256": "2e0ee3e0112726f2a4ac496f8d477cd7bd3e813694f3504be51f24e635981c09"
+    },
+    {
+      "path": "hub-carry.apk",
+      "bytes": 114624303,
+      "sha256": "e9907c985f68377676db1f81aae41a936c403d6688d301f6e4eb8f716b46ed88"
+    },
+    {
+      "path": "hub-carry-compact.apk",
+      "bytes": 114624303,
+      "sha256": "606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee"
     }
   ],
   "input": {
@@ -56,7 +66,8 @@
     "ui-v4-target": "ADB guest UI",
     "ui-v4-deadline": "ADB guest UI",
     "manual-v4-issue": "Quang direct UI on APK v4; FAIL response under SwiftShader.",
-    "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test."
+    "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test.",
+    "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -438,6 +449,56 @@
       "path": "host-gpu-probe/ui-inputs.jsonl",
       "bytes": 761,
       "sha256": "e792cd636f5aa9c49093acebca65021dbfa85f08b3583483203c709a26862d52"
+    },
+    {
+      "path": "one-avd-carry/carry-compact.mp4",
+      "bytes": 650436,
+      "sha256": "f8c17fe591ab85912fba91a72a0564a7ac7faf63b0fe768fbb6bbeac5d331a28"
+    },
+    {
+      "path": "one-avd-carry/compact-install.json",
+      "bytes": 145,
+      "sha256": "9e0c4e7d77c0239463dd2ff2b374211436eb3e47c8519273ec2fd8852b6868fb"
+    },
+    {
+      "path": "one-avd-carry/compact-peer-confirmed.jsonl",
+      "bytes": 58300,
+      "sha256": "918145ab28dcf7cb7b72daeb7fcee9a7d9773af7340968f869aa45a41d0c2671"
+    },
+    {
+      "path": "one-avd-carry/compact-scene.jsonl",
+      "bytes": 281871,
+      "sha256": "aba195721c2280351fb941e77931d90254b7c3440fd8d0f6d43d1eea65661ac9"
+    },
+    {
+      "path": "one-avd-carry/compact-summary.json",
+      "bytes": 593,
+      "sha256": "7bd17d3bf52bf096c91409fad203e20bacf7958b3c5f6d2abeabeaceb7ad2cd1"
+    },
+    {
+      "path": "one-avd-carry/court-compact.png",
+      "bytes": 47657,
+      "sha256": "df750fca6d4d2ab016913968ddf22b84bd8477570171be4aaba627dd0e2e9990"
+    },
+    {
+      "path": "one-avd-carry/hub-compact.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "one-avd-carry/result.png",
+      "bytes": 227761,
+      "sha256": "3b5344a90feba8493be0ccd8a3e2a44e013f7ebf7f340809439ffbde3bbd5dd8"
+    },
+    {
+      "path": "one-avd-carry/server.jsonl",
+      "bytes": 8148,
+      "sha256": "cdbae4f84fcb96c8df1f98226a7243b453d0987f1f218f12758f27117e2eec8c"
+    },
+    {
+      "path": "one-avd-carry/summary.json",
+      "bytes": 633,
+      "sha256": "e181d89691096bf3b3e6cede663473d4d00b11daf6a95c8829a047184cc18977"
     }
   ]
 }

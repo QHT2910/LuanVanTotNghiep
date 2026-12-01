@@ -18,12 +18,22 @@ class _FigmaFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
-    return SafeArea(
-      minimum: EdgeInsets.symmetric(
-        horizontal: math.max(padding.left, padding.right),
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xff83c6e9), Color(0xffc1e5ed), Color(0xffdf9476)],
+          stops: [0, .6, .6],
+        ),
       ),
-      child: Center(
-        child: AspectRatio(aspectRatio: 724 / 280, child: child),
+      child: SafeArea(
+        minimum: EdgeInsets.symmetric(
+          horizontal: math.max(padding.left, padding.right),
+        ),
+        child: Center(
+          child: AspectRatio(aspectRatio: 724 / 280, child: child),
+        ),
       ),
     );
   }

@@ -6,13 +6,18 @@ import 'pose_authority.dart';
 
 /// v2 receive-tick authority; alternating-owner diagnostic remains separate from final 1v1 rules.
 class Stage3Room extends Stage1Room {
-  Stage3Room(super.epoch, Uint8List asset, {super.canRecordScore})
-    : poses = [PoseAuthority(asset), PoseAuthority(asset)] {
+  Stage3Room(
+    super.epoch,
+    Uint8List asset, {
+    super.canRecordScore,
+    this.carryPose = false,
+  }) : poses = [PoseAuthority(asset), PoseAuthority(asset)] {
     for (var i = 0; i < 2; i++) {
       poses[i].advance(games[i], tick: 0, dt: 0, dx: 0, dz: 0, reset: true);
     }
   }
   final List<PoseAuthority> poses;
+  final bool carryPose;
   final List<Map<String, Object?>> _births = [];
   int revision = 0, birthId = 0;
   List<Map<String, Object?>> takeBirths() {
@@ -93,6 +98,7 @@ class Stage3Room extends Stage1Room {
         dx: g.player.x - before[i].x,
         dz: g.player.z - before[i].z,
         reset: g.round != rounds[i],
+        carry: carryPose && i == owner,
       );
     }
   }

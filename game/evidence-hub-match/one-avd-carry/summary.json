@@ -1,0 +1,34 @@
+{
+  "source": "ADB guest UI and Dart peer",
+  "apk": "e9907c985f68377676db1f81aae41a936c403d6688d301f6e4eb8f716b46ed88",
+  "birth": {
+    "tick": 1263,
+    "revision": 1,
+    "origin": [
+      -0.7957889437675476,
+      1.4697366952896118,
+      2.8263418674468994
+    ],
+    "sceneBall": [
+      -0.7957889437675476,
+      1.4697366952896118,
+      2.8263418674468994
+    ],
+    "handErrorMetres": 0
+  },
+  "carryFrames": 6,
+  "carryHandToBallMax": 0,
+  "commonFrames": 63,
+  "mismatches": 0,
+  "scoreAfterProof": [
+    3,
+    0
+  ],
+  "effects": [
+    1
+  ],
+  "connectedWindowMs": 71588,
+  "statusEvents": [
+    "connected"
+  ]
+}

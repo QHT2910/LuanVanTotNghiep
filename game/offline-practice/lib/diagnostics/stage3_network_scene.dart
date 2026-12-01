@@ -8,8 +8,10 @@ import 'package:flutter_scene/scene.dart' as fs;
 import 'package:vector_math/vector_math.dart' as v;
 
 import '../src/presentation/human_actor.dart';
+import '../src/presentation/court_hoop.dart';
 import '../src/presentation/figma_hub.dart';
 import '../src/network/stage3/client_v2.dart';
+import '../src/simulation/config.dart';
 import 'hand_cpu.dart' show HandCpu;
 import 'local_match_proof.dart';
 import 'stage3_two_scene_proof.dart';
@@ -57,7 +59,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   bool proofJumped = false, proofReleased = false;
   final camera = fs.PerspectiveCamera(
     position: v.Vector3(0, 7, 11),
-    target: v.Vector3(0, 1, 0),
+    target: v.Vector3(0, 1.55, -.45),
     fovNear: .1,
     fovFar: 80,
   );
@@ -108,6 +110,9 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       for (final a in actors) {
         s.add(a.node);
       }
+      final hoop = fs.Node(name: 'court_hoop');
+      addCourtHoop(hoop, const PracticeConfig(), color);
+      s.add(hoop);
       s.add(
         fs.Node(
           mesh: fs.Mesh(
@@ -305,6 +310,8 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         if (e > maxHandError) maxHandError = e;
       }
       fx += commit.effects.length;
+      final ownerPose = poses[f.core.owner]! as Map<String, Object?>;
+      final held = f.core.phase == 'ready' || f.core.phase == 'charging';
       log({
         'event': 'scene_applied',
         'epoch': client!.epoch,
@@ -318,6 +325,13 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         'scores': f.core.scores,
         'effectIds': [for (final e in commit.effects) e.id],
         'handErrorMetres': maxHandError,
+        if (held)
+          'heldBallHandErrorMetres': actors[f.core.owner]
+              .handWorld()
+              .distanceTo(ball!.position),
+        if (held) 'ownerBody': ownerPose['body'],
+        if (held) 'ownerArms': ownerPose['arm'],
+        if (held) 'owner': f.core.owner,
         if (commit.birthId != null)
           'sceneHands': [
             for (final actor in actors) actor.handWorld().storage.toList(),
@@ -811,8 +825,19 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
             spacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              hubButton('NHẢY', canPlay ? () => client?.send('jump') : null),
-              hubButton('DASH', canPlay ? () => client?.send('dash') : null),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  hubButton(
+                    'NHẢY',
+                    canPlay ? () => client?.send('jump') : null,
+                  ),
+                  hubButton(
+                    'DASH',
+                    canPlay ? () => client?.send('dash') : null,
+                  ),
+                ],
+              ),
               if (ownsBall)
                 Column(
                   mainAxisSize: MainAxisSize.min,
@@ -852,6 +877,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                         backgroundColor: figmaOrange,
                       ),
                     ),
+                    hubButton('HỦY NÉM', canPlay ? cancelShot : null),
                   ],
                 )
               else
@@ -860,7 +886,6 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                   canPlay ? () => client?.send('block') : null,
                   primary: true,
                 ),
-              hubButton('HỦY NÉM', canPlay && ownsBall ? cancelShot : null),
             ],
           ),
         ],
