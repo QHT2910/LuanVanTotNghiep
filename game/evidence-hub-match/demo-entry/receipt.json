@@ -1,0 +1,16 @@
+{
+  "serial": "emulator-5554",
+  "apkSha256": "61a4766bba9865b0291ff00d29bd09be1bbc3836eabe2ffcb3a4dc2e49cddf7c",
+  "pid": "2807",
+  "createBackCenter": [
+    721,
+    389
+  ],
+  "joinBackCenter": [
+    722,
+    381
+  ],
+  "restoredHash": "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+  "display": "Physical size: 1080x2424",
+  "reverse": "unchanged"
+}

@@ -64,6 +64,11 @@
       "path": "demo.apk",
       "bytes": 114624303,
       "sha256": "55de8c28cf7d1aa329141b741756fe4cf41e440855771345abb8996c7b108221"
+    },
+    {
+      "path": "demo-entry/demo.apk",
+      "bytes": 114624303,
+      "sha256": "61a4766bba9865b0291ff00d29bd09be1bbc3836eabe2ffcb3a4dc2e49cddf7c"
     }
   ],
   "input": {
@@ -74,7 +79,8 @@
     "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test.",
     "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict.",
     "one-avd-manual": "Quang direct Android UI after lobby setup, separately running Dart peer. Quang confirmed manual Hub return and responsive controls; Lead observed the Hub.",
-    "demo-polish": "One Android AVD through ADB UI and automated Dart peer; peer deliberately disconnected after UI basket."
+    "demo-polish": "One Android AVD through ADB UI and automated Dart peer; peer deliberately disconnected after UI basket.",
+    "demo-entry": "ADB guest UI: create and join forms, Back and verified Hub in both."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -601,6 +607,31 @@
       "path": "demo-polish/summary.json",
       "bytes": 873,
       "sha256": "05b455b7e2ad0c98c21c6868cddc441d2de96a4a363cb6d17a1c1e86aceb70df"
+    },
+    {
+      "path": "demo-entry/create.png",
+      "bytes": 226361,
+      "sha256": "4b7c65fc4e43fd89027cde1cda06582fe0f01d650fee16d67516e517caae6985"
+    },
+    {
+      "path": "demo-entry/join.png",
+      "bytes": 218389,
+      "sha256": "4211e0682f21a18190196fab080ca958ca0489656493d041951cddafd9d213a1"
+    },
+    {
+      "path": "demo-entry/receipt.json",
+      "bytes": 375,
+      "sha256": "bdd4b414cacd04aea24d8aefeee8720f9b41312ca78f54d4099333eae6b095fe"
+    },
+    {
+      "path": "demo-entry/returned-create.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "demo-entry/returned-join.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
     }
   ]
 }

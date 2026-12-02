@@ -697,18 +697,26 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
           ),
         if (roomError != null)
           Text(roomError!, style: const TextStyle(color: Color(0xffffaa91))),
-        hubButton(
-          hubConnecting
-              ? 'ĐANG KẾT NỐI'
-              : hubCreating
-              ? 'TẠO PHÒNG'
-              : 'VÀO PHÒNG',
-          scene == null || hubConnecting
-              ? null
-              : () => connect(create: hubCreating),
-          primary: true,
+        const SizedBox(height: 4),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            hubButton(
+              hubConnecting
+                  ? 'ĐANG KẾT NỐI'
+                  : hubCreating
+                  ? 'TẠO PHÒNG'
+                  : 'VÀO PHÒNG',
+              scene == null || hubConnecting
+                  ? null
+                  : () => connect(create: hubCreating),
+              primary: true,
+            ),
+            hubButton('QUAY LẠI', () => leaveHubRoom(context)),
+          ],
         ),
-        hubButton('QUAY LẠI', () => leaveHubRoom(context)),
       ],
     );
   }

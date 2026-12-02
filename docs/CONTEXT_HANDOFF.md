@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-12-02T00:25:41.029Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `175ce1856744eba216e2ba2e2d42f5c57bfc9fc4`.
-- Local tracking origin/main: `175ce1856744eba216e2ba2e2d42f5c57bfc9fc4` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 95 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-02T00:33:08.022Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `cf13547081e793378d0ab0b79ae88b3b453ac492`.
+- Local tracking origin/main: `cf13547081e793378d0ab0b79ae88b3b453ac492` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 91 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -749,3 +749,5 @@ Lượt tay epoch 4179a703…dc5c đã kết thúc target 12–0 sau 118,677465 
 QA Orca terminal PASS đạt ngưỡng và Block trên một AVD + peer Dart. Bóng snapshot khớp tuyệt đối trên các cặp, bóng đọc lại từ Scene khớp trong ngưỡng 0,0001 m ở frame thường do Float32; tại birth sai số 0 m. Commit evidence 5a0f05d đã push.
 
 Sau 175ce18, demo APK 55de8c28…8221 lưu .scratch/hub-match/demo-polish/demo.apk, giữ bản rollback 606555f4…3fee. Developer Orca bàn giao phương án blend chỉ đọc do quyền root cũ; Lead áp 0,10s cho local 1v1, giữ điều khiển tay carry/shot độc lập và origin tick nhận. HUD vạch 60%/kết nối, hai dấu chân phân biệt người, bóng đổi màu dễ nhìn, GLB giữ nguyên. Analyze và 21 test đạt. ADB một AVD + peer toàn luồng Hub→phòng→trận→kết quả→Hub, 3 điểm qua nút Ném, đóng peer có chủ đích, kết quả 3–0. 14 cặp khớp, 6 mẫu carry và birth T627 sai số 0 m. AVD phải chạy host GPU không cửa sổ do hai lần Qt khởi động lỗi; restore APK nền đã kiểm SHA, cổng/AVD tắt. Evidence game/evidence-hub-match/demo-polish. Chưa thử tay APK mới; thao tác tay 12–0/Block thuộc 175ce18; giữ luận văn.
+
+QA Orca terminal PASS toàn tuyến cf13547, 12/12 hash, actualBall cặp thường trong 0,0001 m; ghi chú ảnh form cắt Quay lại. Research Orca rà Figma v010 và đề xuất chỉnh bounds; Lead sửa riêng hàng nút form, APK giao .scratch/hub-match/demo-entry/demo.apk SHA 61a4766b…df7c. Analyze/build và ADB hai form Tạo/Vào phòng → Quay lại → Hub đạt, ảnh 1212×540 không cắt nút. Không chạy lại trận trên APK chỉ sửa form. APK nền restore theo SHA, AVD tắt. Hồ sơ game/evidence-hub-match/demo-entry. Giữ rollback 175ce18.
