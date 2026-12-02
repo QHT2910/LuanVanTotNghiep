@@ -59,6 +59,11 @@
       "path": "hub-carry-compact.apk",
       "bytes": 114624303,
       "sha256": "606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee"
+    },
+    {
+      "path": "demo.apk",
+      "bytes": 114624303,
+      "sha256": "55de8c28cf7d1aa329141b741756fe4cf41e440855771345abb8996c7b108221"
     }
   ],
   "input": {
@@ -68,7 +73,8 @@
     "manual-v4-issue": "Quang direct UI on APK v4; FAIL response under SwiftShader.",
     "host-gpu-probe": "ADB short Hub/Ready probe using host GPU and centered APK. No final match or manual test.",
     "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict.",
-    "one-avd-manual": "Quang direct Android UI after lobby setup, separately running Dart peer. Quang confirmed manual Hub return and responsive controls; Lead observed the Hub."
+    "one-avd-manual": "Quang direct Android UI after lobby setup, separately running Dart peer. Quang confirmed manual Hub return and responsive controls; Lead observed the Hub.",
+    "demo-polish": "One Android AVD through ADB UI and automated Dart peer; peer deliberately disconnected after UI basket."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -535,6 +541,66 @@
       "path": "one-avd-manual/manual-summary.json",
       "bytes": 3295,
       "sha256": "5ab6f27d4bd9ed5704bbbaf71969ae9c33ba04232b7db67120a70a087dc448a6"
+    },
+    {
+      "path": "demo-polish/carry.mp4",
+      "bytes": 956234,
+      "sha256": "349e3d9914eebd079793fd6c3c97f7017294cdf144a871bd85ecfffb399bc838"
+    },
+    {
+      "path": "demo-polish/court.png",
+      "bytes": 48784,
+      "sha256": "4388002b039277ece89358664e0e5520151780dc28940f7198064515091b0e5e"
+    },
+    {
+      "path": "demo-polish/entry.png",
+      "bytes": 223768,
+      "sha256": "e7e40d712d2736b4dd456d6999c29a4c8c34a7486ca9131924940a6b7e12100c"
+    },
+    {
+      "path": "demo-polish/hub.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "demo-polish/lobby.png",
+      "bytes": 238688,
+      "sha256": "35e900d16c68981034454e1f4fe85756d522edfdaa23f7df0581e649bf3195f7"
+    },
+    {
+      "path": "demo-polish/peer.txt",
+      "bytes": 12473,
+      "sha256": "1a5b86bd1b79fcbea30f48166f5551768ac6df29f10120ec3875f68cebf28860"
+    },
+    {
+      "path": "demo-polish/receipt.json",
+      "bytes": 776,
+      "sha256": "208258507eb2b5128daa9d5d2911160eac5bb52e8b6ad3eb81a4f50a81234fe3"
+    },
+    {
+      "path": "demo-polish/result.png",
+      "bytes": 219451,
+      "sha256": "fc9ca12a4bf58eee8d119d5b02b20fd86e3eeda04da2791071819d5402e92aa0"
+    },
+    {
+      "path": "demo-polish/returned.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "demo-polish/scene.jsonl",
+      "bytes": 75779,
+      "sha256": "6cb71fb7c2223738fd6bd408fae8314f46561bdd44b9d137e6dba7807ef8f588"
+    },
+    {
+      "path": "demo-polish/server.txt",
+      "bytes": 6041,
+      "sha256": "669244b81bfc903ffd0bd22e45b7ce05201ec8a9ee24684be3a65e43e8746942"
+    },
+    {
+      "path": "demo-polish/summary.json",
+      "bytes": 873,
+      "sha256": "05b455b7e2ad0c98c21c6868cddc441d2de96a4a363cb6d17a1c1e86aceb70df"
     }
   ]
 }

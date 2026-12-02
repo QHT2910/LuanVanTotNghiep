@@ -188,7 +188,15 @@ class HandCpu {
   String? mode;
   double age = .12, alpha = 1;
   Map<int, v.Quaternion> from = {};
+  static const _bodyBlendSeconds = .10;
+  String? _bodyClip;
+  double _bodyAge = _bodyBlendSeconds;
+  List<Trs>? _bodyFrom;
+
   List<Trs> step(Map<String, dynamic> f) {
+    final accepted = (f['accepted'] as num).toDouble();
+    if (!accepted.isFinite || accepted < 0) throw ArgumentError.value(accepted);
+    final wasFrozen = frozen != null;
     if (f['begin'] == true) frozen = null;
     final reset = f['reset'] == true, ground = f['grounded'] == true;
     if (reset ||
@@ -239,6 +247,16 @@ class HandCpu {
             ? blend(from[id]!, arms[id].q, alpha)
             : arms[id].q.clone();
       }
+      if (f['smoothBody'] == true) {
+        _blendBody(
+          out,
+          f['base'] as String,
+          accepted,
+          reset: reset,
+          thawed: wasFrozen,
+          authoredArms: shooting || carrying,
+        );
+      }
     }
     submitted = out.map((b) => b.copy()).toList();
     if (f['freeze'] == true) {
@@ -246,6 +264,43 @@ class HandCpu {
       frozenGround = ground;
     }
     return out;
+  }
+
+  void _blendBody(
+    List<Trs> target,
+    String clip,
+    double accepted, {
+    required bool reset,
+    required bool thawed,
+    required bool authoredArms,
+  }) {
+    if (reset) {
+      _bodyFrom = null;
+      _bodyAge = _bodyBlendSeconds;
+    } else if (_bodyClip != clip || thawed) {
+      // The last submitted list is replaced after each step and never mutated.
+      _bodyFrom = submitted;
+      _bodyAge = 0;
+    } else {
+      _bodyAge += accepted;
+    }
+    _bodyClip = clip;
+    final previous = _bodyFrom;
+    if (previous == null) return;
+    if (_bodyAge >= _bodyBlendSeconds) {
+      _bodyFrom = null;
+      return;
+    }
+    final t = _bodyAge / _bodyBlendSeconds;
+    final weight = t * t * (3 - 2 * t);
+    for (final id in joints) {
+      final old = previous[id], next = target[id];
+      next.t = old.t + (next.t - old.t) * weight;
+      next.s = old.s + (next.s - old.s) * weight;
+      if (!authoredArms || !four.contains(nodes[id]['name'])) {
+        next.q = weight == 0 ? old.q.clone() : blend(old.q, next.q, weight);
+      }
+    }
   }
 
   v.Vector3 world(List<Trs> pose, Map<String, dynamic> f) {

@@ -24,7 +24,9 @@ List<double> xyz(V3 p) => [p.x, p.y, p.z];
 
 /// One mutable sampler per server actor. current is a committed sample, never a getter that advances time.
 class PoseAuthority {
-  PoseAuthority(Uint8List asset) : cpu = HandCpu(asset);
+  PoseAuthority(Uint8List asset, {this.smoothBody = false})
+    : cpu = HandCpu(asset);
+  final bool smoothBody;
   final HandCpu cpu;
   final action = ShotPoseClock();
   int generation = 0, chargeSeq = 0;
@@ -34,14 +36,15 @@ class PoseAuthority {
   double time = 0, landLeft = 0;
   bool wasGrounded = true;
   Map<String, Object?>? _current;
+  final _durations = <String, double>{};
   Map<String, Object?> get current =>
       _current ?? (throw StateError('No authoritative pose'));
-  double duration(String name) {
+  double duration(String name) => _durations.putIfAbsent(name, () {
     final a = cpu.animations['Body_$name']!;
     return (a['samplers'] as List<dynamic>)
         .map((dynamic s) => cpu.access(s['input'] as int).last)
         .reduce(math.max);
-  }
+  });
 
   void charge(int seq) {
     generation++;
@@ -115,7 +118,7 @@ class PoseAuthority {
     }
     final next =
         override ?? (pose == ActorPose.jog ? 'Jog_Fwd_Loop' : 'Idle_Loop');
-    if (next != selected || pose != previous) time = 0;
+    if (next != selected || (!smoothBody && pose != previous)) time = 0;
     selected = next;
     time = pose == ActorPose.held
         ? 0
@@ -130,6 +133,7 @@ class PoseAuthority {
       'baseTime': time,
       'shooting': action.active,
       'carrying': carrying,
+      'smoothBody': smoothBody,
       'generation': generation,
       'shotTime': action.active ? action.sample(g.charge) : 0.0,
       'accepted': dt,

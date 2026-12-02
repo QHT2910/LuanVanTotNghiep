@@ -1,0 +1,43 @@
+{
+  "epoch": "87e1b773f4070d536e4779bbd8eb8331",
+  "source": "ADB UI / one Android AVD + Dart automated peer; peer closed deliberately to exercise result route",
+  "result": {
+    "event": "match_phase",
+    "epoch": "87e1b773f4070d536e4779bbd8eb8331",
+    "tick": 819,
+    "phase": "finished",
+    "ready": [
+      true,
+      true
+    ],
+    "remainingMs": 161940,
+    "startedUs": 30392155,
+    "deadlineUs": 210392155,
+    "finishedUs": 48453022,
+    "winner": 0,
+    "reason": "disconnect",
+    "finalScores": [
+      3,
+      0
+    ]
+  },
+  "framesPaired": 14,
+  "mismatches": 0,
+  "carryFrames": 6,
+  "maxCarryError": 0,
+  "birthTick": 627,
+  "origin": [
+    -0.5625490546226501,
+    1.4670207500457764,
+    2.83255672454834
+  ],
+  "actualBall": [
+    -0.5625490546226501,
+    1.4670207500457764,
+    2.83255672454834
+  ],
+  "handToOrigin": 0,
+  "fx": [
+    1
+  ]
+}

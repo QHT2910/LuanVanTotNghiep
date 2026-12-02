@@ -31,6 +31,7 @@ class NetworkHuman extends StatefulWidget {
 class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   fs.Scene? scene;
   final actors = <HumanActor>[], nodes = <List<fs.Node>>[];
+  final playerMarkers = <fs.Node>[];
   fs.Node? ball;
   Stage3Client? client;
   String status = 'preparing';
@@ -110,6 +111,15 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       for (final a in actors) {
         s.add(a.node);
       }
+      if (fromHub) {
+        for (final (r, g, b) in [(0.28, 0.77, 1.0), (0.95, 0.86, 0.60)]) {
+          final marker = fs.Node(
+            mesh: fs.Mesh(fs.DiscGeometry(radius: .28), color(r, g, b)),
+          );
+          playerMarkers.add(marker);
+          s.add(marker);
+        }
+      }
       final hoop = fs.Node(name: 'court_hoop');
       addCourtHoop(hoop, const PracticeConfig(), color);
       s.add(hoop);
@@ -124,7 +134,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       ball = fs.Node(
         mesh: fs.Mesh(
           fs.SphereGeometry(radius: .12, segments: 16, rings: 8),
-          color(1, .35, .03),
+          color(.85, .24, .045),
         ),
       );
       s.add(ball!);
@@ -282,6 +292,9 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
             local = pose['local']! as List<Object?>,
             feet = (pose['feet']! as List<Object?>).cast<double>();
         actors[slot].node.position = v.Vector3.array(feet);
+        if (playerMarkers.isNotEmpty) {
+          playerMarkers[slot].position = v.Vector3(feet[0], .007, feet[2]);
+        }
         actors[slot].node.rotation = v.Quaternion.axisAngle(
           v.Vector3(0, 1, 0),
           pose['yaw']! as double,
@@ -742,9 +755,16 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
             ),
           ),
         ),
-        const Text(
-          'Kết nối',
-          style: TextStyle(color: Colors.white, backgroundColor: figmaNavy),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            client?.closed == false ? 'Đã kết nối' : 'Mất kết nối',
+            style: const TextStyle(
+              color: Colors.white,
+              backgroundColor: figmaNavy,
+              fontSize: 11,
+            ),
+          ),
         ),
       ],
     );
@@ -846,12 +866,25 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
                       width: 68,
                       child: ValueListenableBuilder<double>(
                         valueListenable: chargeLevel,
-                        builder: (_, value, _) => LinearProgressIndicator(
-                          value: value,
-                          minHeight: 3,
-                          color: figmaOrange,
-                          backgroundColor: figmaNavy,
-                          semanticsLabel: 'Mức canh ném',
+                        builder: (_, value, _) => Stack(
+                          alignment: Alignment.centerLeft,
+                          children: [
+                            LinearProgressIndicator(
+                              value: value,
+                              minHeight: 5,
+                              color: figmaOrange,
+                              backgroundColor: figmaNavy,
+                              semanticsLabel: 'Mức canh ném',
+                            ),
+                            const Positioned(
+                              left: 68 * .60 - 1,
+                              child: SizedBox(
+                                width: 2,
+                                height: 5,
+                                child: ColoredBox(color: Colors.white),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),

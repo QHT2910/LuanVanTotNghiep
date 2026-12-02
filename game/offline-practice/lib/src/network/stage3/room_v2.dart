@@ -11,7 +11,10 @@ class Stage3Room extends Stage1Room {
     Uint8List asset, {
     super.canRecordScore,
     this.carryPose = false,
-  }) : poses = [PoseAuthority(asset), PoseAuthority(asset)] {
+  }) : poses = [
+         PoseAuthority(asset, smoothBody: carryPose),
+         PoseAuthority(asset, smoothBody: carryPose),
+       ] {
     for (var i = 0; i < 2; i++) {
       poses[i].advance(games[i], tick: 0, dt: 0, dx: 0, dz: 0, reset: true);
     }

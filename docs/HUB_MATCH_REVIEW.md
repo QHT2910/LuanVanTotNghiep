@@ -83,3 +83,15 @@ Máy chủ nhận 226 lệnh di chuyển của slot 0. Có 33 mẫu Jog giữ b�
 Lượt này xác nhận thao tác tay đạt ngưỡng và Block trên một Android AVD với peer Dart. Quang xác nhận đã tự về Hub và điều khiển ổn. Lead đọc các nhãn Hub qua Android và chụp ảnh sau khi Quang trở về. APK nền đã được khôi phục và kiểm SHA-256 trực tiếp từ AVD, cùng với kích thước hiển thị và reverse. AVD và máy chủ thử đã tắt. Hai Scene Android vẫn thuộc phạm vi các lượt ADB trước đó.
 
 QA độc lập qua Orca xác nhận PASS trận đạt ngưỡng và Block. Trên 126 cặp khung thường, tọa độ bóng trong snapshot khớp tuyệt đối; tọa độ bóng đọc lại từ Scene khớp tọa độ peer trong ngưỡng 0,0001 m, có sai khác làm tròn Float32. Tại cả 17 lần rời bóng, sai số bóng–origin và tay–origin đều bằng 0 m. Ảnh về Hub và khôi phục môi trường do Lead kiểm tra.
+
+## Bản demo chỉnh chuyển động và HUD
+
+Bản demo giữ nguyên model GLB và rig đã kiểm. Hai dấu chân trên sân phân biệt hai người chơi, màu bóng tách hơn khỏi màu model, HUD có vạch canh lực 60% và trạng thái kết nối. Hub, sảnh và kết quả tiếp tục dùng artwork Figma v010 cùng bố cục landscape đã chạy.
+
+Chế độ 1v1 cục bộ pha pose thân trong 0,10 giây mô phỏng khi chuyển clip đứng, chạy, nhảy và tiếp đất. Mỗi lần đổi clip bắt đầu từ pose máy chủ đã áp gần nhất. Xương tay dùng đường chuyển tiếp riêng của carry và ném. Điểm rời bóng vẫn lấy từ bàn tay tại tick đã chốt. Đây là carry, với động tác chân chạy và tư thế tay giữ bóng từ asset hiện có.
+
+Flutter analyze các tệp thay đổi đạt. 21 bài kiểm tập trung vào authority và luật phòng đạt. Hai bài mới kiểm chuyển đứng–chạy–dừng và khóa origin khi nhả, cùng pose bắt đầu tiếp đất khớp pose trên không trước đó.
+
+APK debug Android x86_64 mới lưu ở `.scratch/hub-match/demo-polish/demo.apk`, SHA-256 `55de8c28cf7d1aa329141b741756fe4cf41e440855771345abb8996c7b108221`. Cấu hình build và lệnh server/peer ở trên. Bản rollback đã PASS thao tác tay lưu ở `.scratch/hub-match/one-avd/hub-carry-compact.apk`, SHA-256 `606555f473464ad25f6a73a3f7381288427860eada18a7fb89a5d11e68de3fee`, tương ứng baseline 175ce18.
+
+Lượt ADB trên một Pixel_9a API 37 x86_64 và peer Dart dùng GPU máy chủ ở chế độ không cửa sổ. APK cùng SHA với tệp pull từ AVD. Đi từ Hub, tạo phòng, Ready, dùng joystick và nút Ném ghi 3 điểm. Lead đóng peer có chủ đích để kiểm nhánh rời trận. Máy chủ chốt 3–0 tại tick 819 và AVD về Hub bằng nút trên màn kết quả. Ghép được 14 cặp Scene/peer khớp bóng và điểm, sáu mẫu Jog giữ bóng có sai số tay–bóng 0 m, cú ném T627 có sai số tay–origin 0 m, và Scene áp FX 1 một lần. Ảnh HUD ở 1212×540 cho thấy hai dấu chân, nhân vật, rổ, các nút và vạch canh lực. Clip ghi chạy, dừng và ném qua ADB; chuyển tiếp tiếp đất đã kiểm bằng fixture. Lượt tay đạt ngưỡng 12–0 và Block thuộc bản rollback. AVD đã khôi phục APK nền theo SHA và tắt, reverse/hiển thị đã trả về baseline. [Ảnh, clip và log](../game/evidence-hub-match/demo-polish)

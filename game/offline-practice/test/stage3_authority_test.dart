@@ -12,8 +12,8 @@ import '../lib/src/simulation/practice.dart';
 void main() {
   final bytes = File('assets/human-ual-standard/HumanBasketballLayered.glb')
       .readAsBytesSync();
-  Stage3Room room() {
-    final r = Stage3Room('e', bytes);
+  Stage3Room room({bool carryPose = false}) {
+    final r = Stage3Room('e', bytes, carryPose: carryPose);
     r.join(0, 'a');
     r.join(1, 'b');
     return r;
@@ -27,6 +27,47 @@ void main() {
     'op': op,
     'seen': r.tick,
   };
+  test('carry transitions preserve the last pose and release origin', () {
+    final r = room(carryPose: true);
+    for (var i = 0; i < 10; i++) {
+      r.advance(1 / 60);
+    }
+    final idle = r.poses[0].current['local'];
+    expect(r.input(0, {...input(r, 1, 'move'), 'x': 1, 'z': 0}), 'accepted');
+    r.advance(1 / 60);
+    expect(r.poses[0].current['body'], 'Jog_Fwd_Loop');
+    expect(r.poses[0].current['local'], idle);
+    for (var i = 0; i < 7; i++) {
+      r.advance(1 / 60);
+    }
+    final jog = r.poses[0].current['local'];
+    expect(jog, isNot(equals(idle)));
+    expect(r.input(0, {...input(r, 2, 'move'), 'x': 0, 'z': 0}), 'accepted');
+    r.advance(1 / 60);
+    expect(r.poses[0].current['body'], 'Idle_Loop');
+    expect(r.poses[0].current['local'], jog);
+    expect(r.input(0, input(r, 3, 'charge')), 'accepted');
+    final hand = r.poses[0].hand;
+    expect(r.input(0, input(r, 4, 'release')), 'accepted');
+    expect(r.takeBirths().single['origin'], [hand.x, hand.y, hand.z]);
+  });
+  test('landing blend starts from the pose visible before contact', () {
+    final r = room(carryPose: true);
+    r.advance(1 / 60);
+    expect(r.input(0, input(r, 1, 'jump')), 'accepted');
+    Object? airborne;
+    for (var i = 0; i < 150; i++) {
+      r.advance(1 / 60);
+      final current = r.poses[0].current;
+      if (current['body'] == 'Jump_Loop') airborne = current['local'];
+      if (current['body'] == 'Jump_Land') {
+        expect(airborne, isNotNull);
+        expect(current['local'], airborne);
+        return;
+      }
+    }
+    fail('Landing did not occur');
+  });
   Map<String, Object?> packet(Stage3Room r, {Map<String, Object?>? birth}) => {
     'v': 2,
     'type': birth == null ? 'snapshot' : 'release_birth',
