@@ -670,10 +670,10 @@ Cindy đã nhận nội dung R3/v0.5; lượt v0.6 chỉ sửa xuất bản, kh�
 Project D:/totnghiep/LuanVanTotNghiep, origin https://github.com/QHT2910/LuanVanTotNghiep.git, branch main; cơ sở trước tích hợp 6697b3170aff0b668eab2b67b0789f2d0c7d0427. Cuối lượt chỉ Lead dùng finish-session --exclude thesis/Ban_thao_Chuong_1-3_v0.3.docx. Đọc git status/log và log .scratch/v06-finish-session.log trước retry; snapshot dưới là trước commit, không phải lệnh replay.
 
 <!-- checkpoint-git:start -->
-Ghi UTC: 2026-12-02T10:56:57.533Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
-- Branch: `main`; HEAD cơ sở: `0353aff942f388661e4b8ff7f3814eae79d2fbda`.
-- Local tracking origin/main: `0353aff942f388661e4b8ff7f3814eae79d2fbda` (không tự fetch hoặc suy ra remote live).
-- Git status lúc ghi: có 104 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
+Ghi UTC: 2026-12-02T10:59:39.480Z. Snapshot trước commit chứa checkpoint, không phải HEAD cuối phiên.
+- Branch: `main`; HEAD cơ sở: `3070976d527fab9d92ded4ddd6e315d6ffb7411e`.
+- Local tracking origin/main: `3070976d527fab9d92ded4ddd6e315d6ffb7411e` (không tự fetch hoặc suy ra remote live).
+- Git status lúc ghi: có 88 mục thay đổi chưa commit. Khi khôi phục đọc lại `git status --short` và HEAD thật.
 <!-- checkpoint-git:end -->
 
 ## Worker theo mốc bàn giao
@@ -753,3 +753,5 @@ Sau 175ce18, demo APK 55de8c28…8221 lưu .scratch/hub-match/demo-polish/demo.a
 QA Orca terminal PASS toàn tuyến cf13547, 12/12 hash, actualBall cặp thường trong 0,0001 m; ghi chú ảnh form cắt Quay lại. Research Orca rà Figma v010 và đề xuất chỉnh bounds; Lead sửa riêng hàng nút form, APK giao .scratch/hub-match/demo-entry/demo.apk SHA 61a4766b…df7c. Analyze/build và ADB hai form Tạo/Vào phòng → Quay lại → Hub đạt, ảnh 1212×540 không cắt nút. Không chạy lại trận trên APK chỉ sửa form. APK nền restore theo SHA, AVD tắt. Hồ sơ game/evidence-hub-match/demo-entry. Giữ rollback 175ce18.
 
 Sau 0353aff đã tích hợp dribble theo tick server .52s, reset spawn cho hai bên ở lúc đổi quyền, sân có vạch/khu rổ và uniform CC0 từ cùng rig. QA Orca rà reset, Lead tích hợp và kiểm 22 bài PASS. APK .scratch/hub-match/dribble-demo/demo.apk SHA cebb39b9…47db; rollback 0353aff SHA 61a4766b…df7c giữ nguyên. One AVD host GPU + Dart peer: ADB dẫn bóng và ném 3 điểm, T756 origin 0 m, T924 đổi lượt/T927 hai spawn khớp, 19 cặp không lệch; AVD lấy mẫu tâm bóng thấp nhất .199m, fixture xác nhận .12m chạm sân. Lượt đóng peer để chốt 3–0 rồi về Hub; APK nền khôi phục/tắt AVD. Ảnh/clip/raw tại game/evidence-hub-match/dribble-demo, docs/HUB_MATCH_REVIEW.md. Chờ QA độc lập trên evidence trước verdict giao APK. Không sửa luận văn.
+
+QA Orca terminal PASS candidate 3070976 trong phạm vi ADB một AVD + Dart peer, kiểm APK/11 hash và 19 cặp, release 0 m, reset hai spawn. Hai mẫu Jog tách tay rõ, không quan sát tâm .12 m tại sàn trong snapshot AVD. Hai model cùng kit, phân biệt bằng dấu chân. Bản chưa thử tay; rollback còn nguyên.
