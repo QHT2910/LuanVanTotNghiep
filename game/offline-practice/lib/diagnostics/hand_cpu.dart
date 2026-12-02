@@ -100,6 +100,9 @@ class HandCpu {
   late final List<Map<String, dynamic>> nodes;
   late final List<int> parent, joints;
   late final int hand;
+  late final int _rightUpperArm = nodes.indexWhere(
+    (node) => node['name'] == 'upperarm_r',
+  );
   late final Map<String, Map<String, dynamic>> animations;
   final bind = <Trs>[];
   static v.Vector3 vec(List<dynamic> a) => v.Vector3(
@@ -257,6 +260,8 @@ class HandCpu {
           authoredArms: shooting || carrying,
         );
       }
+      final push = f['dribblePush'] as double? ?? 0;
+      if (push > 0) _dipRightArm(out, f, push);
     }
     submitted = out.map((b) => b.copy()).toList();
     if (f['freeze'] == true) {
@@ -303,7 +308,7 @@ class HandCpu {
     }
   }
 
-  v.Vector3 world(List<Trs> pose, Map<String, dynamic> f) {
+  v.Matrix4 _nodeWorld(List<Trs> pose, Map<String, dynamic> f, int node) {
     var m = v.Matrix4.compose(
       vec(f['feet'] as List<dynamic>),
       v.Quaternion.axisAngle(v.Vector3(0, 1, 0), (f['yaw'] as num).toDouble()),
@@ -311,13 +316,30 @@ class HandCpu {
     );
     m.multiply(v.Matrix4.diagonal3Values(1, 1, -1));
     final chain = <int>[];
-    for (var i = hand; i >= 0; i = parent[i]) {
+    for (var i = node; i >= 0; i = parent[i]) {
       chain.insert(0, i);
     }
     for (final i in chain) {
       m.multiply(pose[i].matrix());
     }
-    return m.transform3(v.Vector3(0, .07, 0));
+    return m;
+  }
+
+  v.Vector3 world(List<Trs> pose, Map<String, dynamic> f) =>
+      _nodeWorld(pose, f, hand).transform3(v.Vector3(0, .07, 0));
+
+  void _dipRightArm(List<Trs> pose, Map<String, dynamic> f, double amount) {
+    final arm = pose[_rightUpperArm];
+    final palm = world(pose, f);
+    final inParent = v.Matrix4.inverted(
+      _nodeWorld(pose, f, parent[_rightUpperArm]),
+    );
+    final from = inParent.transform3(palm.clone()) - arm.t;
+    final down = palm.clone()..y -= .38;
+    final target = inParent.transform3(down) - arm.t;
+    if (from.length2 < 1e-8 || target.length2 < 1e-8) return;
+    final turn = v.Quaternion.fromTwoVectors(from, target);
+    arm.q = blend(arm.q, turn * arm.q, amount);
   }
 }
 

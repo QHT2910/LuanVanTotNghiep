@@ -10,6 +10,8 @@ class LocalMatchRoom extends Stage3Room {
         asset,
         canRecordScore: clock.recordScoreBeforeDeadline,
         carryPose: true,
+        resetToSpawn: true,
+        dribble: true,
       );
 
   final MatchClock clock;

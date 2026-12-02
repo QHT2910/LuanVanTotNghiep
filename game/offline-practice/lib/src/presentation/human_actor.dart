@@ -11,6 +11,7 @@ import 'layered_pose.dart';
 class HumanActor {
   HumanActor._(this.model, this.log);
   static const asset = 'assets/human-ual-standard/HumanBasketballLayered.glb';
+  static const uniformAsset = 'assets/human-ual-standard/HumanCourtUniform.glb';
   static const idle = 'Idle_Loop', jog = 'Jog_Fwd_Loop';
   // Visual yaw offset calibrated to pi using AVD toward/away-rim captures;
   // raw GLB joint axes alone do not establish Scene-facing direction.
@@ -44,9 +45,10 @@ class HumanActor {
   static Future<HumanActor?> load({
     required bool Function() alive,
     required void Function(Map<String, Object?>) log,
+    String visualAsset = asset,
   }) async {
     if (!alive()) return null;
-    final data = await rootBundle.load(asset);
+    final data = await rootBundle.load(visualAsset);
     if (!alive()) return null;
     final warnings = <String>[];
     final model = await fs.Node.fromGlbBytes(
@@ -114,7 +116,7 @@ class HumanActor {
     a.layer = LayeredPose(model, List.of(a.boundaryJoints), transitions: true);
     log({
       'event': 'actor_asset',
-      'asset': asset,
+      'asset': visualAsset,
       'bytes': data.lengthInBytes,
       'binding': audit,
       'skins': skins,

@@ -1,0 +1,32 @@
+{
+  "serial": "emulator-5554",
+  "apkSha256": "cebb39b915c8bd4d7dce2809a13c072977288fdb51019795e7b27d56d46247db",
+  "pid": "3945",
+  "epoch": "88a66caf949eced5db8a77e1c546ec9f",
+  "result": {
+    "event": "match_state",
+    "slot": 0,
+    "type": "local_match_state",
+    "epoch": "88a66caf949eced5db8a77e1c546ec9f",
+    "code": "663096",
+    "blocks": 0,
+    "phase": "finished",
+    "ready": [
+      true,
+      true
+    ],
+    "remainingMs": 155954,
+    "startedUs": 38934359,
+    "deadlineUs": 218934359,
+    "finishedUs": 62981342,
+    "winner": 0,
+    "reason": "disconnect",
+    "finalScores": [
+      3,
+      0
+    ]
+  },
+  "restoredHash": "7da23a38b33567f74c0196eb9fc008a61ce58fbbc560d1567e6782cfc54af53b",
+  "display": "Physical size: 1080x2424",
+  "reverse": ""
+}

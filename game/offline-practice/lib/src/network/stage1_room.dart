@@ -11,13 +11,18 @@ class Stage1Peer {
 
 /// Ephemeral two-slot diagnostic room. Alternating turns are NOT final 1v1 rules.
 class Stage1Room {
-  Stage1Room(this.epoch, {bool Function()? canRecordScore}) {
+  Stage1Room(
+    this.epoch, {
+    bool Function()? canRecordScore,
+    bool resetToSpawn = false,
+  }) {
     for (var i = 0; i < 2; i++) {
       final slot = i;
       games.add(
         Practice(
           config: PracticeConfig(spawnX: i == 0 ? -1 : 1),
           canRecordScore: canRecordScore,
+          resetToSpawn: resetToSpawn,
           onEvent: (e) {
             if (e['event'] == 'score') {
               events.add({

@@ -99,3 +99,15 @@ Lượt ADB trên một Pixel_9a API 37 x86_64 và peer Dart dùng GPU máy ch�
 QA Orca độc lập xác nhận PASS tuyến đã chạy, đối chiếu 12 mục manifest và SHA của APK. QA tự ghép 14 cặp, bóng đọc lại từ Scene nằm trong ngưỡng 0,0001 m; tại lần rời bóng T627 sai số 0 m. QA quan sát sáu ảnh; ảnh form cho thấy một phần nút Quay lại bị cắt ở mép panel, dù tuyến tạo phòng hoàn thành.
 
 APK bàn giao sau sửa form lưu ở `.scratch/hub-match/demo-entry/demo.apk`, SHA-256 `61a4766bba9865b0291ff00d29bd09be1bbc3836eabe2ffcb3a4dc2e49cddf7c`. Hai nút hành động và Quay lại nằm cùng hàng khi có đủ rộng. Analyze/build đạt. Lead kiểm đúng SHA từ AVD và dùng ADB mở từng form Tạo phòng/Vào phòng, thấy trọn nút Quay lại ở 1212×540 và bấm về Hub từ cả hai. APK nền khôi phục theo SHA, AVD tắt. Bản này chỉ thay bố cục form; phép chạy toàn tuyến có QA độc lập thuộc APK 55de8c28…8221 ở trên. [Ảnh form và biên nhận](../game/evidence-hub-match/demo-entry)
+
+## Demo dẫn bóng, sân và trang phục thể thao
+
+Chế độ 1v1 thêm nhịp dẫn 0,52 giây theo tick máy chủ. Tay phải hạ theo nhịp đẩy và thu, bóng tách tay, đi xuống rồi nảy trở lại. Khi dừng hoặc bắt đầu canh ném, biên độ dẫn giảm trong 0,10 giây. Máy chủ tính điểm rời bóng bằng pose tay đã chốt ở tick nhận lệnh nhả. Client áp snapshot pose, bóng và điểm. Phép dẫn dùng đường chuyển động theo nhịp được thiết kế trong mã.
+
+Sau cú ném hoặc Block, luật đổi quyền giữ khoảng chờ hiện có. Tại ranh giới lượt mới, server đưa cả hai về spawn (−1,0,3) và (1,0,3), dọn trục di chuyển, nhảy, Dash, charge và pose tạm trước khi dựng snapshot. Điểm và đồng hồ trận tiếp tục. Hành vi sân tập offline không đổi.
+
+Sân 3D dùng biên và tâm rổ từ cấu hình chấm điểm, thêm mặt sân, vạch biên, cung điểm và khu vực rổ. Model biến thể thể thao giữ mesh, khớp, trọng số skin và clip của Quaternius CC0. Công cụ chỉ nhóm tam giác hiện có vào các vật liệu áo, viền, quần, da, vớ và giày. SHA-256 asset hình ảnh là `42ffb50cead83eacccccfa091cb3e092d10f36213b9e2145ace82186bdda7889`. [Nguồn và quyền sử dụng](../game/offline-practice/assets/human-ual-standard/COURT_UNIFORM.md)
+
+APK x86_64 `.scratch/hub-match/dribble-demo/demo.apk`, SHA-256 `cebb39b915c8bd4d7dce2809a13c072977288fdb51019795e7b27d56d46247db`, build từ main với `LOCAL_MATCH_PROOF=false`. Lượt ADB một AVD + Dart peer ghi cú ném UI 3 điểm ở vị trí chân x≈−1,734 m. Release T756 có sai số tay–origin và bóng–origin 0 m. Server đổi lượt ở T924; Scene nhận T927 với hai vị trí spawn khớp. 19 cặp Scene/peer khớp bóng snapshot và tỷ số. Hai mẫu Jog tách tay quan sát trên AVD có tâm thấp nhất 0,199 m; fixture authority xác nhận tâm bóng chạm bán kính 0,12 m tại sàn và kiểm cả hai người cùng lệch spawn trước reset. Sau đó Lead đóng peer để kết thúc 3–0 và bấm về Hub. Analyze, build và 22 bài kiểm liên quan đạt. APK nền khôi phục theo SHA và AVD tắt. [Ảnh, clip và log](../game/evidence-hub-match/dribble-demo)
+
+Chạy cùng server từ source mới bằng `dart run tool/local_match_server.dart` và peer cùng mã phòng theo hướng dẫn trên. APK 0353aff giữ riêng làm rollback.

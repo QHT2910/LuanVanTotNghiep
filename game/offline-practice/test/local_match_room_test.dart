@@ -43,6 +43,46 @@ void main() {
     }
   }
 
+  test('running dribble touches court; turn resets both players at spawn', () {
+    start();
+    final before = room.games.map((g) => g.round).toList();
+    var ground = false, separated = false;
+    for (var i = 0; i < 52; i++) {
+      if (i % 8 == 0) {
+        expect(send(0, 'move', {'x': 1, 'z': 0}), 'accepted');
+        expect(send(1, 'move', {'x': 0, 'z': -1}), 'accepted');
+      }
+      step();
+      final game = room.games[0];
+      ground |= (game.ball.y - game.config.ballRadius).abs() < 1e-8;
+      separated |= room.poses[0].hand.y - game.ball.y > .20;
+    }
+    expect(ground && separated, isTrue);
+    expect(room.games[0].player.x, isNot(-1));
+    expect(room.games[1].player.z, isNot(3));
+    expect(send(0, 'charge'), 'accepted');
+    final hand = room.poses[0].hand;
+    expect(send(0, 'release'), 'accepted');
+    expect(room.takeBirths().single['origin'], [hand.x, hand.y, hand.z]);
+    for (var i = 0; i < 360 && room.owner == 0; i++) {
+      step();
+    }
+    expect(room.owner, 1);
+    expect(room.poses.map((p) => p.current['feet']).toList(), [
+      [-1.0, 0.0, 3.0],
+      [1.0, 0.0, 3.0],
+    ]);
+    expect(room.games.map((g) => g.round).toList(), [
+      before[0] + 1,
+      before[1] + 1,
+    ]);
+    expect(room.poses.map((p) => p.current['body']).toList(), [
+      'Idle_Loop',
+      'Idle_Loop',
+    ]);
+    expect(room.frame()['shotKey'], isNull);
+  });
+
   test('lobby leave resets both ready flags and cancels the start', () {
     expect(send(0, 'ready', {'value': true}), 'accepted');
     room.leave(1);

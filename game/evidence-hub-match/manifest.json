@@ -69,6 +69,11 @@
       "path": "demo-entry/demo.apk",
       "bytes": 114624303,
       "sha256": "61a4766bba9865b0291ff00d29bd09be1bbc3836eabe2ffcb3a4dc2e49cddf7c"
+    },
+    {
+      "path": "dribble-demo/demo.apk",
+      "bytes": 114624418,
+      "sha256": "cebb39b915c8bd4d7dce2809a13c072977288fdb51019795e7b27d56d46247db"
     }
   ],
   "input": {
@@ -80,7 +85,8 @@
     "one-avd-carry": "ADB guest UI, one host-GPU AVD and separate Dart opponent; manual handoff has no verdict.",
     "one-avd-manual": "Quang direct Android UI after lobby setup, separately running Dart peer. Quang confirmed manual Hub return and responsive controls; Lead observed the Hub.",
     "demo-polish": "One Android AVD through ADB UI and automated Dart peer; peer deliberately disconnected after UI basket.",
-    "demo-entry": "ADB guest UI: create and join forms, Back and verified Hub in both."
+    "demo-entry": "ADB guest UI: create and join forms, Back and verified Hub in both.",
+    "dribble-demo": "ADB guest UI with one AVD and Dart peer; recorded dribble, shot and reset."
   },
   "verification": {
     "handToleranceMetres": 0.0001,
@@ -632,6 +638,61 @@
       "path": "demo-entry/returned-join.png",
       "bytes": 395856,
       "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "dribble-demo/carry.mp4",
+      "bytes": 766736,
+      "sha256": "f21ee713d0bf6ab5f305667a83708547b6975ea86ed4b99a9660d2591c2bd1eb"
+    },
+    {
+      "path": "dribble-demo/court.png",
+      "bytes": 49691,
+      "sha256": "45384616ac9d9fd17c16bc2bfc528c5e360d3dd1a5b712d187119cbb210679fa"
+    },
+    {
+      "path": "dribble-demo/hub.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "dribble-demo/peer.txt",
+      "bytes": 14568,
+      "sha256": "e0277763c419687ccb6582a0ce9ba3ca9aedd865bc3be3c167263f2f335feb75"
+    },
+    {
+      "path": "dribble-demo/receipt.json",
+      "bytes": 776,
+      "sha256": "63ed13e678aff01be7b9c28ced8907cc54640274f56d828b06fe1fc714516f43"
+    },
+    {
+      "path": "dribble-demo/reset.png",
+      "bytes": 47723,
+      "sha256": "5eaf9eda1da186e6bf2b76c0cf0ea0cca0039d60b4acc4a91a73674b488ea20e"
+    },
+    {
+      "path": "dribble-demo/result.png",
+      "bytes": 219451,
+      "sha256": "fc9ca12a4bf58eee8d119d5b02b20fd86e3eeda04da2791071819d5402e92aa0"
+    },
+    {
+      "path": "dribble-demo/returned.png",
+      "bytes": 395856,
+      "sha256": "e1e19929e464515d34d1a87679fe747f04a9176eb032b9d6e62d015dcb235719"
+    },
+    {
+      "path": "dribble-demo/scene.jsonl",
+      "bytes": 88661,
+      "sha256": "7c2f4c9d518d26a41815a212f152e0a57c98d398c13acbfa79dfeda9cd03e9f2"
+    },
+    {
+      "path": "dribble-demo/server.txt",
+      "bytes": 5548,
+      "sha256": "10ae54a2faaacf0bd31e819c76af13d47c6792807ef05c4ade7049494c862e09"
+    },
+    {
+      "path": "dribble-demo/summary.json",
+      "bytes": 1059,
+      "sha256": "68194ce423f849e68902ea784bd817b934e5e4587f02b3e17ba9810f8ef65635"
     }
   ]
 }

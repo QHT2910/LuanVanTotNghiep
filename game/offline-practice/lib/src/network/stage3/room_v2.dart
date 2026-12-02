@@ -10,7 +10,9 @@ class Stage3Room extends Stage1Room {
     super.epoch,
     Uint8List asset, {
     super.canRecordScore,
+    super.resetToSpawn,
     this.carryPose = false,
+    this.dribble = false,
   }) : poses = [
          PoseAuthority(asset, smoothBody: carryPose),
          PoseAuthority(asset, smoothBody: carryPose),
@@ -21,6 +23,7 @@ class Stage3Room extends Stage1Room {
   }
   final List<PoseAuthority> poses;
   final bool carryPose;
+  final bool dribble;
   final List<Map<String, Object?>> _births = [];
   int revision = 0, birthId = 0;
   List<Map<String, Object?>> takeBirths() {
@@ -102,6 +105,7 @@ class Stage3Room extends Stage1Room {
         dz: g.player.z - before[i].z,
         reset: g.round != rounds[i],
         carry: carryPose && i == owner,
+        dribble: dribble,
       );
     }
   }

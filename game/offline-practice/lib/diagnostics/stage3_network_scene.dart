@@ -8,7 +8,7 @@ import 'package:flutter_scene/scene.dart' as fs;
 import 'package:vector_math/vector_math.dart' as v;
 
 import '../src/presentation/human_actor.dart';
-import '../src/presentation/court_hoop.dart';
+import '../src/presentation/match_court.dart';
 import '../src/presentation/figma_hub.dart';
 import '../src/network/stage3/client_v2.dart';
 import '../src/simulation/config.dart';
@@ -32,6 +32,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
   fs.Scene? scene;
   final actors = <HumanActor>[], nodes = <List<fs.Node>>[];
   final playerMarkers = <fs.Node>[];
+  int? previousOwner;
   fs.Node? ball;
   Stage3Client? client;
   String status = 'preparing';
@@ -89,7 +90,11 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         asset.buffer.asUint8List(asset.offsetInBytes, asset.lengthInBytes),
       );
       for (var i = 0; i < 2; i++) {
-        final a = await HumanActor.load(alive: () => alive, log: (_) {});
+        final a = await HumanActor.load(
+          alive: () => alive,
+          log: (_) {},
+          visualAsset: fromHub ? HumanActor.uniformAsset : HumanActor.asset,
+        );
         if (a == null) return;
         actors.add(a);
 
@@ -120,17 +125,7 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
           s.add(marker);
         }
       }
-      final hoop = fs.Node(name: 'court_hoop');
-      addCourtHoop(hoop, const PracticeConfig(), color);
-      s.add(hoop);
-      s.add(
-        fs.Node(
-          mesh: fs.Mesh(
-            fs.CuboidGeometry(v.Vector3(8, .1, 9)),
-            color(.12, .35, .25),
-          ),
-        )..position = v.Vector3(0, -.05, .5),
-      );
+      s.add(matchCourt(const PracticeConfig(), color));
       ball = fs.Node(
         mesh: fs.Mesh(
           fs.SphereGeometry(radius: .12, segments: 16, rings: 8),
@@ -325,6 +320,8 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
       fx += commit.effects.length;
       final ownerPose = poses[f.core.owner]! as Map<String, Object?>;
       final held = f.core.phase == 'ready' || f.core.phase == 'charging';
+      final newTurn = previousOwner != null && previousOwner != f.core.owner;
+      previousOwner = f.core.owner;
       log({
         'event': 'scene_applied',
         'epoch': client!.epoch,
@@ -339,9 +336,9 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
         'effectIds': [for (final e in commit.effects) e.id],
         'handErrorMetres': maxHandError,
         if (held)
-          'heldBallHandErrorMetres': actors[f.core.owner]
-              .handWorld()
-              .distanceTo(ball!.position),
+          'ballHandGapMetres': actors[f.core.owner].handWorld().distanceTo(
+            ball!.position,
+          ),
         if (held) 'ownerBody': ownerPose['body'],
         if (held) 'ownerArms': ownerPose['arm'],
         if (held) 'owner': f.core.owner,
@@ -349,10 +346,11 @@ class _NetworkHuman extends State<NetworkHuman> with WidgetsBindingObserver {
           'sceneHands': [
             for (final actor in actors) actor.handWorld().storage.toList(),
           ],
-        if (commit.birthId != null)
+        if (commit.birthId != null || newTurn)
           'sceneFeet': [
             for (final actor in actors) actor.node.position.storage.toList(),
           ],
+        if (newTurn) 'newTurn': true,
       });
       if (localMatch) {
         final score = '${f.core.owner}:${f.core.scores.join(':')}';

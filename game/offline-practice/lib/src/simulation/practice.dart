@@ -84,6 +84,7 @@ class Practice {
     this.config = const PracticeConfig(),
     this.onEvent,
     this.canRecordScore,
+    this.resetToSpawn = false,
   }) {
     config.validate();
     _player = V3(config.spawnX, 0, config.spawnZ);
@@ -94,6 +95,7 @@ class Practice {
   final PracticeConfig config;
   final void Function(Map<String, Object?> event)? onEvent;
   final bool Function()? canRecordScore;
+  final bool resetToSpawn;
   late V3 _player, _ball;
   PracticePhase _phase = PracticePhase.ready;
   Shot? _shot;
@@ -124,14 +126,16 @@ class Practice {
 
   // Presentation supplies a sampled world-space ball position, never a bone
   // reference. Physics and point valuation remain owned by this simulation.
-  bool acceptHeldWorld(V3 world) {
+  bool acceptHeldWorld(V3 world, {bool dribbling = false}) {
     if (_paused ||
         (_phase != PracticePhase.ready && _phase != PracticePhase.charging))
       return false;
     final o = V3(world.x - _player.x, world.y - _player.y, world.z - _player.z);
     if (![o.x, o.y, o.z].every((v) => v.isFinite) ||
         o.x * o.x + o.y * o.y + o.z * o.z > 16 ||
-        world.y <= config.ballRadius)
+        (dribbling
+            ? world.y < config.ballRadius
+            : world.y <= config.ballRadius))
       return false;
     _heldOffset = o;
     _ball = world;
@@ -536,7 +540,9 @@ class Practice {
     _axisZ = 0;
     _jumpActive = false;
     _jumpTime = 0;
-    _player = V3(_player.x, 0, _player.z);
+    _player = resetToSpawn
+        ? V3(config.spawnX, 0, config.spawnZ)
+        : V3(_player.x, 0, _player.z);
     _faceRim();
     _heldOffset = null;
     _ball = _held;

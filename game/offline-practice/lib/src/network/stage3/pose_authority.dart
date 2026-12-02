@@ -34,6 +34,7 @@ class PoseAuthority {
   String selected = 'Idle_Loop';
   ActorPose? previous;
   double time = 0, landLeft = 0;
+  double _dribbleCycle = 0, _dribbleGain = 0;
   bool wasGrounded = true;
   Map<String, Object?>? _current;
   final _durations = <String, double>{};
@@ -72,6 +73,7 @@ class PoseAuthority {
     required double dz,
     bool reset = false,
     bool carry = false,
+    bool dribble = false,
   }) {
     final pose = actorPose(
       accepted: dt,
@@ -127,6 +129,18 @@ class PoseAuthority {
     final holding =
         g.phase == PracticePhase.ready || g.phase == PracticePhase.charging;
     final carrying = carry && holding && !action.active;
+    final movingWithBall =
+        dribble && carrying && g.grounded && pose == ActorPose.jog;
+    if (!dribble || !carry || !holding || reset) {
+      _dribbleCycle = _dribbleGain = 0;
+    } else if (movingWithBall || _dribbleGain > 0) {
+      _dribbleCycle = (_dribbleCycle + dt / .52) % 1;
+      _dribbleGain = (_dribbleGain + (movingWithBall ? dt : -dt) / .10).clamp(
+        0.0,
+        1.0,
+      );
+    }
+    final push = math.sin(math.pi * _dribbleCycle);
     final input = <String, dynamic>{
       'tick': tick,
       'base': selected,
@@ -134,6 +148,7 @@ class PoseAuthority {
       'shooting': action.active,
       'carrying': carrying,
       'smoothBody': smoothBody,
+      'dribblePush': push * push * _dribbleGain,
       'generation': generation,
       'shotTime': action.active ? action.sample(g.charge) : 0.0,
       'accepted': dt,
@@ -166,7 +181,17 @@ class PoseAuthority {
       'hand': hand.storage.toList(),
     });
     if (holding) {
-      if (!g.acceptHeldWorld(V3(hand.x, hand.y, hand.z)))
+      final dribbling = _dribbleGain > 0;
+      final phase = ((_dribbleCycle - .12) / .76).clamp(0.0, 1.0);
+      final bounce = ((_dribbleCycle - .5).abs() <= dt / .52 / 2)
+          ? 0.0
+          : (2 * phase - 1).abs();
+      final drop = (1 - bounce * (2 - bounce)) * _dribbleGain;
+      final y = math.max(
+        g.config.ballRadius,
+        hand.y - math.max(0, hand.y - g.config.ballRadius) * drop,
+      );
+      if (!g.acceptHeldWorld(V3(hand.x, y, hand.z), dribbling: dribbling))
         throw StateError('Authoritative hand invalid');
     }
     previous = pose;
